@@ -1,0 +1,250 @@
+/* Shared by the profile tabs (and the PlayCard they render, which uses their styles) */
+
+.tabContent {
+}
+
+/* Loading & Error States */
+.loading {
+  text-align: center;
+  padding: 4rem;
+  color: var(--text-dim);
+}
+
+.sectionTitle {
+  font-size: 20px;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.playsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.playCard {
+  background: var(--bg-primary);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid var(--border-secondary);
+
+  cursor: pointer;
+  position: relative;
+}
+
+.playCard:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border-color: var(--accent-primary);
+}
+
+.playRank {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--text-dim);
+  min-width: 40px;
+}
+
+.rankBadge {
+  font-size: 34px;
+  font-weight: bold;
+  min-width: 50px;
+  text-align: center;
+}
+
+.playInfo {
+  flex: 1;
+}
+
+.songName {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.playDetails {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.playDate {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 0.25rem;
+}
+
+.playStats {
+  text-align: right;
+}
+
+.playScore {
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+.playAccuracy {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--status-success);
+}
+
+.playCombo {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.playPP {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--accent-primary-hover);
+}
+
+.playWeight {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.emptyMessage {
+  text-align: center;
+  padding: 4rem;
+  color: var(--text-dim);
+}
+
+/* Charts Tab Styles */
+.chartsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.chartSection {
+  background-color: var(--bg-primary);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+}
+
+.chartWrapper {
+  margin: 0;
+}
+
+.chartSection .sectionTitle {
+  margin-top: 0;
+  margin-bottom: 0.25rem;
+}
+
+.chartLoading {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-muted);
+}
+
+.chartInfo {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+.noData {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+/* Cards for the Mapped tab's maps */
+.mappedMapSection {
+  margin-bottom: 2rem;
+}
+
+.mappedSubSectionTitle {
+  font-size: 18px;
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.mappedMapsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Responsive: below 1024px only adds to the desktop styles */
+@media (max-width: 1024px) {
+  .playInfo,
+  .songName {
+    min-width: 0;
+  }
+
+  .songName {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 640px) {
+  .sectionTitle {
+    font-size: 18px;
+  }
+
+  /* Play cards: rank, grade and title on top, with the numbers on a row underneath */
+  .playCard {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    padding: 0.625rem 0.75rem !important;
+  }
+
+  .playRank {
+    font-size: 15px;
+    min-width: 28px;
+  }
+
+  .rankBadge {
+    font-size: 26px;
+    min-width: 32px;
+  }
+
+  .playInfo {
+    flex: 1 1 0;
+  }
+
+  .songName {
+    font-size: 15px;
+  }
+
+  .playStats {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .playMods {
+    position: static !important;
+    transform: none !important;
+    align-self: center;
+    margin-right: auto;
+  }
+
+  .playAccuracy,
+  .playPP {
+    font-size: 16px;
+  }
+
+  .emptyMessage,
+  .loading {
+    padding: 2rem 1rem;
+  }
+
+  .chartSection {
+    padding: 0.75rem;
+  }
+
+  .chartsContainer {
+    gap: 1rem;
+  }
+}

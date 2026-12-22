@@ -1,0 +1,51 @@
+/* Skin Section */
+.skinSection {
+  margin-bottom: calc(16px * var(--ui-scale, 1));
+}
+
+.skinTypeButton {
+  padding: calc(12px * var(--ui-scale, 1)) calc(20px * var(--ui-scale, 1));
+  background-color: var(--bg-modal);
+  border: 1px solid var(--border-primary);
+  border-radius: calc(6px * var(--ui-scale, 1));
+  color: var(--text-primary);
+  font-size: calc(14px * var(--ui-scale, 1));
+  font-weight: 500;
+  cursor: pointer;
+
+  margin-bottom: calc(8px * var(--ui-scale, 1));
+  width: 100%;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.skinTypeActive {
+  background-color: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
+}
+
+.deleteButton {
+  padding: calc(6px * var(--ui-scale, 1)) calc(10px * var(--ui-scale, 1));
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-primary);
+  border-radius: calc(4px * var(--ui-scale, 1));
+  color: var(--text-primary);
+  font-size: calc(16px * var(--ui-scale, 1));
+  cursor: pointer;
+}
+
+.fileInput {
+  display: none;
+}
+
+.flexGap {
+  display: flex;
+  gap: calc(8px * var(--ui-scale, 1));
+  align-items: center;
+}
+
+.selectFull {
+  flex: 1;
+}

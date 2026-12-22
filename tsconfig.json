@@ -1,0 +1,12 @@
+// The client and shared/. The API, triggers, bot, worker and scripts each have
+// their own tsconfig.json. `npm run typecheck` checks this one, scripts/ and the
+// worker; the API, triggers and bot run `npm run typecheck` in their own folders.
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["vite/client"]
+  },
+  "include": ["src", "shared", "vite.config.ts", "scripts/headlessReplayEntry.ts"]
+}

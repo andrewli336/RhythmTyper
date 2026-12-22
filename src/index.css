@@ -1,0 +1,196 @@
+:root {
+  --app-font: 'Nunito', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: var(--app-font);
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+
+  /* Theme colors, which JavaScript sets */
+  /* Primary backgrounds */
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #2a2a3e;
+  --bg-tertiary: #16213e;
+  --bg-pure: #0f0f0f;
+  --bg-gradient-start: #1a1a2e;
+  --bg-gradient-end: #0a0a15;
+
+  /* Panel/Card backgrounds */
+  --bg-panel: #2a2a3e;
+  --bg-panel-hover: #3a3a4e;
+  --bg-modal: #1e293b;
+  --bg-form: #1f2937;
+
+  /* Text colors */
+  --text-primary: #ffffff;
+  --text-secondary: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-dim: #666666;
+
+  /* Primary accent colors */
+  --accent-primary: #6366f1;
+  --accent-primary-hover: #818cf8;
+  --accent-primary-dark: #4f46e5;
+
+  /* Borders */
+  --border-primary: #444444;
+  --border-secondary: #333333;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-accent: rgba(99, 102, 241, 0.3);
+
+  /* Status colors */
+  --status-success: #10b981;
+  --status-error: #ef4444;
+  --status-warning: #f59e0b;
+
+  /* Special */
+  --shadow-light: rgba(0, 0, 0, 0.2);
+  --shadow-medium: rgba(0, 0, 0, 0.5);
+  --overlay-light: rgba(0, 0, 0, 0.5);
+  --overlay-dark: rgba(0, 0, 0, 0.8);
+
+  color: var(--text-primary);
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: var(--accent-primary);
+  text-decoration: inherit;
+}
+a:hover {
+  color: var(--accent-primary-hover);
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  height: 100%;
+  width: 100%;
+  font-family: var(--app-font);
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: var(--accent-primary-dark);
+  color: var(--text-primary);
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px var(--shadow-light);
+}
+button:hover {
+  background-color: var(--accent-primary);
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* JavaScript handles the theme-specific styles */
+
+/* Additional global styles */
+* {
+  box-sizing: border-box;
+}
+
+/* Scrollbar styling for general use */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-secondary);
+}
+
+/* Selection styling */
+::selection {
+  background-color: var(--accent-primary);
+  color: var(--text-primary);
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Smoother canvas rendering during fullscreen transitions */
+canvas {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Stops the layout shifting during fullscreen */
+body:fullscreen {
+  overflow: hidden;
+}
+/* ---- Phones, tablets, touch ---- */
+
+/* iOS inflates text in landscape unless told not to */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (max-width: 1024px) {
+  body {
+    /* On mobile, vh is the height with the browser bars hidden */
+    min-height: 100dvh;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  /* No 300ms double-tap zoom wait on controls, and no grey tap flash */
+  button,
+  a,
+  input,
+  select,
+  label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "rhythm-typer-discord-bot",
+  "version": "1.0.0",
+  "description": "Discord bot for Rhythm Typer map management",
+  "scripts": {
+    "build": "esbuild bot.ts config.ts --outdir=dist --format=cjs --platform=node --target=node22",
+    "typecheck": "tsc -p .",
+    "start": "node dist/bot.js",
+    "dev": "tsx bot.ts"
+  },
+  "keywords": [
+    "discord",
+    "bot",
+    "rhythm-typer"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "discord.js": "^14.14.1",
+    "dotenv": "^16.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.25.12",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3"
+  }
+}

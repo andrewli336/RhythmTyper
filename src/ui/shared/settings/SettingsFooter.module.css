@@ -1,0 +1,42 @@
+/* The settings footer: reset all, export and import */
+
+.resetAllButton {
+  width: 100%;
+  padding: calc(12px * var(--ui-scale, 1)) calc(20px * var(--ui-scale, 1));
+  background-color: #dc3545;
+  border: none;
+  border-radius: calc(6px * var(--ui-scale, 1));
+  color: white;
+  font-size: calc(14px * var(--ui-scale, 1));
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.resetAllButton:hover {
+  background-color: #c82333;
+}
+
+.resetFooter {
+  padding: calc(16px * var(--ui-scale, 1));
+  display: flex;
+  flex-direction: column;
+  gap: calc(10px * var(--ui-scale, 1));
+}
+
+.exportButton,
+.importButton {
+  width: 100%;
+  padding: calc(10px * var(--ui-scale, 1)) calc(16px * var(--ui-scale, 1));
+  border: 1px solid var(--border-primary);
+  border-radius: calc(6px * var(--ui-scale, 1));
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: calc(13px * var(--ui-scale, 1));
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.exportButton:hover,
+.importButton:hover {
+  background-color: var(--bg-tertiary);
+}

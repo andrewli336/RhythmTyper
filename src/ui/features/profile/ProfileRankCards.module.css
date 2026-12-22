@@ -1,0 +1,91 @@
+/* The rank and pp cards */
+
+/* Rank Display */
+.rankDisplay {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.globalRankCard {
+  background: var(--bg-primary);
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid var(--border-secondary);
+  cursor: pointer;
+}
+
+.globalRankCard:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.rankLabel {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 0.5rem;
+}
+
+.rankValue {
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--status-warning);
+}
+
+.ppCard {
+  background: var(--bg-primary);
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid var(--border-secondary);
+  cursor: pointer;
+}
+
+.ppCard:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.ppValue {
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--accent-primary-hover);
+}
+
+.ppLabel {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 0.25rem;
+}
+
+/* Responsive: below 1024px only adds to the desktop styles */
+@media (max-width: 1024px) {
+  .rankDisplay {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .rankDisplay {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .globalRankCard,
+  .ppCard {
+    padding: 0.75rem 0.5rem;
+    min-width: 0;
+  }
+
+  .rankValue {
+    font-size: 22px;
+  }
+
+  .ppValue {
+    font-size: 24px;
+  }
+}

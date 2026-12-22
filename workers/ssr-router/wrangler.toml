@@ -1,0 +1,27 @@
+name = "rhythm-typer-ssr"
+main = "worker.ts"
+compatibility_date = "2026-08-01"
+
+# The official deployment's API and routes. A fork should set its own. Worker
+# routes only run on traffic that goes through Cloudflare's proxy, which both
+# hosts do. /beatmap/* is what map links used before /map/*, so old shared links
+# still get a preview.
+routes = [
+  { pattern = "staging.rhythmtyper.net/map/*", zone_name = "rhythmtyper.net" },
+  { pattern = "staging.rhythmtyper.net/beatmap/*", zone_name = "rhythmtyper.net" },
+  { pattern = "staging.rhythmtyper.net/user/*", zone_name = "rhythmtyper.net" },
+  { pattern = "staging.rhythmtyper.net/score/*", zone_name = "rhythmtyper.net" },
+  { pattern = "staging.rhythmtyper.net/browse", zone_name = "rhythmtyper.net" },
+  { pattern = "staging.rhythmtyper.net/leaderboards", zone_name = "rhythmtyper.net" },
+  { pattern = "staging.rhythmtyper.net/editor", zone_name = "rhythmtyper.net" },
+  { pattern = "rhythmtyper.net/map/*", zone_name = "rhythmtyper.net" },
+  { pattern = "rhythmtyper.net/beatmap/*", zone_name = "rhythmtyper.net" },
+  { pattern = "rhythmtyper.net/user/*", zone_name = "rhythmtyper.net" },
+  { pattern = "rhythmtyper.net/score/*", zone_name = "rhythmtyper.net" },
+  { pattern = "rhythmtyper.net/browse", zone_name = "rhythmtyper.net" },
+  { pattern = "rhythmtyper.net/leaderboards", zone_name = "rhythmtyper.net" },
+  { pattern = "rhythmtyper.net/editor", zone_name = "rhythmtyper.net" },
+]
+
+[vars]
+API_ORIGIN = "https://api.rhythmtyper.net"

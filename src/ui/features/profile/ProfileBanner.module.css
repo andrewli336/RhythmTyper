@@ -1,0 +1,43 @@
+/* The profile banner: the row with the avatar, details, follow and rank cards */
+
+/* Profile Banner */
+.profileBanner {
+  background: linear-gradient(to bottom, var(--bg-primary), var(--bg-pure));
+  padding: 2rem;
+  border-bottom: 1px solid var(--border-secondary);
+}
+
+.profileInfo {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Responsive: below 1024px only adds to the desktop styles */
+@media (max-width: 1024px) {
+  .profileBanner {
+    padding: 1.5rem 1rem;
+  }
+
+  /* Avatar, name and follow on one row, and the rank cards on the next */
+  .profileInfo {
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .profileBanner {
+    padding: 1.25rem 1rem;
+  }
+
+  /* The header stacks up: avatar, name and details, follow, then the rank cards */
+  .profileInfo {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+  }
+}

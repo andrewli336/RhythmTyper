@@ -1,0 +1,46 @@
+/* Keyboard Preview */
+.previewContainer {
+  margin-bottom: calc(16px * var(--ui-scale, 1));
+}
+
+.previewLabel {
+  color: var(--text-secondary);
+  font-size: calc(14px * var(--ui-scale, 1));
+  font-weight: 500;
+  display: block;
+  margin-bottom: calc(8px * var(--ui-scale, 1));
+}
+
+.previewCanvas {
+  width: 100%;
+  max-width: calc(356px * var(--ui-scale, 1));
+  height: calc(200px * var(--ui-scale, 1));
+  background-color: var(--bg-pure);
+  border: 1px solid var(--border-primary);
+  border-radius: calc(6px * var(--ui-scale, 1));
+}
+
+/* Reset Buttons */
+.resetButton {
+  width: 100%;
+  padding: calc(10px * var(--ui-scale, 1)) calc(16px * var(--ui-scale, 1));
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-primary);
+  border-radius: calc(6px * var(--ui-scale, 1));
+  color: var(--text-primary);
+  font-size: calc(14px * var(--ui-scale, 1));
+  font-weight: 500;
+  cursor: pointer;
+
+  margin-top: calc(16px * var(--ui-scale, 1));
+}
+
+.resetButton:hover {
+  background-color: var(--bg-panel-hover);
+}
+
+@media (max-width: 640px) {
+  .previewCanvas {
+    max-width: 100%;
+  }
+}

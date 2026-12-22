@@ -1,0 +1,115 @@
+/* The background and padding come from the parent card (like ProfileScreen's .chartSection) */
+.container {
+  width: 100%;
+  position: relative;
+}
+
+.svg {
+  overflow: visible;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-muted);
+}
+
+.axisLabel {
+  font-size: 12px;
+  fill: var(--text-muted);
+}
+
+.dateLabel {
+  font-size: 11px;
+  fill: var(--text-muted);
+}
+
+/* Header row: title on the left, range selector on the right */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.title {
+  font-size: 20px;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.chartArea {
+  position: relative;
+}
+
+/* Range selector */
+.rangeSelector {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.rangeButton {
+  background: transparent;
+  border: 1px solid var(--border-secondary);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.rangeButton:hover {
+  color: var(--text-primary);
+  border-color: var(--border-primary);
+}
+
+.rangeButtonActive {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: white;
+}
+
+.rangeButtonActive:hover {
+  color: white;
+  border-color: var(--accent-primary);
+}
+
+/* Tooltip styles */
+.tooltip {
+  position: absolute;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  padding: 0.75rem;
+  pointer-events: none;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  min-width: 140px;
+}
+
+.tooltipDate {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.tooltipPrimary {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  margin-bottom: 0.125rem;
+}
+
+.tooltipSecondary {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+/* When the screen is narrower than the chart, scroll it inside its box instead of scrolling the page */
+@media (max-width: 1024px) {
+  .container {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}

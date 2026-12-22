@@ -1,0 +1,43 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+}
+
+.card {
+  background: var(--bg-modal);
+  border-radius: 16px;
+  padding: 40px 48px;
+  max-width: 440px;
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 24px;
+  font-size: 24px;
+  color: var(--text-primary);
+}
+
+.text {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.button {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent-primary);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--accent-primary-hover);
+}

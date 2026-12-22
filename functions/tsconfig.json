@@ -1,0 +1,11 @@
+// The API. Run with tsx in development; scripts/build-api.ts compiles it file
+// by file for production (the server runs plain JavaScript).
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": ["node", "jest"]
+  },
+  "include": ["**/*.ts", "../shared/**/*.ts"],
+  "exclude": ["node_modules", "build", ".local-storage"]
+}

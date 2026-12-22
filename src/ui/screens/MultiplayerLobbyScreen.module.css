@@ -1,0 +1,255 @@
+.container {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--bg-pure);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: calc((60px + 24px) * var(--ui-scale, 1));
+  gap: 1.5rem;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.error {
+  color: var(--status-error);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.btn {
+  padding: 0.9rem 1.5rem;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btnPrimary {
+  background: var(--accent-primary);
+  color: #fff;
+  border-color: var(--accent-primary);
+}
+
+.toolbar {
+  display: flex;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 520px;
+  align-items: center;
+}
+
+.createBtn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.searchInput {
+  flex: 1;
+  padding: 0.9rem;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+
+.searchInput:focus {
+  border-color: var(--accent-primary);
+}
+
+.searchInput::placeholder {
+  color: var(--text-dim);
+}
+
+/* Room list */
+.roomListSection {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.roomList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: calc(100vh - 14rem);
+  overflow-y: auto;
+}
+
+.noRooms {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.roomCard {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  box-sizing: border-box;
+}
+
+.roomCard:hover {
+  border-color: var(--accent-primary);
+}
+
+.roomCardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.roomName {
+  font-weight: 600;
+  font-size: 1.05rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.roomStatus {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.statusWaiting {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+}
+
+.statusPlaying {
+  background: rgba(234, 179, 8, 0.15);
+  color: #eab308;
+}
+
+.roomCardMiddle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.roomAvatars {
+  display: flex;
+  gap: 0;
+}
+
+.roomAvatarWrap {
+  display: inline-flex;
+  margin-right: -4px;
+}
+
+.roomAvatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-secondary);
+  object-fit: cover;
+}
+
+.roomAvatarFallback {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-secondary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  align-items: center;
+  justify-content: center;
+}
+
+.roomAvatarMore {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin-left: 4px;
+  align-self: center;
+}
+
+.roomMap {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Tablet / phone ─────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .container {
+    min-height: 100vh;
+    min-height: 100dvh;
+    box-sizing: border-box;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* The page scrolls rather than a list sized off 100vh, which on mobile cut the last rooms off */
+  .roomList {
+    max-height: none;
+    overflow-y: visible;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    gap: 1rem;
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .btn {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+  }
+
+  .searchInput {
+    min-width: 0;
+    padding: 0.75rem;
+  }
+
+  .roomCardTop {
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .roomMap {
+    min-width: 0;
+    flex: 1;
+  }
+}
+

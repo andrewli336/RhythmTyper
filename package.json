@@ -1,0 +1,53 @@
+{
+  "name": "rhythm-typer",
+  "private": true,
+  "version": "0.0.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:api": "npm --prefix functions run dev",
+    "dev:emulators": "npm --prefix triggers run build && npx --yes firebase-tools@14 emulators:start --only auth,database,functions --project demo-rhythm-typer",
+    "dev:all": "node scripts/dev-all.ts",
+    "setup": "node scripts/dev-setup.ts",
+    "build": "vite build",
+    "lint": "eslint .",
+    "knip": "knip",
+    "typecheck": "tsc -p . && tsc -p scripts && tsc -p workers/ssr-router",
+    "test": "vitest run",
+    "test:api": "npm --prefix functions test",
+    "update-version": "node scripts/update-app-version.ts"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.7",
+    "firebase": "^11.9.1",
+    "heroicons": "^2.2.0",
+    "idb": "^8.0.3",
+    "iso3166-flags": "^1.0.1",
+    "jszip": "^3.10.1",
+    "polygon-clipping": "^0.15.7",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.25.0",
+    "@types/estree": "^1.0.11",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "esbuild": "^0.25.12",
+    "eslint": "^9.25.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "firebase-admin": "^13.0.2",
+    "globals": "^16.0.0",
+    "jiti": "^2.7.0",
+    "knip": "^6.57.0",
+    "terser": "^5.44.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^6.3.5",
+    "vitest": "^5.0.1"
+  }
+}

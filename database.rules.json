@@ -1,0 +1,215 @@
+{
+  "rules": {
+    "presence": {
+      ".read": true,
+      "$uid": {
+        ".write": "$uid === auth.uid && auth != null && auth.token.firebase.sign_in_provider != 'anonymous' && (auth.token.firebase.sign_in_provider != 'password' || auth.token.email_verified == true)",
+        ".validate": "newData.hasChildren(['userId', 'status', 'lastSeen'])",
+        "userId": {
+          ".validate": "newData.val() === $uid"
+        },
+        "username": {
+          ".validate": "newData.isString() && newData.val().length <= 32"
+        },
+        "country": {
+          ".validate": "newData.isString() && newData.val().length <= 8"
+        },
+        "globalRank": {
+          ".validate": "newData.isNumber()"
+        },
+        "profilePictureUrl": {
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "status": {
+          ".validate": "newData.isString() && newData.val().length <= 16"
+        },
+        "lastSeen": {
+          ".validate": "newData.isNumber() && newData.val() <= now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "appVersion": {
+      ".read": true,
+      ".write": false
+    },
+    "roomIndex": {
+      ".read": "auth != null && auth.token.firebase.sign_in_provider != 'anonymous' && (auth.token.firebase.sign_in_provider != 'password' || auth.token.email_verified == true)",
+      ".write": false
+    },
+    "globalChat": {
+      ".read": "auth != null && auth.token.firebase.sign_in_provider != 'anonymous' && (auth.token.firebase.sign_in_provider != 'password' || auth.token.email_verified == true)",
+      ".write": false,
+      "messages": {
+        ".indexOn": [
+          "timestamp"
+        ]
+      }
+    },
+    "rooms": {
+      ".read": "auth != null && auth.token.firebase.sign_in_provider != 'anonymous' && (auth.token.firebase.sign_in_provider != 'password' || auth.token.email_verified == true)",
+      "$roomCode": {
+        "host": {
+          ".write": "auth != null && auth.token.firebase.sign_in_provider != 'anonymous' && (auth.token.firebase.sign_in_provider != 'password' || auth.token.email_verified == true) && data.exists() && newData.exists() && (data.val() === auth.uid || (newData.val() === auth.uid && !data.parent().child('players').child(data.val()).exists()))",
+          ".validate": "newData.isString() && data.parent().child('players').child(newData.val()).exists()"
+        },
+        "name": {
+          ".write": "auth != null && auth.token.firebase.sign_in_provider != 'anonymous' && (auth.token.firebase.sign_in_provider != 'password' || auth.token.email_verified == true) && data.parent().child('host').val() === auth.uid",
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 64"
+        },
+        "status": {
+          ".write": "auth != null && auth.token.firebase.sign_in_provider != 'anonymous' && (auth.token.firebase.sign_in_provider != 'password' || auth.token.email_verified == true) && data.parent().child('host').val() === auth.uid",
+          ".validate": "newData.isString() && newData.val().length <= 16"
+        },
+        "map": {
+          ".write": "auth != null && auth.token.firebase.sign_in_provider != 'anonymous' && (auth.token.firebase.sign_in_provider != 'password' || auth.token.email_verified == true) && data.parent().child('host').val() === auth.uid",
+          ".validate": "!newData.isString() || newData.val().length <= 300",
+          "$k": {
+            ".validate": "!newData.isString() || newData.val().length <= 300",
+            "$k": {
+              ".validate": "!newData.isString() || newData.val().length <= 300",
+              "$k": {
+                ".validate": "!newData.isString() || newData.val().length <= 300",
+                "$other": {
+                  ".validate": false
+                }
+              }
+            }
+          }
+        },
+        "settings": {
+          ".write": "auth != null && auth.token.firebase.sign_in_provider != 'anonymous' && (auth.token.firebase.sign_in_provider != 'password' || auth.token.email_verified == true) && data.parent().child('host').val() === auth.uid",
+          "$name": {
+            ".validate": "newData.isBoolean()"
+          }
+        },
+        "countdown": {
+          ".write": "auth != null && auth.token.firebase.sign_in_provider != 'anonymous' && (auth.token.firebase.sign_in_provider != 'password' || auth.token.email_verified == true) && data.parent().child('host').val() === auth.uid",
+          "gameStartAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "seed": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "createdAt": {
+          ".write": false
+        },
+        "players": {
+          "$uid": {
+            ".write": "data.exists() && (($uid === auth.uid && auth != null && auth.token.firebase.sign_in_provider != 'anonymous' && (auth.token.firebase.sign_in_provider != 'password' || auth.token.email_verified == true)) || (auth != null && auth.token.firebase.sign_in_provider != 'anonymous' && (auth.token.firebase.sign_in_provider != 'password' || auth.token.email_verified == true) && root.child('rooms').child($roomCode).child('host').val() === auth.uid))",
+            ".validate": "newData.hasChildren(['username', 'joinedAt'])",
+            "username": {
+              ".validate": "newData.val() === data.val()"
+            },
+            "country": {
+              ".validate": "newData.val() === data.val()"
+            },
+            "globalRank": {
+              ".validate": "newData.val() === data.val()"
+            },
+            "profilePictureUrl": {
+              ".validate": "newData.val() === data.val()"
+            },
+            "joinedAt": {
+              ".validate": "newData.val() === data.val()"
+            },
+            "ready": {
+              ".validate": "newData.isBoolean()"
+            },
+            "status": {
+              ".validate": "newData.isString() && newData.val().length <= 16"
+            },
+            "freeplay": {
+              ".validate": "!newData.isString() || newData.val().length <= 300",
+              "$k": {
+                ".validate": "!newData.isString() || newData.val().length <= 300",
+                "$k": {
+                  ".validate": "!newData.isString() || newData.val().length <= 300",
+                  "$k": {
+                    ".validate": "!newData.isString() || newData.val().length <= 300",
+                    "$other": {
+                      ".validate": false
+                    }
+                  }
+                }
+              }
+            },
+            "freemod": {
+              ".validate": "!newData.isString() || newData.val().length <= 300",
+              "$k": {
+                ".validate": "!newData.isString() || newData.val().length <= 300",
+                "$k": {
+                  ".validate": "!newData.isString() || newData.val().length <= 300",
+                  "$k": {
+                    ".validate": "!newData.isString() || newData.val().length <= 300",
+                    "$other": {
+                      ".validate": false
+                    }
+                  }
+                }
+              }
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "kicked": {
+          "$uid": {
+            ".write": "auth != null && auth.token.firebase.sign_in_provider != 'anonymous' && (auth.token.firebase.sign_in_provider != 'password' || auth.token.email_verified == true) && root.child('rooms').child($roomCode).child('host').val() === auth.uid",
+            ".validate": "newData.isBoolean()"
+          }
+        },
+        "results": {
+          ".write": "auth != null && auth.token.firebase.sign_in_provider != 'anonymous' && (auth.token.firebase.sign_in_provider != 'password' || auth.token.email_verified == true) && data.parent().child('host').val() === auth.uid",
+          "$uid": {
+            ".write": "$uid === auth.uid && auth != null && auth.token.firebase.sign_in_provider != 'anonymous' && (auth.token.firebase.sign_in_provider != 'password' || auth.token.email_verified == true) && root.child('rooms').child($roomCode).child('players').child($uid).exists()",
+            ".validate": "newData.hasChildren(['score', 'accuracy', 'maxCombo']) && newData.child('score').isNumber() && newData.child('accuracy').isNumber() && newData.child('maxCombo').isNumber()",
+            "$k": {
+              ".validate": "!newData.isString() || newData.val().length <= 300",
+              "$k": {
+                ".validate": "!newData.isString() || newData.val().length <= 300",
+                "$k": {
+                  ".validate": "!newData.isString() || newData.val().length <= 300",
+                  "$other": {
+                    ".validate": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "chat": {
+          ".write": false
+        },
+        "liveScores": {
+          ".write": "auth != null && auth.token.firebase.sign_in_provider != 'anonymous' && (auth.token.firebase.sign_in_provider != 'password' || auth.token.email_verified == true) && data.parent().child('host').val() === auth.uid",
+          "$uid": {
+            ".write": "$uid === auth.uid && auth != null && auth.token.firebase.sign_in_provider != 'anonymous' && (auth.token.firebase.sign_in_provider != 'password' || auth.token.email_verified == true) && root.child('rooms').child($roomCode).child('players').child($uid).exists()",
+            ".validate": "newData.child('score').isNumber() && newData.child('maxCombo').isNumber() && newData.child('accuracy').isNumber()",
+            "username": {
+              ".validate": "newData.val() === root.child('rooms').child($roomCode).child('players').child($uid).child('username').val()"
+            },
+            "$k": {
+              ".validate": "!newData.isString() || newData.val().length <= 300",
+              "$k": {
+                ".validate": "!newData.isString() || newData.val().length <= 300",
+                "$other": {
+                  ".validate": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    ".read": false,
+    ".write": false
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "name": "rhythm-typer-desktop",
+  "productName": "Rhythm Typer",
+  "version": "1.0.0",
+  "description": "The Rhythm Typer desktop app: a window on the live game",
+  "author": "Rhythm Typer",
+  "license": "MIT",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "esbuild main.ts preload.ts --bundle --platform=node --target=node22 --format=cjs --outdir=dist --external:electron",
+    "typecheck": "tsc -p .",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --publish never"
+  },
+  "build": {
+    "appId": "net.rhythmtyper.app",
+    "productName": "Rhythm Typer",
+    "files": [
+      "dist/**"
+    ],
+    "protocols": [
+      {
+        "name": "Rhythm Typer",
+        "schemes": [
+          "rhythmtyper"
+        ]
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.music-games",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "differentialPackage": false
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game"
+    },
+    "directories": {
+      "output": "release"
+    },
+    "icon": "../public/rt_favicon.png",
+    "dmg": {
+      "writeUpdateInfo": false
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@xhayper/discord-rpc": "^1.5.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.25.12",
+    "typescript": "~6.0.3"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "electron-winstaller": false
+  }
+}

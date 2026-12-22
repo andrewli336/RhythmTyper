@@ -1,0 +1,39 @@
+{
+  "name": "functions",
+  "description": "Rhythm Typer API server (Express + Postgres)",
+  "scripts": {
+    "lint": "cd .. && eslint functions",
+    "test": "jest --config jest.pg.config.js --runInBand --forceExit",
+    "dev": "tsx watch --env-file=.env.development server.ts",
+    "typecheck": "tsc -p ."
+  },
+  "engines": {
+    "node": "22"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1108.0",
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.1.5",
+    "firebase-admin": "^12.6.0",
+    "jszip": "^3.10.1",
+    "node-cron": "^4.6.0",
+    "obscenity": "0.4.6",
+    "pg": "^8.23.0"
+  },
+  "devDependencies": {
+    "@types/compression": "^1.8.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "esbuild": "^0.25.12",
+    "jest": "^30.0.5",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3"
+  },
+  "private": true,
+  "license": "MIT"
+}

@@ -1,0 +1,294 @@
+/* KeyColorPicker styles */
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--bg-modal);
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  z-index: 1001;
+  min-width: 1000px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.title {
+  color: #e2e8f0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 4px;
+}
+
+.closeButton:hover {
+  color: #e2e8f0;
+}
+
+.content {
+  padding: 1.5rem;
+}
+
+.settingsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.section {
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.sectionTitle {
+  color: #e2e8f0;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 1rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.5rem;
+}
+
+.inputGroup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  min-height: 40px;
+}
+
+.inputLabel {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  font-weight: 500;
+  flex: 0 0 auto;
+  margin-right: 1rem;
+}
+
+.inputControls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.colorInput {
+  width: 60px;
+  height: 40px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: transparent;
+}
+
+.colorInput:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rangeInput {
+  width: 140px;
+  accent-color: var(--accent-primary);
+}
+
+.numberInput {
+  background: var(--bg-modal);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  color: #e2e8f0;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.85rem;
+  width: 60px;
+}
+
+.numberInput:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.checkbox {
+  accent-color: var(--accent-primary);
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+.select {
+  background: var(--bg-modal);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  color: #e2e8f0;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.85rem;
+  min-width: 180px;
+  cursor: pointer;
+}
+
+.select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.select:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+}
+
+.opacityValue {
+  color: var(--accent-primary-hover);
+  font-size: 0.85rem;
+  min-width: 50px;
+  text-align: right;
+  font-weight: 500;
+}
+
+.preview {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.previewLabel {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.resetSection {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.resetButton {
+  background: #ef4444;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+
+  box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+}
+
+.resetButton:hover {
+  background: #dc2626;
+  box-shadow: 0 4px 8px rgba(239, 68, 68, 0.4);
+}
+
+/* ---- Tablet / phone / touch ---- */
+
+@media (max-width: 1024px) {
+  /* The 1000px minimum is wider than any tablet, so drop it */
+  .modal {
+    min-width: 0;
+    width: 95vw;
+  }
+
+  .settingsGrid {
+    grid-template-columns: repeat(auto-fit, minmax(min(450px, 100%), 1fr));
+  }
+}
+
+/* On phones it's a full-screen sheet */
+@media (max-width: 640px) {
+  .modal {
+    top: 0;
+    left: 0;
+    transform: none;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    border: none;
+    border-radius: 0;
+    overscroll-behavior: contain;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--bg-modal);
+    padding: 0.75rem 1rem;
+  }
+
+  .content {
+    padding: 1rem;
+  }
+
+  .settingsGrid {
+    gap: 1rem;
+  }
+
+  .inputGroup {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+
+  .inputLabel {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .inputControls {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .rangeInput {
+    width: auto;
+    flex: 1;
+    min-width: 80px;
+  }
+
+  .select {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* At 16px, iOS doesn't zoom in when you focus a field */
+  .select,
+  .numberInput {
+    font-size: 16px;
+  }
+}
+

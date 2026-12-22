@@ -1,0 +1,83 @@
+.errorMessage {
+  background-color: rgba(255, 0, 0, 0.1);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 20px 3rem;
+  color: var(--status-error);
+  text-align: center;
+  font-size: 14px;
+}
+
+.errorSubtext {
+  margin-top: 10px;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.mapGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min, 400px), 1fr));
+  gap: var(--grid-gap, 1.5rem);
+  padding: 1rem 3rem 3rem;
+}
+
+.noResults {
+  text-align: center;
+  padding: 4rem;
+  color: var(--text-dim);
+  font-size: 1.2rem;
+}
+
+.loadingMore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-primary);
+  border-top-color: var(--accent-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mobile: 640px for phones, 1024px for tablets */
+@media (max-width: 1024px) {
+  .mapGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 1rem 1.5rem 2rem;
+  }
+
+  .errorMessage {
+    margin: 20px 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .mapGrid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.75rem 1rem 2rem;
+    gap: min(var(--grid-gap, 1.5rem), 0.75rem);
+  }
+
+  .errorMessage {
+    margin: 16px 1rem;
+  }
+
+  .noResults {
+    padding: 3rem 1rem;
+  }
+}

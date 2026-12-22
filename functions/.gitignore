@@ -1,0 +1,10 @@
+node_modules/
+*.local
+
+# Belt-and-braces: the root .gitignore also covers this, but functions/ is the
+# deploy unit and may one day live in its own repo.
+.env
+.env.*
+!.env.template
+!.env.development
+.local-storage/

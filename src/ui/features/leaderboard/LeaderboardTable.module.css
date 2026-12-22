@@ -1,0 +1,344 @@
+/* The players, countries and top plays tables, plus their shared player cell */
+
+.tableHeader {
+  display: grid;
+  grid-template-columns: 0.6fr 0.5fr 0.7fr 2fr 1.2fr 1.2fr 1.4fr 1.4fr 1.2fr;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--bg-primary);
+  border-radius: 12px 12px 0 0;
+  font-size: 12px;
+  color: var(--text-dim);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  align-items: center;
+}
+
+.playerList {
+  background: var(--bg-primary);
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+}
+
+.playerRow {
+  display: grid;
+  grid-template-columns: 0.6fr 0.5fr 0.7fr 2fr 1.2fr 1.2fr 1.4fr 1.4fr 1.2fr;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-secondary);
+  align-items: center;
+
+  cursor: pointer;
+  position: relative;
+}
+
+.playerRow:hover {
+  background: var(--bg-secondary);
+}
+
+/* Countries and top plays grids, one rule for header and rows so they always line up */
+.tableHeader.countriesGrid,
+.playerRow.countriesGrid {
+  grid-template-columns: 80px 50px 1fr 120px 140px 100px 80px;
+}
+
+.tableHeader.topPlaysGrid,
+.playerRow.topPlaysGrid {
+  grid-template-columns: 90px 60px 1fr 2fr 80px 80px 100px 100px 100px;
+}
+
+/* Column markers only have rules in the media queries below, marking what tablets and phones hide */
+
+/* Row Content */
+.rank {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.rankChange {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rankUp {
+  color: #22c55e;
+  font-weight: 700;
+}
+
+.rankDown {
+  color: var(--status-error);
+  font-weight: 700;
+}
+
+.playerInfo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+}
+
+.countryFlag {
+  width: 24px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--border-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--text-dim);
+  margin: 0 auto;
+}
+
+.profilePic {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  cursor: pointer;
+  object-fit: cover;
+}
+
+.username {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.username:hover {
+  color: var(--accent-primary-hover);
+}
+
+.accuracy {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.playCount {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.ppValue {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent-primary-hover);
+  text-align: center;
+}
+
+.rankedScore {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.playtime {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--status-success);
+  text-align: center;
+}
+
+/* Empty State & Loading */
+.emptyMessage {
+  text-align: center;
+  padding: 6rem 2rem;
+  color: var(--text-dim);
+  font-size: 16px;
+}
+
+/* Table Headers */
+.headerRank {
+  text-align: center;
+}
+
+.headerChange {
+}
+
+.headerCountry {
+  text-align: center;
+}
+
+.headerPlayer {
+  text-align: center;
+}
+
+.headerAccuracy {
+  text-align: center;
+}
+
+.headerPlayCount {
+  text-align: center;
+}
+
+.headerPP {
+  text-align: center;
+}
+
+.headerRankedScore {
+  text-align: center;
+}
+
+.headerPlaytime {
+  text-align: center;
+}
+
+/* Responsive: narrower boards hide the less useful columns, but
+   rank, player, accuracy and the board's own number always stay */
+
+@media (max-width: 1024px) {
+  .tableHeader,
+  .playerRow {
+    gap: 0.75rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Grid cells may shrink below their content so long names ellipsize instead of widening the row */
+  .tableHeader > *,
+  .playerRow > *,
+  .playerInfo,
+  .username {
+    min-width: 0;
+  }
+
+  .username {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .colPlayCount,
+  .colPlaytime,
+  .colCombo,
+  .colTime {
+    display: none !important;
+  }
+
+  /* players: rank, change, country, player, acc, pp, ranked score */
+  .tableHeader,
+  .playerRow {
+    grid-template-columns: 0.6fr 0.5fr 0.6fr minmax(0, 2fr) 1.1fr 1.2fr 1.5fr;
+  }
+
+  /* countries: rank, flag, name, pp, ranked score (players is hidden above) */
+  .tableHeader.countriesGrid,
+  .playerRow.countriesGrid {
+    grid-template-columns: 56px 40px minmax(0, 1fr) 120px 150px;
+  }
+
+  /* top plays: rank, country, player, map, acc, pp, mods */
+  .tableHeader.topPlaysGrid,
+  .playerRow.topPlaysGrid {
+    grid-template-columns: 56px 44px minmax(0, 1fr) minmax(0, 1.6fr) 76px 76px 84px;
+  }
+}
+
+@media (max-width: 640px) {
+  .tableHeader,
+  .playerRow {
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .tableHeader {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+
+  .colChange,
+  .colCountry,
+  .colRankedScore,
+  .colMods {
+    display: none !important;
+  }
+
+  /* players: rank, player, acc, and pp, or ranked score when it's sorted by that */
+  .tableHeader,
+  .playerRow {
+    grid-template-columns: 40px minmax(0, 1fr) 64px 84px;
+  }
+
+  .byScore > .colPP {
+    display: none !important;
+  }
+
+  .byScore > .colRankedScore {
+    display: block !important;
+  }
+
+  /* countries: rank, flag, name, pp */
+  .tableHeader.countriesGrid,
+  .playerRow.countriesGrid {
+    grid-template-columns: 40px 28px minmax(0, 1fr) 96px;
+  }
+
+  /* top plays: rank, player, map, acc, pp */
+  .tableHeader.topPlaysGrid,
+  .playerRow.topPlaysGrid {
+    grid-template-columns: 32px minmax(0, 0.9fr) minmax(0, 1.3fr) 54px 48px;
+  }
+
+  /* The name is the link here, since the avatar (with its own inline display) takes too much room */
+  .topPlaysGrid .profilePic {
+    display: none !important;
+  }
+
+  .tableHeader > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mapCell {
+    font-size: 13px;
+  }
+
+  .rank {
+    font-size: 15px;
+  }
+
+  .profilePic {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .playerInfo {
+    gap: 0.5rem;
+  }
+
+  .username {
+    font-size: 14px;
+  }
+
+  .accuracy,
+  .rankedScore {
+    font-size: 13px;
+  }
+
+  .ppValue {
+    font-size: 14px;
+  }
+
+  .emptyMessage {
+    padding: 3rem 1rem;
+  }
+}

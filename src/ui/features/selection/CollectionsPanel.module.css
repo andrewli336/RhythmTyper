@@ -1,0 +1,293 @@
+/* Styles for CollectionsPanel */
+
+.overlay {
+  composes: overlay from '../../shared/modal.module.css';
+  align-items: center;
+  z-index: 1000;
+}
+
+.panel {
+  --ui-scale: 1;
+  background-color: var(--bg-primary);
+  border-radius: calc(12px * var(--ui-scale));
+  border: calc(2px * var(--ui-scale)) solid var(--bg-tertiary);
+  width: 90%;
+  max-width: calc(500px * var(--ui-scale));
+  max-height: 80vh;
+  padding: calc(24px * var(--ui-scale));
+  color: white;
+  font-family: var(--app-font);
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: calc(8px * var(--ui-scale));
+  border-bottom: calc(1px * var(--ui-scale)) solid var(--bg-tertiary);
+  padding-bottom: calc(16px * var(--ui-scale));
+}
+
+.title {
+  font-size: calc(22px * var(--ui-scale));
+  font-weight: bold;
+  margin: 0;
+  color: #ffffff;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: calc(24px * var(--ui-scale));
+  cursor: pointer;
+  padding: calc(4px * var(--ui-scale)) calc(8px * var(--ui-scale));
+  border-radius: calc(4px * var(--ui-scale));
+}
+
+.closeButton:hover {
+  color: #fff;
+}
+
+.mapName {
+  font-size: calc(13px * var(--ui-scale));
+  color: #aaa;
+  margin-bottom: calc(16px * var(--ui-scale));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.collectionList {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: calc(16px * var(--ui-scale));
+  min-height: calc(60px * var(--ui-scale));
+}
+
+.collectionRow {
+  display: flex;
+  align-items: center;
+  gap: calc(10px * var(--ui-scale));
+  padding: calc(10px * var(--ui-scale)) calc(12px * var(--ui-scale));
+  border-radius: calc(6px * var(--ui-scale));
+}
+
+.collectionRow:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.checkbox {
+  width: calc(18px * var(--ui-scale));
+  height: calc(18px * var(--ui-scale));
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* The checkbox's hit area: just the box on desktop, finger-sized on touch */
+.checkboxHit {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.collectionName {
+  flex: 1;
+  font-size: calc(15px * var(--ui-scale));
+  color: #fff;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.collectionCount {
+  font-size: calc(12px * var(--ui-scale));
+  color: #666;
+  flex-shrink: 0;
+}
+
+.rowActions {
+  display: flex;
+  gap: calc(4px * var(--ui-scale));
+  flex-shrink: 0;
+  opacity: 0;
+}
+
+.collectionRow:hover .rowActions {
+  opacity: 1;
+}
+
+.actionButton {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: calc(14px * var(--ui-scale));
+  cursor: pointer;
+  padding: calc(4px * var(--ui-scale));
+  border-radius: calc(4px * var(--ui-scale));
+
+  line-height: 1;
+}
+
+.actionButton:hover {
+  color: #fff;
+}
+
+.deleteButton:hover {
+  color: var(--status-error);
+}
+
+.renameInput {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.1);
+  border: calc(1px * var(--ui-scale)) solid var(--accent-primary);
+  border-radius: calc(4px * var(--ui-scale));
+  color: #fff;
+  font-size: calc(15px * var(--ui-scale));
+  padding: calc(4px * var(--ui-scale)) calc(8px * var(--ui-scale));
+  outline: none;
+  font-family: var(--app-font);
+}
+
+.emptyMessage {
+  color: #555;
+  font-style: italic;
+  text-align: center;
+  padding: calc(20px * var(--ui-scale));
+  font-size: calc(14px * var(--ui-scale));
+}
+
+.createSection {
+  border-top: calc(1px * var(--ui-scale)) solid var(--bg-tertiary);
+  padding-top: calc(16px * var(--ui-scale));
+}
+
+.createButton {
+  width: 100%;
+  padding: calc(10px * var(--ui-scale));
+  background-color: var(--accent-primary);
+  color: white;
+  border: none;
+  border-radius: calc(6px * var(--ui-scale));
+  cursor: pointer;
+  font-size: calc(14px * var(--ui-scale));
+  font-weight: 500;
+  font-family: var(--app-font);
+}
+
+.createButton:hover {
+  background-color: var(--accent-primary-dark);
+}
+
+.createButton:focus,
+.createButton:focus-visible {
+  outline: none;
+}
+
+.createForm {
+  display: flex;
+  gap: calc(8px * var(--ui-scale));
+}
+
+.createInput {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.1);
+  border: calc(1px * var(--ui-scale)) solid rgba(255, 255, 255, 0.2);
+  border-radius: calc(6px * var(--ui-scale));
+  color: #fff;
+  font-size: calc(14px * var(--ui-scale));
+  padding: calc(8px * var(--ui-scale)) calc(12px * var(--ui-scale));
+  outline: none;
+  font-family: var(--app-font);
+}
+
+.createInput:focus {
+  border-color: var(--accent-primary);
+}
+
+.confirmButton {
+  padding: calc(8px * var(--ui-scale)) calc(16px * var(--ui-scale));
+  background-color: var(--accent-primary);
+  color: white;
+  border: none;
+  border-radius: calc(6px * var(--ui-scale));
+  cursor: pointer;
+  font-size: calc(14px * var(--ui-scale));
+  font-weight: 500;
+  font-family: var(--app-font);
+
+  white-space: nowrap;
+}
+
+.confirmButton:hover {
+  background-color: var(--accent-primary-dark);
+}
+
+.cancelButton {
+  padding: calc(8px * var(--ui-scale)) calc(12px * var(--ui-scale));
+  background: rgba(255, 255, 255, 0.1);
+  color: #aaa;
+  border: none;
+  border-radius: calc(6px * var(--ui-scale));
+  cursor: pointer;
+  font-size: calc(14px * var(--ui-scale));
+  font-family: var(--app-font);
+}
+
+.cancelButton:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* ── Phone: a full-width sheet that comes up from the bottom */
+@media (max-width: 640px) {
+  .overlay {
+    align-items: flex-end;
+  }
+
+  .panel {
+    width: 100%;
+    max-width: none;
+    max-height: 85vh;
+    max-height: 85dvh;
+    box-sizing: border-box;
+    border-radius: calc(16px * var(--ui-scale)) calc(16px * var(--ui-scale)) 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .collectionList {
+    overscroll-behavior: contain;
+  }
+
+  .createForm {
+    flex-wrap: wrap;
+  }
+
+  .createInput {
+    flex: 1 1 100%;
+  }
+
+  .confirmButton,
+  .cancelButton {
+    flex: 1;
+  }
+}
+
+/* Rename and delete only show on hover, and touch can't hover */
+@media (hover: none) and (pointer: coarse) {
+  .rowActions {
+    opacity: 1;
+  }
+}

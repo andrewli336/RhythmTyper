@@ -1,0 +1,128 @@
+# Lints, type-checks and tests every pull request and every push to main: the
+# client (eslint, tsc, vitest, knip), the API (eslint, jest against a Postgres service),
+# the multiplayer triggers (tsc) and the Discord bot (tsc, esbuild)
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  client:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            functions/package-lock.json
+            triggers/package-lock.json
+            discord-bot/package-lock.json
+            desktop/package-lock.json
+      # Every package, since the typed lint rules and knip read their dependencies
+      - run: npm ci
+      - run: npm ci --prefix functions
+      - run: npm ci --prefix triggers
+      - run: npm ci --prefix discord-bot
+      - run: npm ci --prefix desktop
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run knip
+
+  api:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: rhythm_typer_test
+          TZ: UTC
+          PGTZ: UTC
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL_TEST: postgresql://postgres:postgres@localhost:5432/rhythm_typer_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            functions/package-lock.json
+      # The root install is for the replay judge bundle, which the replay tests
+      # use (they're skipped without it)
+      - run: npm ci
+      - run: node scripts/build-headless-replay.ts
+      - run: npm ci
+        working-directory: functions
+      - name: Pin the test database to UTC
+        run: psql "$DATABASE_URL_TEST" -c "ALTER DATABASE rhythm_typer_test SET timezone = 'UTC'"
+      - run: npm run lint
+        working-directory: functions
+      - run: npm run typecheck
+        working-directory: functions
+      - run: npm test
+        working-directory: functions
+
+  triggers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: triggers/package-lock.json
+      - run: npm ci
+        working-directory: triggers
+      - run: npm run typecheck
+        working-directory: triggers
+
+  discord-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: discord-bot/package-lock.json
+      - run: npm ci
+        working-directory: discord-bot
+      - run: npm run typecheck
+        working-directory: discord-bot
+      - run: npm run build
+        working-directory: discord-bot
+
+  desktop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - run: npm ci
+        working-directory: desktop
+      - run: npm run typecheck
+        working-directory: desktop
+      - run: npm run build
+        working-directory: desktop

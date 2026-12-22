@@ -1,0 +1,149 @@
+/* Styles for MapInfoScreen */
+
+/* Container & Background */
+.container {
+  width: 1000px;
+  min-height: 100vh;
+  background-color: #0f0f0f;
+  position: relative;
+  margin: 0 auto;
+}
+
+.backgroundContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 300px;
+  overflow: hidden;
+}
+
+.backgroundImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+}
+
+.backgroundOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, rgba(15,15,15,0.3) 0%, rgba(15,15,15,1) 100%);
+}
+
+/* Content & Layout */
+.content {
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+  width: 100%;
+}
+
+/* Back Button */
+.backButton {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 0.5rem 1rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  color: white;
+  font-size: 0.9rem;
+  cursor: pointer;
+
+  z-index: 10;
+}
+
+.backButton:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+.tab {
+  padding: 1rem 2rem;
+  background-color: transparent;
+  border: none;
+  color: #9ca3af;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+
+  border-bottom: 2px solid transparent;
+}
+
+.activeTab {
+  color: white;
+  border-bottom-color: var(--accent-primary-hover);
+}
+
+/* Tab Content */
+.tabContent {
+  min-height: 400px;
+}
+
+.leaderboardContent {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+/* Loading & Error States */
+.errorMessage {
+  text-align: center;
+  padding: 4rem;
+  color: var(--status-error);
+  font-size: 1.2rem;
+}
+
+/* Mobile: 640px for phones, 1024px for tablets */
+@media (max-width: 1024px) {
+  /* On desktop the page is a fixed 1000px column */
+  .container {
+    width: 100%;
+    max-width: 1000px;
+  }
+}
+
+@media (max-width: 640px) {
+  .content {
+    padding: 1rem;
+  }
+
+  .backButton {
+    top: 12px;
+    left: 12px;
+  }
+
+  .tabs {
+    gap: 0;
+    overflow-x: auto;
+    margin-bottom: 1.25rem;
+    scrollbar-width: none;
+  }
+
+  .tab {
+    padding: 0.75rem 1rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .tabContent {
+    min-height: 0;
+  }
+
+  .leaderboardContent {
+    padding: 1rem;
+  }
+}

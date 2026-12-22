@@ -1,0 +1,87 @@
+/* Pagination */
+.paginationContainer {
+  padding: 2rem;
+  border-top: 1px solid var(--border-secondary);
+  background: var(--bg-primary);
+}
+
+.paginationControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.paginationButton {
+  padding: 0.75rem 1.5rem;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.pageSelector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pageSelectorLabel {
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+.pageInput {
+  width: 80px;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 6px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.pageInputSuffix {
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+@media (max-width: 1024px) {
+  .paginationContainer {
+    padding: 1.25rem 1rem;
+  }
+
+  .paginationControls {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .paginationContainer {
+    padding: 1rem 0.5rem;
+  }
+
+  .paginationControls {
+    gap: 0.5rem;
+    flex-wrap: nowrap;
+  }
+
+  .paginationButton {
+    padding: 0.6rem 0.9rem;
+    white-space: nowrap;
+  }
+
+  .pageSelectorLabel {
+    display: none;
+  }
+
+  .pageInput {
+    width: 56px;
+    padding: 0.5rem 0.25rem;
+  }
+}

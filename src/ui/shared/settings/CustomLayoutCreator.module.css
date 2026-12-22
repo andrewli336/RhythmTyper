@@ -1,0 +1,179 @@
+/* Overlay */
+.overlay {
+  composes: overlay from '../modal.module.css';
+  align-items: center;
+  z-index: 10000;
+}
+
+/* Container */
+.container {
+  background: #1a1a1a;
+  border: 1px solid var(--border-primary, #333);
+  border-radius: 8px;
+  padding: 32px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Title */
+.title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary, #ffffff);
+  text-align: center;
+}
+
+/* Instructions */
+.instructions {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary, #aaa);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* Input Groups */
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inputLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary, #aaa);
+  margin: 0;
+}
+
+/* Input Fields */
+.nameInput,
+.keysInput {
+  width: 100%;
+  padding: 12px;
+  background: #2a2a2a;
+  border: 1px solid var(--border-primary, #333);
+  border-radius: 6px;
+  color: var(--text-primary, #ffffff);
+  font-size: 16px;
+  font-family: 'Nunito', sans-serif;
+}
+
+.nameInput:focus,
+.keysInput:focus {
+  outline: none;
+  border-color: var(--accent-primary, #6366f1);
+}
+
+/* Character Count Row */
+.charCountRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.charCount {
+  font-size: 12px;
+  color: var(--text-secondary, #aaa);
+}
+
+.checkmark {
+  font-size: 16px;
+  font-weight: bold;
+  margin-left: 8px;
+}
+
+.valid {
+  color: var(--status-success);
+}
+
+.invalid {
+  color: var(--status-error);
+}
+
+/* Number row toggle */
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary, #ffffff);
+  cursor: pointer;
+}
+
+.checkboxRow input {
+  accent-color: var(--accent-primary, #6366f1);
+}
+
+/* Error */
+.error {
+  padding: 12px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 6px;
+  color: rgb(239, 68, 68);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.cancelButton,
+.saveButton {
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+
+  border: none;
+}
+
+.cancelButton {
+  background: #2a2a2a;
+  color: var(--text-primary, #ffffff);
+  border: 1px solid var(--border-primary, #333);
+}
+
+.cancelButton:hover {
+  background: #333;
+}
+
+.saveButton {
+  background: var(--accent-primary, #6366f1);
+  color: white;
+}
+
+.saveButton:hover:not(:disabled) {
+  background: #5558e3;
+}
+
+.saveButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .container {
+    width: 95%;
+    padding: 24px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+}

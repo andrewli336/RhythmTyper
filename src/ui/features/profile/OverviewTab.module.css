@@ -1,0 +1,222 @@
+/* The overview tab: description, stats, grades, and pinned, top and first place plays */
+
+.descriptionSectionTab {
+  margin-bottom: 2rem;
+}
+
+.descriptionDisplay {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+
+.descriptionText {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+  flex: 1;
+  white-space: pre-wrap;
+}
+
+.editButton {
+  background-color: transparent;
+  border: 1px solid var(--border-primary);
+  color: var(--text-muted);
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.descriptionEditContainer {
+  width: 100%;
+}
+
+.descriptionTextarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 0.5rem;
+  background-color: var(--bg-form);
+  border: 1px solid var(--border-primary);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  resize: vertical;
+  font-family: inherit;
+  outline: none;
+}
+
+.descriptionActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  justify-content: flex-end;
+}
+
+.charCount {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-right: auto;
+}
+
+.cancelButton {
+  background-color: transparent;
+  border: 1px solid var(--border-primary);
+  color: var(--text-muted);
+  padding: 0.25rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.saveButton {
+  background-color: var(--accent-primary);
+  border: none;
+  color: var(--text-primary);
+  padding: 0.25rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Stats Section */
+.statsSection {
+  margin-bottom: 2rem;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.75rem;
+  max-width: 1200px;
+}
+
+.statCard {
+  background: var(--bg-primary);
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-secondary);
+  min-width: 0;
+}
+
+.statLabel {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 0.5rem;
+}
+
+.statValue {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* Grades Section */
+.gradesSection {
+  margin-bottom: 2rem;
+}
+
+.gradesGrid {
+  display: flex;
+  gap: 1rem;
+}
+
+.gradeCard {
+  background: var(--bg-primary);
+  padding: 1.5rem 2rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-secondary);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.gradeIcon {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.gradeCount {
+  font-size: 20px;
+}
+
+/* Top Plays Section */
+.pinnedSection {
+  margin-bottom: 2rem;
+}
+
+.topPlaysSection {
+  margin-bottom: 2rem;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.viewAllButton {
+  background: transparent;
+  color: var(--accent-primary);
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* First Place Section */
+.firstPlaceSection {
+  margin-top: 2rem;
+}
+
+/* Responsive: below 1024px only adds to the desktop styles */
+@media (max-width: 1024px) {
+  .statsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gradesGrid {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .statCard {
+    padding: 0.75rem;
+  }
+
+  .statValue {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+  }
+
+  .gradesGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .gradeCard {
+    padding: 0.75rem;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .gradeIcon,
+  .gradeCount {
+    font-size: 18px;
+  }
+
+  .sectionHeader {
+    gap: 0.5rem;
+  }
+}

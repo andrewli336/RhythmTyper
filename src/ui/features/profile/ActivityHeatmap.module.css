@@ -1,0 +1,85 @@
+/* Styles for ActivityHeatmap */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.svg {
+  overflow: visible;
+}
+
+.monthLabel {
+  font-size: 11px;
+  fill: var(--text-muted);
+  text-anchor: start;
+}
+
+.dayLabel {
+  font-size: 10px;
+  fill: var(--text-muted);
+  text-anchor: middle;
+}
+
+.cell {
+  cursor: pointer;
+}
+
+.todayCell {
+  stroke: var(--accent-primary);
+  stroke-width: 2;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  justify-content: flex-end;
+  margin-right: 2rem;
+}
+
+.legendLabel {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 0 0.25rem;
+}
+
+.legendCell {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.tooltip {
+  position: fixed;
+  background-color: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  min-width: 120px;
+  text-align: center;
+}
+
+.tooltipDate {
+  margin-bottom: 4px;
+  opacity: 0.9;
+  font-size: 11px;
+}
+
+.tooltipCount {
+  font-weight: bold;
+  font-size: 13px;
+}
+
+/* When the screen is narrower than the chart, scroll it inside its box instead of scrolling the page */
+@media (max-width: 1024px) {
+  .container {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}

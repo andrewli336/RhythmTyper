@@ -1,0 +1,10 @@
+// The multiplayer triggers. `npm run build` compiles them into lib/, and that's
+// what Cloud Functions and the emulator actually load.
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": ["node"]
+  },
+  "include": ["*.ts"]
+}

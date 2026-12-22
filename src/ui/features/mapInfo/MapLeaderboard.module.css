@@ -1,0 +1,232 @@
+/* Styles for MapLeaderboard */
+
+.container {
+  width: 100%;
+}
+
+.loading {
+  text-align: center;
+  padding: 2rem;
+  opacity: 0.7;
+}
+
+.error {
+  text-align: center;
+  padding: 2rem;
+  color: var(--status-error);
+}
+
+.difficultyTabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--border-subtle);
+  padding-bottom: 0.5rem;
+  overflow-x: auto;
+}
+
+.difficultyTab {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: white;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+
+  opacity: 0.7;
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.difficultyTab:hover {
+  opacity: 0.9;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.difficultyTabActive {
+  background: color-mix(in srgb, var(--accent-primary) 30%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary) 50%, transparent);
+  opacity: 1;
+}
+
+.difficultyTabActive:hover {
+  opacity: 1;
+  background: color-mix(in srgb, var(--accent-primary) 30%, transparent);
+}
+
+.starRating {
+  font-size: 0.85rem;
+  color: #9ca3af;
+  font-weight: bold;
+}
+
+.leaderboardContainer {
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+}
+
+.entry:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.rank {
+  width: 40px;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.rank1 {
+  color: #FFD700; /* Gold */
+}
+
+.rank2 {
+  color: #C0C0C0; /* Silver */
+}
+
+.rank3 {
+  color: #CD7F32; /* Bronze */
+}
+
+.rankNormal {
+  color: #9ca3af; /* Gray */
+}
+
+.playerInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.username {
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playTime {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.scoreInfo {
+  text-align: right;
+}
+
+.score {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #9ca3af;
+}
+
+.accuracy {
+  font-size: 0.875rem;
+  color: #9ca3af;
+}
+
+.comboAndMods {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.combo {
+  font-size: 0.875rem;
+  color: #9ca3af;
+}
+
+.mods {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.modChip {
+  background: color-mix(in srgb, var(--accent-primary) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 40%, transparent);
+  padding: 0.125rem 0.25rem;
+  border-radius: 4px;
+  font-size: 0.625rem;
+  font-weight: bold;
+  color: #a5b4fc;
+}
+
+.pp {
+  width: 60px;
+  text-align: right;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #9ca3af;
+}
+
+.noScores {
+  text-align: center;
+  padding: 3rem;
+  opacity: 0.5;
+}
+
+.diffInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Mobile: 640px for phones, 1024px for tablets */
+/* Phones hide the combo, which the score details page still shows */
+@media (max-width: 640px) {
+  .entry {
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .rank {
+    width: auto;
+    min-width: 28px;
+    font-size: 0.95rem;
+  }
+
+  .score,
+  .pp {
+    font-size: 0.95rem;
+  }
+
+  .accuracy {
+    font-size: 0.75rem;
+  }
+
+  .pp {
+    width: auto;
+    min-width: 44px;
+  }
+
+  .combo {
+    display: none;
+  }
+
+  .mods {
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 52px;
+  }
+
+  .leaderboardContainer {
+    max-height: none;
+  }
+}
+

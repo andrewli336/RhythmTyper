@@ -1,0 +1,77 @@
+# Deploys the client to Cloudflare Pages on each push to main, then bumps the RTDB app
+# version so open tabs offer a reload (the version_gate step's marker skips the bump)
+#
+# Needs secrets CLOUDFLARE_API_TOKEN and FIREBASE_SERVICE_ACCOUNT_RHYTHM_TYPER, and
+# variables CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_PAGES_PROJECT
+# Without CLOUDFLARE_PAGES_PROJECT it skips, so a fork's pushes don't fail here
+# The build reads .env.production, so a fork deploying with it edits that file
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bump_version:
+        description: "Bump RTDB app version (prompts clients to refresh)"
+        type: boolean
+        default: true
+
+jobs:
+  deploy:
+    if: vars.CLOUDFLARE_PAGES_PROJECT != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # 22.18+ can run scripts/update-app-version.ts as TypeScript
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set build timestamp
+        run: echo "VITE_BUILD_TIMESTAMP=$(date +%s)000" >> "$GITHUB_ENV"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: dist
+          command: pages deploy . --project-name ${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch main
+
+      # Only the subject line, because contains() on the whole message would
+      # match a body that just mentions the marker
+      - name: Decide whether to bump the app version
+        id: version_gate
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "${{ inputs.bump_version }}" = "true" ]; then
+              echo "bump=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "bump=false" >> "$GITHUB_OUTPUT"
+            fi
+            exit 0
+          fi
+          subject=$(git log -1 --format=%s)
+          case "$subject" in
+            *'[skip version]'*) echo "bump=false" >> "$GITHUB_OUTPUT" ;;
+            *) echo "bump=true" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: Bump RTDB app version
+        if: steps.version_gate.outputs.bump == 'true'
+        run: |
+          echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT_RHYTHM_TYPER }}' > "$HOME/gcloud-service-key.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$HOME/gcloud-service-key.json"
+          npm run update-version
+        env:
+          BUILD_TIMESTAMP: ${{ env.VITE_BUILD_TIMESTAMP }}

@@ -1,0 +1,231 @@
+/* The map page header: title and details, icon buttons, status, preview and the admin/mapper actions */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  padding-top: 100px;
+  padding-right: 3rem;
+}
+
+.headerInfo {
+  flex: 1;
+}
+
+.headerActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+/* Title Section */
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: white;
+}
+
+.artist {
+  font-size: 1.5rem;
+  color: #9ca3af;
+  margin-bottom: 0.5rem;
+}
+
+.metaInfo {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.language {
+  font-size: 0.9rem;
+  color: var(--accent-primary-hover);
+  padding: 0.25rem 0.75rem;
+  background-color: rgba(129, 140, 248, 0.2);
+  border-radius: 4px;
+  border: 1px solid rgba(129, 140, 248, 0.4);
+}
+
+.explicit {
+  font-size: 0.9rem;
+  color: var(--status-error);
+  padding: 0.25rem 0.75rem;
+  background-color: rgba(239, 68, 68, 0.2);
+  border-radius: 4px;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  font-weight: 600;
+}
+
+.mapper {
+  font-size: 1rem;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
+}
+
+.mapperName {
+  color: var(--accent-primary-hover);
+  cursor: pointer;
+}
+
+.submittedDate {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* Icon Buttons */
+.headerIconButtons {
+  position: relative; /* So the favorites context menu positions itself against this */
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.iconButton {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconButton:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.iconButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Action Buttons */
+.actionButtons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.playButton {
+  padding: 0.75rem 2rem;
+  background-color: var(--accent-primary-hover);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rankButton {
+  padding: 0.75rem 1.5rem;
+  background-color: #f59e0b;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.editButton {
+  padding: 0.75rem 1.5rem;
+  background-color: #3b82f6;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.editButton:hover {
+  background-color: #2563eb;
+}
+
+.deleteButton {
+  padding: 0.75rem 1.5rem;
+  background-color: #ef4444;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Preview Progress */
+.previewProgressBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.previewProgressFill {
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Mobile: 640px for phones, 1024px for tablets */
+@media (max-width: 1024px) {
+  .header {
+    padding-right: 0;
+    gap: 1.5rem;
+  }
+
+  .title {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 640px) {
+  /* The title block first, then status, preview and actions on one row that wraps */
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding-top: 64px;
+    margin-bottom: 1.5rem;
+  }
+
+  .headerActions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-left: 0;
+    gap: 0.75rem;
+  }
+
+  .headerActions .playButton {
+    margin-top: 0 !important; /* Undoes the inline offset under the badge that's there for desktop */
+  }
+
+  .actionButtons {
+    flex-wrap: wrap;
+    flex-basis: 100%;
+  }
+
+  .title {
+    font-size: 1.6rem;
+  }
+
+  .artist {
+    font-size: 1.1rem;
+  }
+
+  .metaInfo {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}

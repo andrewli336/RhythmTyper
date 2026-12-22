@@ -1,0 +1,137 @@
+/* SettingsPanel styles */
+
+.settingsPanel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: calc(400px * var(--ui-scale, 1));
+  height: 100%;
+  background-color: var(--overlay-light);
+  border: 1px solid var(--border-primary);
+  border-radius: calc(8px * var(--ui-scale, 1));
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease-in-out;
+  box-shadow: 2px 0 10px var(--shadow-medium);
+  backdrop-filter: blur(20px);
+}
+
+.settingsPanelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(20px * var(--ui-scale, 1));
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.settingsTitle {
+  color: var(--text-primary);
+  font-size: calc(24px * var(--ui-scale, 1));
+  font-weight: bold;
+  margin: 0;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: calc(20px * var(--ui-scale, 1));
+  cursor: pointer;
+  padding: calc(4px * var(--ui-scale, 1)) calc(8px * var(--ui-scale, 1));
+  border-radius: calc(4px * var(--ui-scale, 1));
+}
+
+.closeButton:hover {
+  color: var(--text-primary);
+}
+
+/* The search sits between the header and the list, so it stays put while the list scrolls */
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: calc(8px * var(--ui-scale, 1));
+  margin: calc(12px * var(--ui-scale, 1)) calc(20px * var(--ui-scale, 1)) 0;
+  padding: 0 calc(12px * var(--ui-scale, 1));
+  background-color: var(--bg-form);
+  border: 1px solid var(--border-primary);
+  border-radius: calc(6px * var(--ui-scale, 1));
+  color: var(--text-muted);
+}
+
+.searchBar:focus-within {
+  border-color: var(--accent-primary);
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  padding: calc(8px * var(--ui-scale, 1)) 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: calc(14px * var(--ui-scale, 1));
+  font-family: 'Nunito', sans-serif;
+}
+
+/* No browser clear button, since Escape clears it */
+.searchInput::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.searchInput::placeholder {
+  color: var(--text-muted);
+}
+
+.searchEmpty {
+  color: var(--text-muted);
+  font-size: calc(14px * var(--ui-scale, 1));
+  margin: 0;
+}
+
+.settingsContent {
+  flex: 1;
+  overflow-y: auto;
+  padding: calc(20px * var(--ui-scale, 1));
+}
+
+/* ---- Tablet / phone / touch ---- */
+
+@media (max-width: 1024px) {
+  .settingsPanel {
+    max-width: 100%;
+    padding-left: env(safe-area-inset-left);
+  }
+
+  .settingsContent {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: calc(20px * var(--ui-scale, 1) + env(safe-area-inset-bottom));
+  }
+}
+
+/* A full-screen sheet on phones, where the close button is the only way out */
+@media (max-width: 640px) {
+  .settingsPanel {
+    width: 100%;
+    border: none;
+    border-radius: 0;
+    background-color: rgba(10, 10, 20, 0.94);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .settingsPanelHeader {
+    padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+  }
+
+  .settingsContent {
+    padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+  }
+
+  /* At 16px, iOS doesn't zoom in when you focus a control */
+  .searchInput {
+    font-size: 16px;
+  }
+}

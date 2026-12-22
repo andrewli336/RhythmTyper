@@ -1,0 +1,24 @@
+{
+  "name": "rhythm-typer-triggers",
+  "description": "The multiplayer Realtime Database triggers, deployed to Cloud Functions",
+  "private": true,
+  "license": "MIT",
+  "main": "lib/index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "build": "esbuild index.ts roomIndex.ts --outdir=lib --platform=node --format=cjs --target=node22 --log-level=warning",
+    "typecheck": "tsc -p .",
+    "deploy": "firebase deploy --only functions"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.6.0",
+    "firebase-functions": "^6.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.25.12",
+    "typescript": "~6.0.3"
+  }
+}

@@ -1,0 +1,108 @@
+/* The leaderboard's user search (the search box in the filter bar) */
+
+.searchContainer {
+  position: relative;
+}
+
+.searchInput {
+  padding: 0.75rem 1.25rem;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  font-size: 14px;
+  min-width: 160px;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--accent-primary-hover);
+  background: var(--bg-panel-hover);
+}
+
+.searchInput::placeholder {
+  color: var(--text-dim);
+}
+
+.searchResults {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.searchResultItem {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-secondary);
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.searchResultItem:last-child {
+  border-bottom: none;
+}
+
+.searchResultItem:hover {
+  background: var(--bg-panel-hover);
+}
+
+.searchResultUser {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.searchResultUsername {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.searchResultStats {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.searchResultRank {
+  font-size: 13px;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.searchResultPP {
+  font-size: 13px;
+  color: var(--accent-primary-hover);
+  font-weight: 700;
+}
+
+.searchLoading,
+.searchNoResults {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 13px;
+  padding: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .searchContainer {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .searchInput {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}

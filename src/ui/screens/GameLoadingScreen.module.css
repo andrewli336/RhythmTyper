@@ -1,0 +1,16 @@
+.container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-primary);
+  overflow: hidden;
+  cursor: default;
+}
+
+.canvas {
+  border: none;
+  outline: none;
+  cursor: default;
+}

@@ -1,0 +1,393 @@
+/* TopBar styles */
+
+.topBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(60px * var(--ui-scale, 1));
+  background-color: #000000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 calc(20px * var(--ui-scale, 1));
+  z-index: 100;
+  backdrop-filter: blur(calc(10px * var(--ui-scale, 1)));
+  border-bottom: calc(1px * var(--ui-scale, 1)) solid var(--border-subtle);
+}
+
+.leftButtons,
+.rightButtons {
+  display: flex;
+  gap: calc(10px * var(--ui-scale, 1));
+  align-items: center;
+}
+
+.button {
+  width: calc(40px * var(--ui-scale, 1));
+  height: calc(40px * var(--ui-scale, 1));
+  padding: 0;
+  border-radius: calc(8px * var(--ui-scale, 1));
+  border: none;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: calc(16px * var(--ui-scale, 1));
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  backdrop-filter: blur(calc(5px * var(--ui-scale, 1)));
+}
+
+.button:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 calc(15px * var(--ui-scale, 1)) rgba(255, 255, 255, 0.3);
+}
+
+.button.active {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.button:disabled:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+.profileButton {
+  width: calc(40px * var(--ui-scale, 1));
+  height: calc(40px * var(--ui-scale, 1));
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  backdrop-filter: blur(calc(5px * var(--ui-scale, 1)));
+  padding: 0;
+  overflow: hidden;
+}
+
+.profileButton:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 calc(15px * var(--ui-scale, 1)) rgba(255, 255, 255, 0.3);
+}
+
+.profileButton.guest {
+  border: calc(2px * var(--ui-scale, 1)) dashed rgba(255, 255, 255, 0.3);
+  background-color: transparent;
+  cursor: default;
+}
+
+.profileButton.guest:hover {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.profileImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.guestIcon {
+  font-size: calc(18px * var(--ui-scale, 1));
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: bold;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-right: calc(5px * var(--ui-scale, 1));
+}
+
+.username {
+  color: #ffffff;
+  font-size: calc(14px * var(--ui-scale, 1));
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.username.clickable {
+  cursor: pointer;
+}
+
+.username.clickable:hover {
+  opacity: 1;
+}
+
+.userStats {
+  display: flex;
+  align-items: center;
+  gap: calc(6px * var(--ui-scale, 1));
+}
+
+.userRank {
+  color: #ffcc22;
+  font-size: calc(12px * var(--ui-scale, 1));
+  font-weight: 600;
+  opacity: 0.8;
+  cursor: pointer;
+
+  position: relative;
+  display: inline-block;
+}
+
+.userRank:hover {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.userRank.improving {
+  color: #4fc04f;
+}
+
+.userRank.declining {
+  color: #ff4444;
+}
+
+.statSeparator {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: calc(12px * var(--ui-scale, 1));
+  font-weight: 600;
+}
+
+.rankIndicator {
+  position: absolute;
+  left: 100%;
+  margin-left: calc(4px * var(--ui-scale, 1));
+  font-size: calc(12px * var(--ui-scale, 1));
+  animation: fadeUpOut 1s ease-out forwards;
+}
+
+.rankIndicator.down {
+  animation: fadeDownOut 1s ease-out forwards;
+}
+
+.userPP {
+  color: #ffcc22;
+  font-size: calc(12px * var(--ui-scale, 1));
+  font-weight: 600;
+  opacity: 0.8;
+  cursor: pointer;
+
+  position: relative;
+  display: inline-block;
+}
+
+.userPP:hover {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.userPP.ppUp {
+  color: #4fc04f;
+}
+
+.userPP.ppDown {
+  color: #ff4444;
+}
+
+.ppIndicator {
+  position: absolute;
+  left: 100%;
+  margin-left: calc(4px * var(--ui-scale, 1));
+  font-size: calc(12px * var(--ui-scale, 1));
+  animation: fadeUpOut 1s ease-out forwards;
+}
+
+.ppIndicator.down {
+  animation: fadeDownOut 1s ease-out forwards;
+}
+
+/* Right after the left buttons, since at a fixed 200px the chat button ran into it */
+.onlineCounter {
+  margin-left: calc(40px * var(--ui-scale, 1));
+  margin-right: auto;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: calc(8px * var(--ui-scale, 1));
+  padding: calc(8px * var(--ui-scale, 1)) calc(16px * var(--ui-scale, 1));
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: calc(20px * var(--ui-scale, 1));
+  border: calc(1px * var(--ui-scale, 1)) solid var(--border-subtle);
+  cursor: default;
+}
+
+.onlineCounter.clickable {
+  cursor: pointer;
+}
+
+/* The same hover as the TopBar buttons (settings and home) */
+.onlineCounter.clickable:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 calc(15px * var(--ui-scale, 1)) rgba(255, 255, 255, 0.3);
+}
+
+.onlineIndicator {
+  font-size: calc(8px * var(--ui-scale, 1));
+}
+
+.onlineIndicator.online {
+  color: var(--status-success);
+}
+
+.onlineIndicator.offline {
+  color: #fbbf24;
+}
+
+.onlineText {
+  font-size: calc(14px * var(--ui-scale, 1));
+  font-weight: 500;
+}
+
+.onlineText.online {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.onlineText.offline {
+  color: #fbbf24;
+}
+
+.offlineHint {
+  margin-left: calc(4px * var(--ui-scale, 1));
+  opacity: 0.7;
+}
+
+.versionAlert {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: calc(8px * var(--ui-scale, 1));
+  padding: calc(8px * var(--ui-scale, 1)) calc(16px * var(--ui-scale, 1));
+  background-color: rgba(251, 191, 36, 0.15);
+  border-radius: calc(20px * var(--ui-scale, 1));
+  border: calc(1px * var(--ui-scale, 1)) solid rgba(251, 191, 36, 0.4);
+  cursor: pointer;
+}
+
+.versionAlert:hover {
+  background-color: rgba(251, 191, 36, 0.25);
+  border-color: rgba(251, 191, 36, 0.6);
+  box-shadow: 0 0 calc(15px * var(--ui-scale, 1)) rgba(251, 191, 36, 0.3);
+}
+
+.versionAlertText {
+  font-size: calc(14px * var(--ui-scale, 1));
+  font-weight: 600;
+  color: #fbbf24;
+}
+
+@keyframes fadeUpOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(calc(-10px * var(--ui-scale, 1)));
+  }
+}
+
+@keyframes fadeDownOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(calc(10px * var(--ui-scale, 1)));
+  }
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+/* ---- Tablet / phone / touch ---- */
+
+@media (max-width: 1024px) {
+  /* On landscape phones the notch is on one side */
+  .topBar {
+    padding-left: max(calc(20px * var(--ui-scale, 1)), env(safe-area-inset-left));
+    padding-right: max(calc(20px * var(--ui-scale, 1)), env(safe-area-inset-right));
+  }
+}
+
+@media (max-width: 640px) {
+  .topBar {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+    gap: 8px;
+  }
+
+  .leftButtons,
+  .rightButtons {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  /* The counter sits right up against the left buttons and only shows the number */
+  .onlineCounter {
+    margin-left: 0;
+    padding: 6px 10px;
+    gap: 6px;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .onlineLabel {
+    display: none;
+  }
+
+  /* The avatar already opens the profile, and the name and rank don't fit */
+  .userInfo {
+    display: none;
+  }
+
+  /* There's no room in the bar, so the update alert floats just below it */
+  .versionAlert {
+    top: calc(60px * var(--ui-scale, 1) + 8px);
+    white-space: nowrap;
+  }
+
+  .versionAlertLong {
+    display: none;
+  }
+}
+
+/* The unread marker on the chat button */
+.chatButton {
+  position: relative;
+}
+
+.unreadDot {
+  position: absolute;
+  top: calc(5px * var(--ui-scale, 1));
+  right: calc(5px * var(--ui-scale, 1));
+  width: calc(10px * var(--ui-scale, 1));
+  height: calc(10px * var(--ui-scale, 1));
+  border-radius: 50%;
+  background-color: #ff3b3b;
+  box-shadow: 0 0 0 calc(2px * var(--ui-scale, 1)) rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}

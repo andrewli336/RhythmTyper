@@ -1,0 +1,128 @@
+.header {
+  padding: 2rem 3rem;
+  border-bottom: 1px solid var(--border-subtle);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.title {
+  font-size: var(--title-size, 2.5rem);
+  margin-bottom: 1.5rem;
+  color: var(--accent-primary-hover);
+}
+
+.searchContainer {
+  margin-bottom: 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.searchInput {
+  width: 100%;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  outline: none;
+}
+
+.searchInput:focus {
+  border-color: var(--accent-primary);
+  background-color: var(--bg-secondary);
+}
+
+.searchInput:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.filterRow {
+  display: flex;
+  gap: var(--filter-gap, 2rem);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filterGroup {
+  display: flex;
+  align-items: center;
+}
+
+.filterLabel {
+  color: var(--text-secondary);
+}
+
+.select {
+  background-color: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  outline: none;
+  cursor: pointer;
+}
+
+.select:focus {
+  border-color: var(--accent-primary);
+  background-color: var(--bg-secondary);
+}
+
+.select:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.checkbox {
+  cursor: pointer;
+}
+
+.checkbox:disabled {
+  opacity: 0.5;
+}
+
+/* Mobile: 640px for phones, 1024px for tablets */
+@media (max-width: 1024px) {
+  .header {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .filterRow {
+    gap: 1rem 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .header {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .title {
+    font-size: min(var(--title-size, 2.5rem), 1.75rem);
+  }
+
+  /* Each select fills its own row, with checkboxes two to a row below */
+  .filterRow {
+    gap: 0.75rem 1rem;
+  }
+
+  .selectGroup {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .selectGroup .filterLabel {
+    flex: 0 0 5.5rem;
+  }
+
+  .selectGroup .select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .checkGroup {
+    flex: 1 1 calc(50% - 0.5rem);
+    min-width: 0;
+  }
+}
+

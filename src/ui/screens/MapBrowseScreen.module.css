@@ -1,0 +1,38 @@
+.container {
+  min-height: 100vh;
+  background-color: var(--bg-pure);
+  color: var(--text-primary);
+  min-width: 100%;
+  box-sizing: border-box;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  color: var(--accent-primary-hover);
+}
+
+.resultsCount {
+  padding: 1rem 3rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Mobile: 640px for phones, 1024px for tablets */
+@media (max-width: 1024px) {
+  .resultsCount {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .resultsCount {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}

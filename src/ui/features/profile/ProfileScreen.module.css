@@ -1,0 +1,113 @@
+/* Styles for ProfileScreen */
+
+/* Container & Header */
+.container {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--bg-pure);
+  color: var(--text-primary);
+  font-family: var(--app-font);
+}
+
+/* Turn off the global button hover transform, because it makes things flicker */
+.container button,
+.container button:hover {
+  transform: none;
+}
+
+.header {
+  padding: 1rem 2rem;
+  border-bottom: 1px solid var(--border-secondary);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.backButton {
+  padding: 0.5rem 1rem;
+  background: var(--border-secondary);
+  color: var(--text-primary);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-secondary);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.tab {
+  padding: 1rem 2rem;
+  background: transparent;
+  color: var(--text-dim);
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.activeTab {
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--accent-primary);
+}
+
+/* Content */
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem 2rem 2rem;
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 1.2rem;
+  color: var(--status-error);
+}
+
+/* Responsive: below 1024px only adds to the desktop styles */
+@media (max-width: 1024px) {
+  .header {
+    padding: 0.75rem 1rem;
+  }
+
+  /* The tab bar scrolls inside itself instead of making the page wider */
+  .tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 0.875rem 1.25rem;
+  }
+
+  .content {
+    padding: 1rem 1rem 2rem 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .tab {
+    padding: 0.75rem 1rem;
+    font-size: 15px;
+  }
+
+  .content {
+    padding: 1rem 0.75rem 1.5rem 0.75rem;
+  }
+}

@@ -1,0 +1,106 @@
+/* The player's name, location (with the region editor) and when they joined */
+
+/* User Details */
+.userDetails {
+  flex: 1;
+  max-width: 550px;
+}
+
+.username {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.userMeta {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.country {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.region {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.joinDate {
+  color: var(--text-dim);
+  font-size: 14px;
+  margin-top: 0.5rem;
+}
+
+/* Region Selector */
+.regionSelect {
+  padding: 0.2rem 0.4rem;
+  background-color: var(--bg-form);
+  border: 1px solid var(--border-primary);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  max-width: 160px;
+  margin-left: 0.5rem;
+  cursor: pointer;
+}
+
+.regionSelect:focus {
+  border-color: var(--accent-primary);
+  outline: none;
+}
+
+.regionSelect:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.editRegionButton {
+  background-color: transparent;
+  border: 1px solid var(--border-primary);
+  border-radius: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.7rem;
+  padding: 0.15rem 0.4rem;
+  margin-left: 0.25rem;
+}
+
+.editRegionButton:hover {
+  border-color: var(--accent-primary);
+  color: var(--text-primary);
+}
+
+/* Responsive: below 1024px only adds to the desktop styles */
+@media (max-width: 1024px) {
+  .userDetails {
+    min-width: 0;
+  }
+
+  .username {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 640px) {
+  .userDetails {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .username {
+    font-size: 24px;
+  }
+
+  .userMeta {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+}

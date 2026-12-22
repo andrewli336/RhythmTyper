@@ -1,0 +1,52 @@
+/* Setting controls: the offset buttons and the toggle switch */
+
+.offsetButton {
+  padding: calc(4px * var(--ui-scale, 1)) calc(6px * var(--ui-scale, 1));
+  margin-left: calc(-12px * var(--ui-scale, 1));
+  background-color: var(--bg-form);
+  border: 1px solid var(--border-primary);
+  border-radius: calc(4px * var(--ui-scale, 1));
+  color: var(--text-primary);
+  font-size: calc(14px * var(--ui-scale, 1));
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.offsetButton:hover {
+  background-color: var(--bg-panel-hover);
+}
+
+/* Toggle Switch */
+.toggleContainer {
+  position: relative;
+  display: inline-block;
+  width: calc(50px * var(--ui-scale, 1));
+  height: calc(24px * var(--ui-scale, 1));
+  cursor: pointer;
+}
+
+.toggleInput {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggleSlider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: calc(12px * var(--ui-scale, 1));
+}
+
+.toggleThumb {
+  position: absolute;
+  content: "";
+  height: calc(20px * var(--ui-scale, 1));
+  width: calc(20px * var(--ui-scale, 1));
+  left: calc(2px * var(--ui-scale, 1));
+  bottom: calc(2px * var(--ui-scale, 1));
+  background-color: white;
+  border-radius: 50%;
+}

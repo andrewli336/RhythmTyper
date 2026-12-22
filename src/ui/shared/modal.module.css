@@ -1,0 +1,13 @@
+/* The dimmed backdrop a DOM modal sits on
+   Each module adds its own z-index and align-items, since a composed class isn't
+   guaranteed to come first in the bundle */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--overlay-dark);
+  display: flex;
+  justify-content: center;
+}

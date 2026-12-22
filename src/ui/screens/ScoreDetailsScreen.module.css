@@ -1,0 +1,393 @@
+/* Styles for the ScoreDetailsScreen component */
+
+.container {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Header */
+.header {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-secondary);
+  padding: 2rem 0;
+  margin-bottom: 2rem;
+}
+
+.backButtonContainer {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  margin-bottom: 1rem;
+}
+
+.backButton {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0.5rem 0;
+
+  opacity: 1;
+}
+
+.backButton:hover {
+  opacity: 0.8;
+}
+
+.backButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Map Header */
+.mapHeader {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.mapTitle {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 0 0 0.5rem 0;
+
+  cursor: pointer;
+}
+
+.mapTitle:hover {
+  color: var(--accent-primary);
+}
+
+.mapArtist {
+  font-size: 18px;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.mapDifficulty {
+  font-size: 16px;
+  color: var(--text-dim);
+}
+
+/* Main Score Display */
+.mainScoreDisplay {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+}
+
+.gradeDisplay {
+  text-align: center;
+}
+
+.grade {
+  font-size: 80px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.scoreInfo {
+  text-align: left;
+}
+
+.scoreValue {
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.accuracyValue {
+  font-size: 24px;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.ppDisplay {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.ppValue {
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--accent-primary);
+}
+
+.ppLabel {
+  font-size: 20px;
+  color: var(--accent-primary);
+}
+
+/* Content */
+.content {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem 2rem;
+}
+
+.statsSection {
+  margin-bottom: 2rem;
+}
+
+.sectionTitle {
+  font-size: 20px;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.statCard {
+  background: var(--bg-primary);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-secondary);
+}
+
+.statLabel {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.statValue {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Judgments */
+.judgmentsSection {
+  margin-bottom: 2rem;
+}
+
+.judgmentsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.judgmentCard {
+  background: var(--bg-primary);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-secondary);
+  text-align: center;
+}
+
+.judgmentLabel {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.judgmentValue {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+/* Player */
+.playerSection {
+  margin-bottom: 2rem;
+}
+
+.playerCard {
+  background: var(--bg-primary);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-secondary);
+}
+
+.playerName {
+  font-size: 18px;
+  text-align: center;
+}
+
+.playerLink {
+  color: var(--accent-primary);
+  cursor: pointer;
+}
+
+.playerLink:hover {
+  text-decoration: underline;
+}
+
+/* Replay */
+.replaySection {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.downloadButton {
+  padding: 1rem 2rem;
+  font-size: 16px;
+  background-color: var(--accent-primary);
+  color: var(--text-primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+
+  font-weight: 500;
+}
+
+.downloadButton:hover {
+  background-color: var(--accent-primary-hover);
+}
+
+.downloadButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Loading & Error States */
+.loadingContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+}
+
+.loadingText {
+  font-size: 18px;
+  color: var(--text-dim);
+}
+
+.errorContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+  gap: 2rem;
+}
+
+.errorText {
+  font-size: 18px;
+  color: var(--status-error);
+}
+
+/* Responsive styles, which leave desktop above 1024px alone */
+
+@media (max-width: 1024px) {
+  .mapTitle {
+    overflow-wrap: anywhere;
+  }
+
+  /* There can be up to five judgment cards, so let them flow instead of fixing it at four */
+  .judgmentsGrid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .header {
+    padding: 1rem 0 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .backButtonContainer,
+  .mapHeader,
+  .mainScoreDisplay {
+    padding: 0 1rem;
+  }
+
+  .mapHeader {
+    margin-bottom: 1.25rem;
+  }
+
+  .mapTitle {
+    font-size: 22px;
+  }
+
+  .mapArtist {
+    font-size: 15px;
+  }
+
+  .mapDifficulty {
+    font-size: 14px;
+  }
+
+  .mainScoreDisplay {
+    gap: 1.25rem;
+  }
+
+  .grade {
+    font-size: 56px;
+  }
+
+  .scoreValue {
+    font-size: 26px;
+    margin-bottom: 0.25rem;
+  }
+
+  .accuracyValue {
+    font-size: 18px;
+    margin-bottom: 0.25rem;
+  }
+
+  .ppValue {
+    font-size: 24px;
+  }
+
+  .ppLabel {
+    font-size: 16px;
+  }
+
+  .content {
+    padding: 0 1rem 1.5rem;
+  }
+
+  .sectionTitle {
+    font-size: 18px;
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .judgmentsGrid {
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .statCard,
+  .judgmentCard,
+  .playerCard {
+    padding: 0.875rem;
+  }
+
+  .statValue {
+    font-size: 20px;
+  }
+
+  .judgmentValue {
+    font-size: 24px;
+  }
+
+  .replaySection {
+    gap: 0.5rem;
+  }
+
+  .downloadButton {
+    flex: 1 1 140px;
+    padding: 0.875rem 1rem;
+  }
+}
+

@@ -1,0 +1,128 @@
+/* The status-change and delete confirmation dialogs */
+
+/* Modal */
+.modalOverlay {
+  composes: overlay from '../../shared/modal.module.css';
+  align-items: center;
+  z-index: 1000;
+}
+
+.modalContent {
+  background-color: #1f1f1f;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow: auto;
+  border: 1px solid var(--border-subtle);
+}
+
+.modalTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--accent-primary-hover);
+  text-align: center;
+}
+
+.modalSubtitle {
+  font-size: 1.1rem;
+  color: #9ca3af;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.confirmationMessage {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.warningText {
+  font-size: 0.9rem;
+  color: #fbbf24;
+  margin-top: 1rem;
+}
+
+.difficultyPreview {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+}
+
+.previewTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: #e5e7eb;
+}
+
+.difficultyPreviewItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  margin-bottom: 0.25rem;
+  background-color: rgba(255, 255, 255, 0.03);
+  border-radius: 4px;
+}
+
+.modalButtons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.cancelButton {
+  padding: 0.75rem 1.5rem;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #9ca3af;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.cancelButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.confirmButton {
+  padding: 0.75rem 1.5rem;
+  background-color: #22c55e;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.deleteConfirmButton {
+  padding: 0.75rem 1.5rem;
+  background-color: #dc2626;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.deleteConfirmButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .modalContent {
+    padding: 1.25rem;
+    width: calc(100% - 2rem);
+  }
+
+  .modalButtons {
+    flex-wrap: wrap;
+  }
+}

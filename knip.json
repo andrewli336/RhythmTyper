@@ -1,0 +1,51 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": [
+        "src/main.tsx",
+        "scripts/*.ts",
+        "workers/ssr-router/worker.ts",
+        "src/core/systems/formulas/fallbacks/*.js"
+      ],
+      "project": [
+        "src/**/*.{ts,tsx,js}",
+        "shared/**/*.ts",
+        "scripts/**/*.ts",
+        "workers/**/*.ts",
+        "eslint-rules/**/*.ts"
+      ],
+      "ignoreDependencies": [
+        "pg"
+      ]
+    },
+    "functions": {
+      "entry": [
+        "src/**/*Worker.ts",
+        "test/**/*.{ts,js}",
+        "jest.*.js"
+      ],
+      "project": [
+        "**/*.{ts,js}"
+      ]
+    },
+    "triggers": {
+      "project": [
+        "*.ts"
+      ],
+      "ignoreBinaries": [
+        "firebase"
+      ]
+    },
+    "discord-bot": {
+      "project": [
+        "*.ts"
+      ]
+    },
+    "desktop": {
+      "project": [
+        "*.ts"
+      ]
+    }
+  }
+}

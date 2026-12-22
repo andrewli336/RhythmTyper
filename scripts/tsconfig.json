@@ -1,0 +1,13 @@
+// The repo's scripts, which run as plain `node scripts/x.ts` (Node strips the types).
+// The ESLint rules are here too, since they're tooling as well.
+// headlessReplayEntry.ts re-exports client code, so the root tsconfig checks that one.
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "allowImportingTsExtensions": true
+  },
+  "include": ["*.ts", "../eslint-rules/*.ts"],
+  "exclude": ["headlessReplayEntry.ts"]
+}

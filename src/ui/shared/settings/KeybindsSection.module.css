@@ -1,0 +1,38 @@
+/* Keybind Buttons */
+.keybindButton {
+  padding: calc(8px * var(--ui-scale, 1)) calc(16px * var(--ui-scale, 1));
+  background-color: var(--bg-form);
+  border: 1px solid var(--border-primary);
+  border-radius: calc(6px * var(--ui-scale, 1));
+  color: var(--text-primary);
+  font-size: calc(14px * var(--ui-scale, 1));
+  cursor: pointer;
+  width: calc(120px * var(--ui-scale, 1));
+  text-align: center;
+}
+
+.keybindButton:hover {
+  background-color: var(--bg-panel-hover);
+}
+
+.keybindButtonActive {
+  background-color: var(--accent-primary);
+}
+
+.keybindButtonUnbound {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.keybindControls {
+  display: flex;
+  align-items: center;
+  gap: calc(12px * var(--ui-scale, 1));
+  flex: 1;
+}
+
+@media (max-width: 640px) {
+  .keybindControls {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,292 @@
+.mapCard {
+  display: flex;
+  background-color: var(--bg-primary);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+
+  height: 120px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 2px 4px var(--shadow-light);
+  width: 100%;
+}
+
+.mapCard:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.mapCard:hover .playOverlay {
+  opacity: 1;
+}
+
+.cardImageContainer {
+  position: relative;
+  width: var(--thumb-size, 120px);
+  height: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cardImagePlaceholder {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+.playOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+}
+
+.playOverlayActive {
+  opacity: 1 !important;
+}
+
+.playIconSmall {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+}
+
+.downloadProgressSmall {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.circularProgressContainer {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circularProgressSvg {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  transform: scale(1);
+}
+
+.pauseIconCircular {
+  font-size: 20px;
+  color: var(--text-primary);
+  position: relative;
+  z-index: 1;
+}
+
+.cardMainContent {
+  flex: 1;
+  padding: 0.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: 0.15rem;
+}
+
+.cardTitleSection {
+  /* Holds the title and artist */
+}
+
+.songTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.explicitBadge {
+  margin-left: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--status-error);
+  font-weight: 700;
+}
+
+.artistName {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.cardMapperSection {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.mapperName {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.cardStatsRow {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.statInline {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.statIcon {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+.cardStatusSection {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.statusPill {
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  /* White rather than --text-primary, since a themed colour
+     turns unreadable on the fixed status colour in light themes */
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+.difficultyPills {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+
+.keyModeGroup {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.keyModePill {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Its own block, because text-box only trims block boxes
+   Without the trim, Nunito's uneven font box puts the capsule about 0.3em too high */
+.keyModeText {
+  display: block;
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+}
+
+@supports not (text-box: trim-both cap alphabetic) {
+  .keyModeText {
+    padding-top: 0.3em;
+  }
+}
+
+.difficultyPill {
+  width: 4px;
+  height: 20px;
+  border-radius: 2px;
+}
+
+.cardActionsSection {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  min-width: 50px;
+}
+
+.actionButton {
+  width: var(--action-size, 36px);
+  height: var(--action-size, 36px);
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.actionButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Mobile: cards are narrower than desktop's 400px minimum, so text is cut short
+   rather than spilling out of the fixed-height card */
+@media (max-width: 1024px) {
+  .cardImageContainer {
+    width: min(var(--thumb-size, 120px), 100px);
+  }
+
+  .artistName,
+  .mapperName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mapperName {
+    display: block;
+  }
+
+  .cardStatsRow {
+    overflow: hidden;
+    gap: 0.6rem !important; /* The inline uiScale gap is sized for desktop */
+  }
+
+  .statInline {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .cardMainContent {
+    padding-left: 0.75rem !important; /* The inline uiScale padding is sized for desktop */
+    padding-right: 0.5rem !important;
+  }
+}
+
+/* The preview button only shows on hover, and touch can't hover */
+@media (hover: none) and (pointer: coarse) {
+  .playOverlay {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+}

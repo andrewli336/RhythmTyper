@@ -1,0 +1,293 @@
+/* The same flat dialog style as CollectionsPanel and SettingsPanel
+   Colours come from the theme variables, because applyTheme() swaps them */
+
+.overlay {
+  composes: overlay from './modal.module.css';
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal {
+  background-color: var(--bg-primary);
+  border-radius: calc(12px * var(--ui-scale, 1));
+  padding: calc(2rem * var(--ui-scale, 1));
+  width: 90%;
+  max-width: calc(450px * var(--ui-scale, 1));
+  /* The signup and profile steps are tallest, so short screens scroll instead of cutting them off */
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  border: calc(1px * var(--ui-scale, 1)) solid var(--border-subtle);
+  animation: popIn 0.2s ease-out;
+}
+
+.closeButton {
+  position: absolute;
+  top: calc(0.75rem * var(--ui-scale, 1));
+  right: calc(0.75rem * var(--ui-scale, 1));
+  width: calc(2rem * var(--ui-scale, 1));
+  height: calc(2rem * var(--ui-scale, 1));
+  background: none;
+  border: none;
+  /* index.css styles every plain <button>, so we turn off its padding and drop shadow here */
+  padding: 0;
+  box-shadow: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeButton:hover {
+  background: none;
+  color: var(--text-primary);
+}
+
+.closeButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.title {
+  font-size: calc(1.75rem * var(--ui-scale, 1));
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: calc(0.5rem * var(--ui-scale, 1));
+  color: var(--text-primary);
+}
+
+.content {
+  margin-top: calc(1.5rem * var(--ui-scale, 1));
+  display: flex;
+  flex-direction: column;
+  gap: calc(1rem * var(--ui-scale, 1));
+}
+
+/* Provider and submit buttons share one filled look so no option
+   outweighs the rest, which is also why it's not Google's brand blue */
+.providerButton,
+.submitButton {
+  width: 100%;
+  padding: calc(1rem * var(--ui-scale, 1));
+  font-size: calc(1rem * var(--ui-scale, 1));
+  font-weight: 500;
+  background-color: var(--accent-primary);
+  color: #fff;
+  border: none;
+  border-radius: calc(8px * var(--ui-scale, 1));
+  cursor: pointer;
+  font-family: var(--app-font);
+  box-shadow: none;
+}
+
+.providerButton:hover:not(:disabled),
+.submitButton:hover:not(:disabled) {
+  background-color: var(--accent-primary-dark);
+}
+
+.providerButton:disabled,
+.submitButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: calc(1rem * var(--ui-scale, 1));
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.5rem * var(--ui-scale, 1));
+}
+
+.label {
+  color: var(--text-muted);
+  font-size: calc(0.9rem * var(--ui-scale, 1));
+  font-weight: 500;
+}
+
+.input,
+.select {
+  padding: calc(0.75rem * var(--ui-scale, 1)) calc(1rem * var(--ui-scale, 1));
+  font-size: calc(1rem * var(--ui-scale, 1));
+  background-color: var(--bg-form);
+  border: calc(1px * var(--ui-scale, 1)) solid var(--border-primary);
+  border-radius: calc(6px * var(--ui-scale, 1));
+  color: var(--text-primary);
+  font-family: var(--app-font);
+  outline: none;
+}
+
+.input:focus,
+.select:focus {
+  border-color: var(--accent-primary);
+}
+
+.input:disabled,
+.select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Option and optgroup need their own styles, or the options are invisible on Windows */
+.select option {
+  background-color: var(--bg-form);
+  color: var(--text-primary);
+  padding: calc(0.5rem * var(--ui-scale, 1));
+}
+
+.select optgroup {
+  background-color: var(--bg-form);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.usernameStatus {
+  font-size: calc(0.8rem * var(--ui-scale, 1));
+  min-height: calc(1.1rem * var(--ui-scale, 1));
+}
+
+.statusAvailable {
+  color: #86efac;
+}
+
+.statusTaken {
+  color: #fca5a5;
+}
+
+.statusWarning {
+  color: #fbbf24;
+}
+
+/* This sits below the form fields instead of being spaced evenly with them */
+.submitButton {
+  margin-top: calc(0.25rem * var(--ui-scale, 1));
+}
+
+.linkButton {
+  background: none;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  color: var(--accent-primary-hover);
+  font-size: calc(0.9rem * var(--ui-scale, 1));
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--app-font);
+}
+
+.linkButton:hover:not(:disabled) {
+  background: none;
+  color: var(--accent-primary);
+}
+
+.linkButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.switchRow {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: calc(0.9rem * var(--ui-scale, 1));
+}
+
+.verifyNotice {
+  color: var(--text-primary);
+  font-size: calc(1rem * var(--ui-scale, 1));
+  line-height: 1.5;
+  margin: 0;
+}
+
+.verifyNotice strong {
+  word-break: break-all;
+}
+
+.error {
+  background-color: rgba(239, 68, 68, 0.1);
+  border: calc(1px * var(--ui-scale, 1)) solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+  padding: calc(0.75rem * var(--ui-scale, 1));
+  border-radius: calc(6px * var(--ui-scale, 1));
+  margin-bottom: calc(0.75rem * var(--ui-scale, 1));
+  text-align: center;
+  font-size: calc(0.9rem * var(--ui-scale, 1));
+}
+
+.success {
+  background-color: rgba(34, 197, 94, 0.1);
+  border: calc(1px * var(--ui-scale, 1)) solid rgba(34, 197, 94, 0.3);
+  color: #86efac;
+  padding: calc(0.75rem * var(--ui-scale, 1));
+  border-radius: calc(6px * var(--ui-scale, 1));
+  margin-bottom: calc(0.75rem * var(--ui-scale, 1));
+  text-align: center;
+  font-size: calc(0.9rem * var(--ui-scale, 1));
+}
+
+/* Outline on :focus-visible only, since index.css's plain :focus stays after mouse clicks */
+.closeButton:focus,
+.providerButton:focus,
+.submitButton:focus,
+.linkButton:focus {
+  outline: none;
+}
+
+.closeButton:focus-visible,
+.providerButton:focus-visible,
+.submitButton:focus-visible,
+.linkButton:focus-visible {
+  outline: calc(2px * var(--ui-scale, 1)) solid var(--accent-primary-hover);
+  outline-offset: calc(2px * var(--ui-scale, 1));
+}
+
+/* ---- Phone / touch ---- */
+
+/* A full-screen sheet on phones with a scrolling body,
+   because the on-screen keyboard takes half the height */
+@media (max-width: 640px) {
+  .overlay {
+    align-items: stretch;
+  }
+
+  .modal {
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    height: 100%;
+    border: none;
+    border-radius: 0;
+    overscroll-behavior: contain;
+    padding:
+      calc(3rem + env(safe-area-inset-top))
+      max(1.25rem, env(safe-area-inset-right))
+      calc(1.5rem + env(safe-area-inset-bottom))
+      max(1.25rem, env(safe-area-inset-left));
+  }
+
+  .closeButton {
+    top: calc(0.5rem + env(safe-area-inset-top));
+    right: max(0.5rem, env(safe-area-inset-right));
+  }
+
+  /* At 16px, iOS doesn't zoom in when you focus a field */
+  .input,
+  .select {
+    font-size: max(16px, calc(1rem * var(--ui-scale, 1)));
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}

@@ -1,0 +1,182 @@
+/* The delete dialog's preview reuses difficultyName and difficultyStats */
+
+.infoContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+}
+
+/* Sections */
+.section {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.sectionTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+/* Difficulties */
+.difficultiesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.difficultyCard {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+}
+
+.difficultyColor {
+  width: 4px;
+  height: 40px;
+  border-radius: 2px;
+}
+
+.difficultyInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.difficultyName {
+  font-size: 1rem;
+  font-weight: 500;
+  color: white;
+}
+
+.difficultyStats {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+/* Stats Grid */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.statLabel {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.statValue {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: white;
+}
+
+/* Description & Tags */
+.description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #e5e7eb;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.tagsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  padding: 0.25rem 0.75rem;
+  background-color: color-mix(in srgb, var(--accent-primary) 20%, transparent);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--accent-primary-hover);
+}
+
+/* Version History */
+.versionHistory {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.versionEntry {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+.versionNumber {
+  font-weight: 600;
+  color: #9ca3af;
+}
+
+.versionPatchNotes {
+  color: #d1d5db;
+  font-size: 0.85rem;
+}
+
+.versionDate {
+  color: #6b7280;
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .infoContent {
+    gap: 1rem;
+  }
+
+  .section {
+    padding: 1rem;
+  }
+
+  .difficultiesGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .statItem {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .statValue {
+    font-size: 1.1rem;
+  }
+
+  .versionEntry {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+  }
+
+  .versionDate {
+    margin-left: 0;
+    flex-basis: 100%;
+    font-size: 0.8rem;
+  }
+}
