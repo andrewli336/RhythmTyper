@@ -14,6 +14,7 @@ import { SETTINGS_SECTIONS, type SettingsRow, type SettingsRowCtx } from './sett
 import { filterSections, footerMatches } from './settingsSearch';
 import SettingRow from './SettingRow';
 import SkinPicker from './SkinPicker';
+import MapOffsetRow from './MapOffsetRow';
 import KeybindsSection from './KeybindsSection';
 import KeyboardSection from './KeyboardSection';
 import SettingsFooter from './SettingsFooter';
@@ -25,6 +26,7 @@ interface SettingsPanelProps {
   onCustomLayoutOpen: (layoutData: LayoutEditData | null) => void;
   user: SessionUser | null | undefined;
   selectedMapOnlineOffset?: number | null;
+  selectedMapsetId?: string | null;
 }
 
 // The slide-out settings panel, drawn from settingsRows.ts
@@ -35,7 +37,8 @@ const SettingsPanel = ({
   onCustomLayoutOpen,
   user,
   // The online offset (ms) of the map selected in song select, or null if no map is selected
-  selectedMapOnlineOffset = null
+  selectedMapOnlineOffset = null,
+  selectedMapsetId = null
 }: SettingsPanelProps) => {
   const { activeSkin } = useSkin();
   const settings = useAllSettings();
@@ -59,6 +62,7 @@ const SettingsPanel = ({
     selectedMapOnlineOffset,
     custom: {
       skinPicker: <SkinPicker onColorSkinOpen={onColorSkinOpen} />,
+      mapOffset: <MapOffsetRow mapsetId={selectedMapsetId} limits={limits('timing', 'audioOffset')} />,
     },
   };
 

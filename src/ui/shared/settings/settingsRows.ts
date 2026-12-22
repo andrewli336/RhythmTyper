@@ -153,6 +153,7 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
         kind: 'offset', path: 'timing.audioOffset', label: 'Audio offset',
         hint: 'Negative - audio plays later, Positive - audio plays earlier',
       },
+      { kind: 'custom', id: 'mapOffset', label: 'Map offset', keywords: 'per song timing' },
       {
         kind: 'toggle', path: 'timing.onlineOffsets', keywords: 'ranked loved',
         // The online offset (ms) of the map selected in song select, or null

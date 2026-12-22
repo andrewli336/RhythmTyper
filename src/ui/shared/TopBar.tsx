@@ -53,9 +53,10 @@ interface TopBarProps {
   currentScreen?: Screen;
   user: SessionUser | null | undefined;
   selectedMapOnlineOffset?: number | null;
+  selectedMapsetId?: string | null;
 }
 
-const TopBar = ({ onNavigate, onColorSkinOpen, onCustomLayoutOpen, onAuthOpen, currentScreen = 'menu', user, selectedMapOnlineOffset = null }: TopBarProps) => {
+const TopBar = ({ onNavigate, onColorSkinOpen, onCustomLayoutOpen, onAuthOpen, currentScreen = 'menu', user, selectedMapOnlineOffset = null, selectedMapsetId = null }: TopBarProps) => {
   // On the map selection screen, typing goes into its search
   const isOnMapSelection = currentScreen === 'mapSelection';
   const settings = useSettingsCategories('keybinds', 'ui');
@@ -251,6 +252,7 @@ const TopBar = ({ onNavigate, onColorSkinOpen, onCustomLayoutOpen, onAuthOpen, c
         onCustomLayoutOpen={onCustomLayoutOpen}
         user={user}
         selectedMapOnlineOffset={selectedMapOnlineOffset}
+        selectedMapsetId={selectedMapsetId}
       />
 
       {/* Closing clicks can't bubble, or screens that check bubbled

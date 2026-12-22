@@ -42,6 +42,7 @@ const SelectionScreenView = ({
         onCustomLayoutOpen={openCustomLayout}
         user={user}
         selectedMapOnlineOffset={selectedMap ? (selectedMap.onlineOffset ?? 0) : null}
+        selectedMapsetId={selectedMap?.mapsetId ?? null}
       />
       <canvas
         ref={canvasRef}

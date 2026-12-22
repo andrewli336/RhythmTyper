@@ -10,15 +10,13 @@ export const offsetSeconds = (offsetMs: number, playbackRate = 1): number => (of
 
 export const applyOffset = (time: number, offsetMs: number, playbackRate = 1): number => time - offsetSeconds(offsetMs, playbackRate);
 
-// Audio offset plus online offset
-// The online offset is in song time, so it's divided by the rate here, and applyOffset's
+// Audio offset plus the map's offset (its online offset and the player's own for it)
+// The map's offset is in song time, so it's divided by the rate here, and applyOffset's
 // ×rate then undoes that
 export const effectiveAudioOffsetMs = (
-  userOffsetMs: number | null | undefined, onlineOffsetsEnabled: boolean, onlineOffsetMs: number | null | undefined,
-  playbackRate = 1
+  userOffsetMs: number | null | undefined, mapOffsetMs: number, playbackRate = 1
 ): number =>
-  (userOffsetMs || 0)
-  + (onlineOffsetsEnabled && Number.isFinite(onlineOffsetMs) ? onlineOffsetMs! / (playbackRate || 1) : 0);
+  (userOffsetMs || 0) + mapOffsetMs / (playbackRate || 1);
 
 // Inputs are judged on the rounded ms, so a replay (which only has that) judges the same
 export const toInputMs = (t: number): number => Math.round(t * 1000);

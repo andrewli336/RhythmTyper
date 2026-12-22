@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { setActiveOnlineOffset, clearActiveOnlineOffset } from '../../core/play/onlineOffset';
+import { setActiveMapOffsets, clearActiveMapOffsets } from '../../core/play/onlineOffset';
+import { getMapOffset } from '../../core/play/mapOffsets';
 import { mapLoader } from '../../core/systems/maps/mapLoader';
 
 interface UseActiveOnlineOffsetOptions {
@@ -15,8 +16,9 @@ export function useActiveOnlineOffset({ testMode, isReplayMode, map }: UseActive
   // recorded with
   const onlineOffsetMs = (testMode || isReplayMode) ? 0
     : (mapLoader.getMap(map?.mapsetId)?.onlineOffset ?? map?.onlineOffset ?? 0);
+  const playerOffsetMs = (testMode || isReplayMode) ? 0 : getMapOffset(map?.mapsetId);
   useEffect(() => {
-    setActiveOnlineOffset(onlineOffsetMs);
-    return clearActiveOnlineOffset;
-  }, [onlineOffsetMs]);
+    setActiveMapOffsets(onlineOffsetMs, playerOffsetMs);
+    return clearActiveMapOffsets;
+  }, [onlineOffsetMs, playerOffsetMs]);
 }
