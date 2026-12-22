@@ -31,15 +31,6 @@ describe('map offsets', () => {
   });
 });
 
-describe('mapOffsetStep', () => {
-  it('needs Shift, and takes the main and numpad keys', async () => {
-    const { mapOffsetStep } = await import('./mapOffsets');
-    const step = (key: string, shiftKey = true) => mapOffsetStep({ key, shiftKey });
-    expect([step('_'), step('-'), step('+')]).toEqual([-1, -1, 1]);
-    expect([step('-', false), step('=', false), step('+', false), step('a')]).toEqual([0, 0, 0, 0]);
-  });
-});
-
 describe('effectiveAudioOffsetMs', () => {
   it('adds the map offset to the audio offset', () => {
     expect(effectiveAudioOffsetMs(20, -5)).toBe(15);

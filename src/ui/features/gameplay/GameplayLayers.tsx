@@ -17,7 +17,6 @@ import { useInTypingSection } from '../../../hooks/gameplay/useInTypingSection';
 import { FailMenu } from './FailMenu';
 import { ScoreScreen } from './ScoreScreen';
 import { PauseMenu, PauseTooltip } from './PauseMenu';
-import { MapOffsetToast } from './MapOffsetToast';
 import { PlaybackSpeedControls } from './PlaybackSpeedControls';
 import { ParticleEffect, JudgmentPopups } from './VisualEffects';
 import { GameHUD } from './GameHUD';
@@ -192,8 +191,6 @@ export function GameplayLayers({
       <PauseTooltip
         show={(showPauseTooltip || pauseTooltipTriggered) && gameState.isPlaying && !showPauseMenu && !showScoreScreen && !showFailMenu}
       />
-
-      <MapOffsetToast />
 
       <PauseMenu
         show={showPauseMenu}

@@ -8,32 +8,21 @@
 import settingsManager from '../managers/settingsManager';
 import { audioManager } from '../managers/audioManager';
 import { effectiveAudioOffsetMs } from '../systems/timing/timingOffset';
-import { getMapOffset, setMapOffset } from './mapOffsets';
 import { getLimits, clampToLimits } from '../../constants/settingLimits';
 
 let activeOnlineOffsetMs = 0;
-// The map being played, or null in replays and test-play, which leave the player's offset out
-let activeMapsetId: string | null = null;
+let activePlayerMapOffsetMs = 0;
 
-export const setActiveMapOffsets = (onlineMs: number | null | undefined, mapsetId: string | null): void => {
+export const setActiveMapOffsets = (onlineMs: number | null | undefined, playerMs: number): void => {
   activeOnlineOffsetMs = Number.isFinite(onlineMs) ? onlineMs! : 0;
-  activeMapsetId = mapsetId;
+  activePlayerMapOffsetMs = playerMs;
 };
 
-export const clearActiveMapOffsets = (): void => setActiveMapOffsets(0, null);
-
-export const getActiveMapOffset = (): number => getMapOffset(activeMapsetId);
-
-// Nudges the player's offset for the map being played, straight away
-export const nudgeActiveMapOffset = (deltaMs: number): void => {
-  if (!activeMapsetId) return;
-  const limits = getLimits('timing', 'audioOffset', settingsManager.get('game.extendedLimits'));
-  setMapOffset(activeMapsetId, clampToLimits(getActiveMapOffset() + deltaMs, limits));
-};
+export const clearActiveMapOffsets = (): void => setActiveMapOffsets(0, 0);
 
 // The Online offsets setting only turns off the ranking team's part
 const getMapOffsetMs = (): number =>
-  (settingsManager.get('timing.onlineOffsets') ? activeOnlineOffsetMs : 0) + getActiveMapOffset();
+  (settingsManager.get('timing.onlineOffsets') ? activeOnlineOffsetMs : 0) + activePlayerMapOffsetMs;
 
 export const getAudioOffsetMs = (): number => effectiveAudioOffsetMs(
   settingsManager.get('timing.audioOffset'),

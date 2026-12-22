@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { audioManager } from "../../core/managers/audioManager";
 import { toInputMs } from "../../core/systems/timing/timingOffset";
 import { modsManager } from "../../core/systems/mods/modsSystem";
@@ -9,8 +9,6 @@ import { useTypingInput } from './input/useTypingInput';
 import { useNoteInput } from './input/useNoteInput';
 import { toggleFreeTyping, freeTypingChar, freeTypingBackspace } from '../../core/systems/gameplay/freeTypingHelpers';
 import { judgmentTime, releaseLagMs, visualTime } from '../../core/play/gameClocks';
-import { nudgeActiveMapOffset } from '../../core/play/onlineOffset';
-import { mapOffsetStep } from '../../core/play/mapOffsets';
 import { eventPerfTime, notBeforeFrame } from '../../core/play/inputStamp';
 import type { JudgmentFx } from '../../core/systems/gameplay/judgmentFx';
 import type { InputType } from '../../core/systems/gameplay/inputHandlers';
@@ -49,9 +47,6 @@ export function useKeyboardInput(options: UseKeyboardInputOptions): void {
     playSession
   });
 
-  // The codes of keys that went down to change the map offset, whose keyups aren't inputs
-  const offsetKeysRef = useRef(new Set<string>());
-
   useEffect(() => {
     // Both checks read the engine's state when the event arrives (see inputKeys.ts)
     // React's phase isn't used because it lags a render behind
@@ -66,25 +61,7 @@ export function useKeyboardInput(options: UseKeyboardInputOptions): void {
       flags: engineRef.current.flags,
     });
 
-    // Shift - and Shift + change the map's offset, unless they're being typed
-    // Not while paused, because many changes there would rewind the judgment clock past misses
-    // it already settled, which the replay can't do
-    // One change at a time is less than a frame, so the clock still moves forward
-    const handleOffsetKey = (event: KeyboardEvent): boolean => {
-      const step = mapOffsetStep(event);
-      const { phase, state } = engineRef.current;
-      if (!step || isReplayMode || testMode || modsManager.isModActive('autoplay')
-        || phase === 'paused' || state.activeTypingState?.section || state.freeTyping.active) return false;
-      event.preventDefault();
-      offsetKeysRef.current.add(event.code);
-      nudgeActiveMapOffset(step);
-      return true;
-    };
-
     const handleKeyDown = (event: KeyboardEvent) => {
-      // Before the repeat check, so holding the key keeps changing it
-      if (handleOffsetKey(event)) return;
-
       if (event.repeat) {
         return;
       }
@@ -200,8 +177,6 @@ export function useKeyboardInput(options: UseKeyboardInputOptions): void {
     };
 
     const handleKeyUp = (event: KeyboardEvent) => {
-      if (offsetKeysRef.current.delete(event.code)) return;
-
       const { key, layoutKey } = resolveKeys(event.key, settingsManager.get('keyboard.layout'));
 
       // The release clock in whole ms, not clamped, because stamp + lag must equal when the keyup

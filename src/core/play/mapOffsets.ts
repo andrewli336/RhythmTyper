@@ -34,11 +34,3 @@ export const subscribeMapOffsets = (listener: () => void): (() => void) => {
   listeners.add(listener);
   return () => { listeners.delete(listener); };
 };
-
-// The change in ms a key press asks for: Shift - is -1, Shift + is 1, and anything else is 0
-// Matched by character, so it follows the player's layout, and the numpad's keys work too
-export const mapOffsetStep = ({ key, shiftKey }: Pick<KeyboardEvent, 'key' | 'shiftKey'>): number => {
-  if (!shiftKey) return 0;
-  if (key === '+') return 1;
-  return key === '-' || key === '_' ? -1 : 0;
-};

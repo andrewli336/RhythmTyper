@@ -24,7 +24,6 @@ const MapOffsetRow = ({ mapsetId, limits }: MapOffsetRowProps) => {
     <OffsetSlider
       label="Map offset"
       title="Your own offset for the selected map, added to your audio offset and its online offset"
-      hint="Shift - and Shift + change it while you play"
       value={value} onChange={(ms) => setMapOffset(mapsetId, ms)}
       limits={limits}
     />
