@@ -23,11 +23,9 @@ function downloadCsv(name: string, rows: CsvRow[], columns: readonly CsvColumn[]
 const field = (name: string, quoted = false): CsvColumn => [name, (row) => row[name], quoted];
 
 async function getOnlineStats(): Promise<CsvRow[]> {
-  // The server keeps and returns at most 90 days
-  const { data } = await adminRequest<{ data: CsvRow[] }>('/admin/getOnlineStats?days=90');
-  console.log('Online counts for the last 90 days, which is all the server keeps');
+  const { data } = await adminRequest<{ data: CsvRow[] }>('/admin/getOnlineStats?days=36500');
   return downloadCsv('online-stats', data, [
-    ['date', (d) => new Date(d.timestamp as string | number).toLocaleString()],
+    ['date', (d) => new Date(d.timestamp as string | number).toLocaleString(), true],
     field('onlineCount'),
     field('hourOfDay'),
     ['dayOfWeek', (d) => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.dayOfWeek as number]],

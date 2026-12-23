@@ -122,7 +122,7 @@ function registerAdminRoutes(app: Express): void {
 
   // ---------------------------------------------------------------- stats
   app.get("/admin/getOnlineStats", readOnlyLimiter, verifyAdmin, route(null, async (req, res) => {
-    const days = intParam(req.query.days, 7, 90);
+    const days = intParam(req.query.days, 7, 36500);
     const rows = await onlineStats(days);
     res.json({
       success: true,

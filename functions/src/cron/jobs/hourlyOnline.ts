@@ -39,8 +39,6 @@ async function hourlyOnline(): Promise<void> {
 
   await pool.query(
     `INSERT INTO online_stats (at, online_count) VALUES (now(), $1)`, [onlineCount]);
-  await pool.query(
-    `DELETE FROM online_stats WHERE at < now() - interval '90 days'`);
   console.log(`cron:hourlyOnline recorded ${onlineCount}`);
 
   try {
