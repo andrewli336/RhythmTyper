@@ -2,7 +2,6 @@
   "name": "rhythm-typer-desktop",
   "productName": "Rhythm Typer",
   "version": "1.0.0",
-  "description": "The Rhythm Typer desktop app: a window on the live game",
   "author": "Rhythm Typer",
   "license": "MIT",
   "main": "dist/main.js",

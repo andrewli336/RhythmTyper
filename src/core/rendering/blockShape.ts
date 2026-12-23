@@ -2,9 +2,10 @@
 // Its approach ring grows outward by a distance instead of scaling, so the ring of a bent
 // or hollow block never crosses the note
 
-import { mergeOutline, pointInSharpGrow, growOutline } from './sharpGrow';
-import type { Ring } from './sharpGrow';
-import type { UnionShape } from './shapeLayer';
+import { growPlan, growRings, shrinkRings } from './sharpGrow';
+import { mergePieces } from './mergePieces';
+import type { GrowPlan } from './sharpGrow';
+import type { FlatRing } from './joinRuns';
 import type { Point } from '../../constants/ui/editorElements';
 
 export interface DiskAnchor {
@@ -17,8 +18,8 @@ export interface BlockMember {
   center: Point;
   unit?: readonly Point[];
   radius?: number;
-  outline?: (scale: number, grow: number) => Point[] | null;
-  anchor?: (scale: number, grow: number, toward: Point) => DiskAnchor;
+  outline?: (scale: number) => Point[] | null;
+  anchor?: (scale: number, toward: Point) => DiskAnchor;
 }
 
 interface BridgeSize {
@@ -47,6 +48,12 @@ interface BlockGeometryOptions {
   bridges?: readonly (readonly [string, string])[] | null;
 }
 
+interface BlockTube {
+  border: number;
+  body: Path2D;
+  rim: Path2D;
+}
+
 export interface BlockGeometry {
   radius: number;
   thin: BridgeSize;
@@ -56,8 +63,10 @@ export interface BlockGeometry {
   links: BlockLink[];
   anchors: Map<BlockMember, number | undefined>;
   resting?: Point[][];
-  outline?: Ring[] | null;
-  grown?: { d: number; rings: Ring[] | null }[];
+  outline?: FlatRing[];
+  plan?: GrowPlan;
+  grown?: { scale: number; rings: FlatRing[] }[];
+  tube?: BlockTube;
 }
 
 // Default bridge proportions in key radii, which scale with a block's `thickness` (its neck)
@@ -140,15 +149,17 @@ export function blockGeometry(
 ): BlockGeometry {
   const inner = new Map<readonly Point[], number>();
   const convex = new Map<readonly Point[], boolean>();
+  const round = new Map<readonly Point[], boolean>();
   for (const m of members) {
     if (keyed(m) && !inner.has(m.unit!)) {
       inner.set(m.unit!, innerRadius(m.unit!));
       convex.set(m.unit!, isConvex(m.unit!));
+      round.set(m.unit!, inner.get(m.unit!)! > 0.99 * Math.max(...m.unit!.map(p => Math.hypot(p.x, p.y))));
     }
   }
 
   // A relative neighbourhood graph, so a line chains, a ring keeps its hole, and it always connects
-  const at = (m: BlockMember, other: BlockMember) => (m.anchor ? m.anchor(1, 0, other.center).center : m.center);
+  const at = (m: BlockMember, other: BlockMember) => (m.anchor ? m.anchor(1, other.center).center : m.center);
   const dist = (a: BlockMember, b: BlockMember) => {
     const p = at(a, b), q = at(b, a);
     return Math.hypot(p.x - q.x, p.y - q.y);
@@ -206,7 +217,9 @@ export function blockGeometry(
       ...l,
       size: l.full ? full : thin,
       // Keys in a convex shape also get a hull between them (piecesInPlace)
-      convex: keyed(l.a) && keyed(l.b) && convex.get(l.a.unit!) && convex.get(l.b.unit!),
+      // Round keys only need it at full width
+      convex: keyed(l.a) && keyed(l.b) && convex.get(l.a.unit!) && convex.get(l.b.unit!)
+        && ((l.full ? full : thin).neck >= FULL || !round.get(l.a.unit!) || !round.get(l.b.unit!)),
     })),
     anchors: new Map(members.filter(keyed).map(m => [m, inner.get(m.unit!)])),
   };
@@ -261,38 +274,28 @@ function bridge(A: Point, ra: number, B: Point, rb: number, f: number, neck: num
   return [A, ...side(1), B, ...side(-1).reverse()];
 }
 
-// Every key shrunk in place to `scale` (<= 1), then grown by `grow`, which is exact for a bridge
-function piecesInPlace(geometry: BlockGeometry, scale: number, grow: number): Point[][] {
+// For a `scale` up to 1
+function piecesInPlace(geometry: BlockGeometry, scale: number): Point[][] {
+  if (!(scale > 0)) return [];
   const anchorOf = (m: BlockMember, to: Point): DiskAnchor => (m.anchor
-    ? m.anchor(scale, grow, to)
-    : { center: m.center, radius: m.radius! * scale * geometry.anchors.get(m)! + grow });
+    ? m.anchor(scale, to)
+    : { center: m.center, radius: m.radius! * scale * geometry.anchors.get(m)! });
+  const keyAt = (m: BlockMember, size: number) => place(m.unit!, m.center, m.radius! * size);
   const pieces: Point[][] = [];
-  const placed = new Map<BlockMember, Point[]>();
   for (const m of geometry.members) {
-    if (m.outline) {
-      const outline = m.outline(scale, grow);
-      if (outline) pieces.push(outline);
-    } else if (m.radius! * scale + grow > 0) {
-      placed.set(m, place(m.unit!, m.center, m.radius! * scale + grow));
-      pieces.push(placed.get(m)!);
-    }
+    const outline = m.outline ? m.outline(scale) : keyAt(m, scale);
+    if (outline) pieces.push(outline);
   }
   const r = geometry.radius * scale;
   for (const { a, b, size, convex: byHull } of geometry.links) {
     // Convex keys also get their hull shrunk to the neck, filling the corners a band leaves
     // notched between angled square keys
     const t = Math.min(size.neck, FULL);
-    if (byHull && placed.has(a) && placed.has(b)) {
-      if (t >= FULL) {
-        pieces.push(hull([...placed.get(a)!, ...placed.get(b)!]));
-        continue;
-      }
-      const shrunk = (m: BlockMember) => place(m.unit!, m.center, m.radius! * scale * t + grow);
-      if (a.radius! * scale * t + grow > 0) pieces.push(hull([...shrunk(a), ...shrunk(b)]));
-    }
+    if (byHull) pieces.push(hull([...keyAt(a, scale * t), ...keyAt(b, scale * t)]));
+    if (byHull && t >= FULL) continue;
     const ea = anchorOf(a, b.center);
     const eb = anchorOf(b, ea.center);
-    const piece = bridge(ea.center, ea.radius, eb.center, eb.radius, size.fillet * r - grow, size.neck * r + grow);
+    const piece = bridge(ea.center, ea.radius, eb.center, eb.radius, size.fillet * r, size.neck * r);
     if (piece) pieces.push(piece);
   }
   for (const { corners, size, full } of geometry.pinholes) {
@@ -301,57 +304,51 @@ function piecesInPlace(geometry: BlockGeometry, scale: number, grow: number): Po
   return pieces;
 }
 
-// The resting pieces and their merged outline (null when it can't merge), once per block
-const restingPieces = (geometry: BlockGeometry): Point[][] => geometry.resting ?? (geometry.resting = piecesInPlace(geometry, 1, 0));
-const restingOutline = (geometry: BlockGeometry): Ring[] | null => (geometry.outline !== undefined
-  ? geometry.outline
-  : (geometry.outline = mergeOutline(restingPieces(geometry))));
+const restingOutline = (geometry: BlockGeometry): FlatRing[] => (geometry.outline ??= mergePieces(piecesInPlace(geometry, 1)));
 
-// The outline at an approach scale, grown outward by `grow`
-// It keeps sharp corners when the pieces merged into one outline, and rounds them otherwise
-export function blockShapeAt(geometry: BlockGeometry, scale: number, grow = 0): UnionShape {
-  if (scale < 1) return { pieces: piecesInPlace(geometry, scale, grow), dilate: 0 };
-  const dilate = (scale - 1) * geometry.radius + grow;
-  if (dilate < 0) return { pieces: piecesInPlace(geometry, 1, dilate), dilate: 0 };
-  if (dilate === 0) return { pieces: restingPieces(geometry), dilate };
-  return { pieces: restingPieces(geometry), dilate, outline: restingOutline(geometry) };
-}
-
-// The outline at scale 1 or more, as rings that can be stroked straight onto the canvas
-// null when it's smaller than resting size or has a hole, and the caller uses blockShapeAt
-// Recent sizes are cached, because selection and combined approach draw the same size twice
-export function blockRingsAt(geometry: BlockGeometry, scale: number): Ring[] | null {
-  const d = (scale - 1) * geometry.radius;
-  if (!(d >= 0)) return null;
-  const outline = restingOutline(geometry);
-  if (!outline) return null;
+// Selection and combined approach draw the same size twice
+export function blockRingsAt(geometry: BlockGeometry, scale: number): FlatRing[] {
   const recent = geometry.grown ?? (geometry.grown = []);
-  const hit = recent.find(entry => entry.d === d);
+  const hit = recent.find(entry => entry.scale === scale);
   if (hit) return hit.rings;
-  const rings = growOutline(outline, d);
-  recent.unshift({ d, rings });
+  const rings = scale < 1
+    ? mergePieces(piecesInPlace(geometry, scale))
+    : growRings(geometry.plan ??= growPlan(restingOutline(geometry)), (scale - 1) * geometry.radius);
+  recent.unshift({ scale, rings });
   if (recent.length > 4) recent.pop();
   return rings;
 }
 
-// Within `d` of the polygon's edge, or inside it
-function nearPolygon(p: Point, polygon: readonly Point[], d: number): boolean {
-  if (pointInPolygon(p, polygon)) return true;
-  if (!(d > 0)) return false;
-  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
-    const a = polygon[j], b = polygon[i];
-    const dx = b.x - a.x, dy = b.y - a.y, len2 = dx * dx + dy * dy;
-    const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2));
-    if (Math.hypot(a.x + t * dx - p.x, a.y + t * dy - p.y) <= d) return true;
+export function blockTubeAt(geometry: BlockGeometry, border: number): BlockTube {
+  if (geometry.tube?.border === border) return geometry.tube;
+  const inner = shrinkRings(restingOutline(geometry), border);
+  return (geometry.tube = {
+    border,
+    body: linesPath(inner, true),
+    rim: linesPath([...restingOutline(geometry), ...inner], true),
+  });
+}
+
+export function linesPath(lines: readonly FlatRing[], closed: boolean): Path2D {
+  const path = new Path2D();
+  for (const line of lines) {
+    path.moveTo(line[0], line[1]);
+    for (let i = 2; i < line.length; i += 2) path.lineTo(line[i], line[i + 1]);
+    if (closed) path.closePath();
   }
-  return false;
+  return path;
 }
 
-function pointInShape({ pieces, dilate, outline }: UnionShape, point: Point): boolean {
-  if (outline && dilate > 0) return pointInSharpGrow(outline, dilate, point);
-  return pieces.some(piece => nearPolygon(point, piece, dilate));
+function pointInRings(p: Point, rings: readonly FlatRing[]): boolean {
+  let inside = false;
+  for (const ring of rings) {
+    for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) {
+      const ax = ring[i], ay = ring[i + 1], bx = ring[j], by = ring[j + 1];
+      if ((ay > p.y) !== (by > p.y) && p.x < ((bx - ax) * (p.y - ay)) / (by - ay) + ax) inside = !inside;
+    }
+  }
+  return inside;
 }
 
-export function pointInBlock(geometry: BlockGeometry, scale: number, point: Point): boolean {
-  return pointInShape(blockShapeAt(geometry, scale), point);
-}
+export const pointInBlock = (geometry: BlockGeometry, scale: number, point: Point): boolean => (
+  pointInRings(point, blockRingsAt(geometry, scale)));

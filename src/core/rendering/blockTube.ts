@@ -1,5 +1,4 @@
 // A block note's tube and its single approach ring, for gameplay and the compose tab
-// The outline is made of overlapping pieces, so it's drawn with shapeLayer.ts
 
 import { getNoteColor, getHoldNoteColors, holdCueEdges } from './noteColorManager';
 import { getApproachThickness } from './noteSkinPalette';
@@ -7,27 +6,20 @@ import { NoteElement } from './noteElements';
 import { calculateConditionalKeyOpacity, calculateTapNoteApproach, calculateHoldNoteApproach } from './noteApproach';
 import { holdApproachPlan } from '../systems/notes/holdApproachPlan';
 import { groupBlocks } from '../systems/notes/blocks';
-import { blockShapeAt, blockRingsAt } from './blockShape';
+import { blockRingsAt, blockTubeAt, linesPath } from './blockShape';
+import { cutRings } from './ringGaps';
 import { MITER_LIMIT } from './sharpGrow';
 import { blockOutlineOnKeyboard } from './blockOutline';
-import { makeCanvas, fillUnion, paintLayer, blit, releaseLayer } from './shapeLayer';
-import type { LayerContext, UnionShape } from './shapeLayer';
 import type { BlockGeometry, BlockMember } from './blockShape';
-import type { Ring } from './sharpGrow';
+import type { CatchGap } from './ringGaps';
 import type { NoteElementName } from './noteElements';
 import type { SkinColors, SkinParser } from './skinParser';
 import type { NoteWithMetadata } from '../systems/gameplay/noteStatus';
 import type { SimultaneityIndex } from '../systems/notes/noteSimultaneity';
 import type { BeatGrid } from '../systems/notes/beatGrid';
 import type { ComputedKeyboard } from '../systems/keyboard/customKeyboardLayout';
-import type { Point } from '../../constants/ui/editorElements';
 import type { Note } from '../../../shared/types';
 import type { TimingPoint } from '../../types/notes';
-
-interface CatchGap {
-  center: Point;
-  reach: number;
-}
 
 // What a block's colours are worked out from
 interface ColorView {
@@ -45,12 +37,6 @@ interface ApproachView extends ColorView {
   rate: number;
   beatGrid: BeatGrid | null;
   isActive: (note: NoteWithMetadata) => boolean;
-}
-
-interface TubeEntry {
-  // Only an ImageBitmap has close()
-  tube: (ImageBitmap | OffscreenCanvas | HTMLCanvasElement) & { close?: () => void };
-  origin: Point;
 }
 
 interface BlockDrawOptions {
@@ -86,56 +72,7 @@ const BODY_OPACITY = 0.18;
 const SELECTED = '#ff4444';
 const SELECTED_GLOW = '#ff6666';
 
-// A catch note's eight gaps, a quarter period each, one centred on the path's start (angle 0)
-const GAPS = 8;
-const GAP_HALF = Math.PI / GAPS / 4;
-
-// A catch member's gaps as wedges from its key's centre, which never reach another key's part
-// of the ring, so a mixed block shows which keys catch
-function cutGaps(lc: LayerContext, catches: readonly CatchGap[]) {
-  if (catches.length === 0) return;
-  lc.globalCompositeOperation = 'destination-out';
-  lc.beginPath();
-  for (const { center, reach } of catches) {
-    for (let i = 0; i < GAPS; i++) {
-      const a = (i * 2 * Math.PI) / GAPS;
-      lc.moveTo(center.x, center.y);
-      lc.arc(center.x, center.y, reach, a - GAP_HALF, a + GAP_HALF);
-      lc.closePath();
-    }
-  }
-  lc.fill();
-  lc.globalCompositeOperation = 'source-over';
-}
-
-// Draws `shape` with `hole` cut out, and with a catch's gaps cut out too
-function drawShape(
-  ctx: CanvasRenderingContext2D, shape: UnionShape, hole: UnionShape | null, color: string, alpha: number,
-  glow: string | null = null, gaps: readonly CatchGap[] = []
-) {
-  if (!(alpha > 0) || shape.pieces.length === 0) return;
-  const drawn = paintLayer(ctx, shape, lc => {
-    fillUnion(lc, color, shape, hole);
-    cutGaps(lc, gaps);
-  });
-  if (drawn) blit(ctx, drawn, alpha, glow);
-}
-
-// Rings as one path: each ring is a closed polygon, and none of them overlap
-function ringsPath(...ringSets: readonly (readonly Ring[])[]): Path2D {
-  const path = new Path2D();
-  for (const rings of ringSets) {
-    for (const ring of rings) {
-      path.moveTo(ring[0].x, ring[0].y);
-      for (let i = 1; i < ring.length; i++) path.lineTo(ring[i].x, ring[i].y);
-      path.closePath();
-    }
-  }
-  return path;
-}
-
-// Draws straight onto the canvas, which is safe because one stroke covers each pixel only once
-// The scratch layer costs about 25 times as much GPU time
+// Painting on another canvas first costs about 25 times the GPU time
 function drawDirect(ctx: CanvasRenderingContext2D, alpha: number, glow: string | null, draw: () => void) {
   if (!(alpha > 0)) return;
   const m = ctx.getTransform();
@@ -152,17 +89,11 @@ function drawDirect(ctx: CanvasRenderingContext2D, alpha: number, glow: string |
 // The outline at `outer` minus the outline at `inner` (nothing when it's 0)
 function drawBand(ctx: CanvasRenderingContext2D, geometry: BlockGeometry, outer: number, inner: number, color: string, alpha: number) {
   if (!(outer > 0)) return;
-  const outerRings = outer >= 1 ? blockRingsAt(geometry, outer) : null;
-  const innerRings = !(inner > 0) ? [] : inner >= 1 ? blockRingsAt(geometry, inner) : null;
-  if (outerRings && innerRings) {
-    // The hole's rings sit inside the outer ones and don't cross any of them
-    drawDirect(ctx, alpha, null, () => {
-      ctx.fillStyle = color;
-      ctx.fill(ringsPath(outerRings, innerRings), 'evenodd');
-    });
-    return;
-  }
-  drawShape(ctx, blockShapeAt(geometry, outer), inner > 0 ? blockShapeAt(geometry, inner) : null, color, alpha);
+  const rings = [...blockRingsAt(geometry, outer), ...(inner > 0 ? blockRingsAt(geometry, inner) : [])];
+  drawDirect(ctx, alpha, null, () => {
+    ctx.fillStyle = color;
+    ctx.fill(linesPath(rings, true), 'evenodd');
+  });
 }
 
 // The outline at `scale`, stroked `width` wide, with gaps around the keys of `catches`
@@ -174,21 +105,14 @@ function drawRing(
   // Each key's furthest point at this scale, plus the ring's outer half
   const grown = Math.max(0, scale - 1) * geometry.radius + width / 2 + 1;
   const gaps = catches.map((m): CatchGap => ({ center: m.center, reach: extentOf(m) * Math.min(scale, 1) + grown }));
-  // Stroking the grown outline with sharp corners draws the same ring, so it can skip the layer
-  // Catch gaps, or a ring whose inner edge is inside the resting outline, still need the layer
-  const direct = gaps.length === 0 && (scale - 1) * geometry.radius >= width / 2;
-  const rings = direct ? blockRingsAt(geometry, scale) : null;
-  if (rings) {
-    drawDirect(ctx, alpha, glow, () => {
-      ctx.strokeStyle = color;
-      ctx.lineWidth = width;
-      ctx.lineJoin = 'miter';
-      ctx.miterLimit = MITER_LIMIT;
-      ctx.stroke(ringsPath(rings));
-    });
-    return;
-  }
-  drawShape(ctx, blockShapeAt(geometry, scale, width / 2), blockShapeAt(geometry, scale, -width / 2), color, alpha, glow, gaps);
+  drawDirect(ctx, alpha, glow, () => {
+    const rings = blockRingsAt(geometry, scale);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineJoin = 'miter';
+    ctx.miterLimit = MITER_LIMIT;
+    ctx.stroke(gaps.length ? linesPath(cutRings(rings, gaps), false) : linesPath(rings, true));
+  });
 }
 
 // How far a geometry member's outline reaches from its centre at rest
@@ -197,7 +121,7 @@ function extentOf(member: BlockMember): number {
   let extent = extents.get(member);
   if (extent === undefined) {
     extent = member.outline
-      ? Math.max(0, ...(member.outline(1, 0) ?? []).map(p => Math.hypot(p.x - member.center.x, p.y - member.center.y)))
+      ? Math.max(0, ...(member.outline(1) ?? []).map(p => Math.hypot(p.x - member.center.x, p.y - member.center.y)))
       : member.radius! * Math.max(...member.unit!.map(p => Math.hypot(p.x, p.y)));
     extents.set(member, extent);
   }
@@ -210,62 +134,14 @@ function catchMembers(geometry: BlockGeometry, members: readonly NoteWithMetadat
   return keys.size === 0 ? [] : geometry.members.filter(m => keys.has(m.key!));
 }
 
-// Each tube is drawn once per block and then copied at the fade's opacity
-// The cache must hold more than a screen of blocks, but 128 bitmaps took tens of MB
-// on a high density screen
-const TUBES = 48;
-const tubes = new Map<BlockGeometry, { key: string; entry: TubeEntry | null }>();
-
-function forgetTube(geometry: BlockGeometry) {
-  tubes.get(geometry)?.entry?.tube.close?.();
-  tubes.delete(geometry);
-}
-
-// The tint, then the rim around it, on their own canvas
-function renderTube(ctx: CanvasRenderingContext2D, geometry: BlockGeometry, border: number, color: string): TubeEntry | null {
-  const outer = blockShapeAt(geometry, 1);
-  const inner = blockShapeAt(geometry, 1, -border);
-  const tint = paintLayer(ctx, outer, lc => fillUnion(lc, color, inner));
-  if (!tint) return null;
-  const { box } = tint;
-  const tube = makeCanvas(box.width, box.height);
-  const tc = tube.getContext('2d') as LayerContext;
-  tc.globalAlpha = BODY_OPACITY;
-  tc.drawImage(tint.layer, 0, 0, box.width, box.height, 0, 0, box.width, box.height);
-  releaseLayer(tint);
-  // The same box as the tint's, already drawn
-  const rim = paintLayer(ctx, outer, lc => fillUnion(lc, color, outer, inner))!;
-  tc.globalAlpha = 1;
-  tc.drawImage(rim.layer, 0, 0, box.width, box.height, 0, 0, box.width, box.height);
-  releaseLayer(rim);
-  const m = ctx.getTransform();
-  const image = typeof (tube as Partial<OffscreenCanvas>).transferToImageBitmap === 'function' ? (tube as OffscreenCanvas).transferToImageBitmap() : tube;
-  return { tube: image, origin: { x: box.x - m.e, y: box.y - m.f } };
-}
-
 function drawTube(ctx: CanvasRenderingContext2D, geometry: BlockGeometry, border: number, color: string, opacity: number) {
-  const m = ctx.getTransform();
-  // Moving by a whole pixel draws the same image, so only the fraction goes in the key
-  const frac = (v: number) => (v % 1 + 1) % 1;
-  const key = `${color}|${border}|${m.a}|${m.b}|${m.c}|${m.d}|${frac(m.e)}|${frac(m.f)}`;
-  let cached = tubes.get(geometry);
-  if (cached?.key !== key) {
-    cached = { key, entry: renderTube(ctx, geometry, border, color) };
-    forgetTube(geometry);
-  } else {
-    tubes.delete(geometry);
-  }
-  // Re-inserted, so the Map's first key is the least recently drawn
-  tubes.set(geometry, cached);
-  if (tubes.size > TUBES) forgetTube(tubes.keys().next().value!);
-  const { entry } = cached;
-  if (!entry) return;
-
-  ctx.save();
-  ctx.globalAlpha *= opacity;
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.drawImage(entry.tube, Math.round(m.e + entry.origin.x), Math.round(m.f + entry.origin.y));
-  ctx.restore();
+  const tube = blockTubeAt(geometry, border);
+  drawDirect(ctx, opacity, null, () => {
+    ctx.fillStyle = color;
+    ctx.fill(tube.rim, 'evenodd');
+    ctx.globalAlpha *= BODY_OPACITY;
+    ctx.fill(tube.body, 'evenodd');
+  });
 }
 
 // The whole block takes its lead note's colour

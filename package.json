@@ -25,7 +25,6 @@
     "idb": "^8.0.3",
     "iso3166-flags": "^1.0.1",
     "jszip": "^3.10.1",
-    "polygon-clipping": "^0.15.7",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

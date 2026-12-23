@@ -65,16 +65,16 @@ function outlineOf(places: readonly Place[], keySize: number, bridges: [string, 
 // The spacebar's rounded rect, shrinking toward its centre line, where a bridge starts from
 // the biggest disk inside it nearest the other key
 function spacebarMember(center: Point, { width, height }: Size): Required<Pick<BlockMember, 'center' | 'outline' | 'anchor'>> {
-  const dims = (scale: number, grow: number) => ({ w: width - height * (1 - scale) + 2 * grow, h: height * scale + 2 * grow });
+  const dims = (scale: number) => ({ w: width - height * (1 - scale), h: height * scale });
   return {
     center,
-    outline: (scale, grow) => {
-      const { w, h } = dims(scale, grow);
+    outline: (scale) => {
+      const { w, h } = dims(scale);
       if (!(w > 0 && h > 0)) return null;
       return recordPath(ctx => ctx.roundRect(center.x - w / 2, center.y - h / 2, w, h, Math.max(0, h * 0.4)));
     },
-    anchor: (scale, grow, to): DiskAnchor => {
-      const { w, h } = dims(scale, grow);
+    anchor: (scale, to): DiskAnchor => {
+      const { w, h } = dims(scale);
       const reach = Math.max(0, (w - h) / 2);
       return { center: { x: center.x + Math.max(-reach, Math.min(reach, to.x - center.x)), y: center.y }, radius: h / 2 };
     },
