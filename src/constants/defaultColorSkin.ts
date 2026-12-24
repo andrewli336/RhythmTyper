@@ -86,6 +86,6 @@ export const DEFAULT_COLOR_SKIN: ColorSkin = {
     12: '#44ffff',  // 1/12 - Cyan
     16: '#44ff44',  // 1/16 - Green
     holdNoteSnapColoringEnabled: true,
-    relativeSnapMode: 'forward',     // 'nearest' | 'forward' | 'global'
+    relativeSnapMode: 'nearest',     // 'nearest' | 'forward' | 'global'
   }
 };

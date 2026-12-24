@@ -58,9 +58,9 @@ const key = (value: string) => ({ type: 'string', default: value }) as const;
 export const SETTINGS_SCHEMA = {
   audio: {
     masterVolume: percent(50),
-    hitsoundVolume: percent(100),
-    musicVolume: percent(100),
-    buttonVolume: percent(100),
+    hitsoundVolume: percent(50),
+    musicVolume: percent(50),
+    buttonVolume: percent(50),
     metronomeVolume: percent(90),
     autoplayMusic: flag(false),
     muteWhenInactive: flag(true), // Menu music, when the tab is hidden
@@ -87,11 +87,11 @@ export const SETTINGS_SCHEMA = {
     rowOffsets: { type: 'array', default: [...KEYBOARD_LAYOUT.rowOffsets] as number[] },
     split: { type: 'number', min: 0, max: 5.0, default: 0 },
     layout: key('qwerty'),
-    anchorExtendedLayouts: flag(false), // 31k/40k/41k keep the 30k's keys and add the extra rows
+    anchorExtendedLayouts: flag(true), // 31k/40k/41k keep the 30k's keys and add the extra rows
   },
 
   visual: {
-    approachRate: { type: 'number', min: 0.2, max: 10.0, default: 1.3 }, // Seconds
+    approachRate: { type: 'number', min: 0.2, max: 10.0, default: 1.0 }, // Seconds
     approachEasing: { type: 'string', options: APPROACH_EASING_IDS as readonly string[], default: 'linear' },
     approachCircleStartScale: { type: 'number', min: 1.0, max: 30.0, default: 3.0 },
     reverseApproachCircles: flag(false),
@@ -99,7 +99,7 @@ export const SETTINGS_SCHEMA = {
     combinedApproach: flag(false), // Both directions at once, never with mixed
     hiddenApproach: flag(false),
     hiddenFadePoint: { type: 'number', min: 0.1, max: 1.0, default: 0.7 },
-    noteFadeInDuration: { type: 'number', min: 0, max: 10.0, default: 0.3 },
+    noteFadeInDuration: { type: 'number', min: 0, max: 10.0, default: 0.15 },
     noteFadeDuration: { type: 'number', min: 0, max: 1.0, default: 0.15 },
     typingFadeDuration: { type: 'number', min: 0, max: 2.0, default: 0.2 },
     shapeType: {
@@ -111,7 +111,7 @@ export const SETTINGS_SCHEMA = {
     appearingKeysOpacity: { type: 'number', min: 0, max: 1, default: 1 },
     particlesEnabled: flag(false),
     keyPressGlowIntensity: percent(30),
-    hitGlowIntensity: percent(80),
+    hitGlowIntensity: percent(30),
     keyPressAnimation: flag(false),
     hidePerfectJudgments: flag(false),
     blurMapBackgrounds: { type: 'number', min: 0, max: 3, default: 0 },
@@ -142,14 +142,14 @@ export const SETTINGS_SCHEMA = {
     themeAccent: key(DEFAULT_THEME_ACCENT),
     solidScoreBarColors: flag(false),
     hideGameplayUI: flag(false),
-    showCapsLockIndicator: flag(false),
+    showCapsLockIndicator: flag(true),
     urBarScale: { type: 'number', min: 0, max: 2.0, default: 1.0 },
     livePP: flag(false), // pp for the notes played so far, under the health bar
     scoreV2: flag(false), // The alternative scoring, live and on the results screen
     inGameLeaderboard: flag(false), // Toggled in play with the leaderboard keybind
-    showResultsScreenStats: flag(false), // Hit error histogram, UR, accuracy graph
-    showPPInTopBar: flag(false),
-    alertForUpdates: flag(false),
+    showResultsScreenStats: flag(true), // Hit error histogram, UR, accuracy graph
+    showPPInTopBar: flag(true),
+    alertForUpdates: flag(true),
   },
 
   performance: {
@@ -192,7 +192,8 @@ export const SETTINGS_SCHEMA = {
 
   // uploadedSkins live under their own key in SettingsManager, out of save() and exports
   skin: {
-    activeSkinType: { type: 'string', options: ['default', 'custom', 'rts'], default: 'default' },
+    // 'custom' with the stock colours below, since 'default' is the older hardcoded look
+    activeSkinType: { type: 'string', options: ['default', 'custom', 'rts'], default: 'custom' },
     activeSkinName: key(''), // '' means none (the string type doesn't allow null)
     customColors: { type: 'object', default: { ...DEFAULT_COLOR_SKIN } as ColorSkin },
   },
