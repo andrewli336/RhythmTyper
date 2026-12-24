@@ -13,8 +13,9 @@
 
 .previewCanvas {
   width: 100%;
-  max-width: calc(356px * var(--ui-scale, 1));
-  height: calc(200px * var(--ui-scale, 1));
+  max-width: calc(556px * var(--ui-scale, 1));
+  height: auto;
+  aspect-ratio: 16 / 9;
   background-color: var(--bg-pure);
   border: 1px solid var(--border-primary);
   border-radius: calc(6px * var(--ui-scale, 1));

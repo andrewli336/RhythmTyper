@@ -93,8 +93,13 @@ export const useKeyboardPreview = (
 
     const ctx = canvas.getContext('2d')!;
 
+    // Makes sure the lettering isn't blurry/pixelated
+    const pixelRatio = window.devicePixelRatio || 1;
+    canvas.width = Math.round(canvas.offsetWidth * pixelRatio);
+    canvas.height = Math.round(canvas.offsetHeight * pixelRatio);
+
     ctx.save();
-    ctx.scale(canvas.offsetWidth / CANVAS_WIDTH, canvas.offsetHeight / CANVAS_HEIGHT);
+    ctx.scale(canvas.width / CANVAS_WIDTH, canvas.height / CANVAS_HEIGHT);
 
     ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
