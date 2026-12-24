@@ -1,11 +1,12 @@
 // Loads a replay and turns it into a map selection for the loading screen
 
+import { getReplay } from '../systems/database/localDatabase';
 import { mapLoader } from '../systems/maps/mapLoader';
 import { normalizeMods } from '../../../shared/scoring/odCalculations';
 import { queryClient } from '../query/queryClient';
 import { replayQuery } from '../query/replays';
 import type { LibraryMap } from '../systems/maps/mapParts';
-import type { ModRef } from '../../../shared/types';
+import type { ReplayRecord } from '../systems/database/localDatabase';
 
 // What a watch-replay navigation carries (a score row's replay link)
 export interface ReplayNav {
@@ -16,17 +17,8 @@ export interface ReplayNav {
   [field: string]: unknown;
 }
 
-// A local ReplayRecord (which core/play can't import) or GET /getReplay/:replayHash's `replay`
-interface FetchedReplay {
-  replayHash?: string;
-  userId?: string;
-  mapsetId?: string;
-  mapId?: string;
-  difficultyName?: string;
-  inputs?: unknown[];
-  metadata?: { mods?: ModRef[] };
-  timestamp?: string | null;
-}
+// A local ReplayRecord or GET /getReplay/:replayHash's `replay`, which can lack some of its fields
+type FetchedReplay = Partial<Omit<ReplayRecord, 'metadata'>> & { metadata?: Partial<ReplayRecord['metadata']> };
 
 export type ReplayData = ReplayNav & FetchedReplay;
 
@@ -45,7 +37,6 @@ export async function startReplay(nav: ReplayNav): Promise<StartReplayResult> {
   let fullReplayData: FetchedReplay | null = null;
 
   if (nav.replayHash) {
-    const { getReplay } = await import('../systems/database/localDatabase');
     fullReplayData = await getReplay(nav.replayHash);
 
     if (!fullReplayData) {

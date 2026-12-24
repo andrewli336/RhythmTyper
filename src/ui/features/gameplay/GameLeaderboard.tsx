@@ -12,7 +12,7 @@ import type { RefObject } from 'react';
 import type { EngineRef } from '../../../core/systems/gameplay/engineState';
 import type { GameCanvasContext } from '../../../core/rendering/simpleCanvasSetup';
 import type { GameplaySession } from '../../../core/services/gameplaySession';
-import type { ReplayData } from '../../../core/play/startReplay';
+import type { ReplayData } from '../../../core/navigation/startReplay';
 import type { BoardRow } from './retryBoard';
 
 type Rgb = [number, number, number];

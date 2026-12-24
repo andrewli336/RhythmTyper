@@ -1,4 +1,5 @@
 // Loads a map's or skin's hitsound zip into hitsoundManager, keeping the originals for export
+import JSZip from 'jszip';
 import { REQUIRED_HITSOUND_BASENAMES, HITSOUND_FORMATS, isLoadableHitsoundBasename } from '../../../constants/hitsoundConstants';
 import { validateZipSafety } from '../../../../shared/zipValidator';
 import type { HitsoundManager } from '../hitsoundManager';
@@ -28,7 +29,6 @@ export async function loadCustomHitsounds(m: HitsoundManager, zipFile: HitsoundZ
     if (opened && opened.files && typeof opened.forEach === 'function') {
       zip = zipFile as HitsoundZip;
     } else {
-      const { default: JSZip } = await import('jszip');
       zip = await JSZip.loadAsync(zipFile as Blob | ArrayBuffer);
       compressedSize = (zipFile as Partial<Blob>).size || (zipFile as Partial<ArrayBuffer>).byteLength || 0;
     }

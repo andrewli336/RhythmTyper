@@ -4,6 +4,9 @@
 import { transformODWithRate, transformNotesWithRate, transformDurationWithRate } from "../../../../shared/scoring/modTransforms";
 import { speedModsOf } from "../../../../shared/scoring/odCalculations";
 import { playableLengthSeconds } from "../../../../shared/mapLength";
+import { mapLoader } from './mapLoader';
+import { loadDifficulty } from './mapAssets';
+import { calculateStarRatingOffThread } from '../formulas/formulaWorkerClient';
 import type { Note, TypingSection } from '../../../../shared/types';
 import type { RunMods } from '../mods/runMods';
 import type { DifficultyRatings } from './difficultyRatings';
@@ -96,8 +99,6 @@ async function calculateStarRatingWithRate(
   try {
     // Library rows don't have notes (mapDB.ts), so load the difficulty's note row
     if (!difficulty.notes || difficulty.notes.length === 0) {
-      const { mapLoader } = await import('./mapLoader');
-      const { loadDifficulty } = await import('./mapAssets');
       const fullMap: RatedMap | null | undefined = mapLoader.getMap(map?.mapsetId) || map;
       // A rendered copy might not have the diffId, but the loader's row does
       const withId = difficulty.diffId
@@ -118,7 +119,6 @@ async function calculateStarRatingWithRate(
     const duration = playableLengthSeconds([...notes, ...(difficulty.bursts || [])], difficulty.typingSections, 1) || 60;
 
     // Off the main thread, since the formula is roughly quadratic
-    const { calculateStarRatingOffThread } = await import('../formulas/formulaWorkerClient');
     const starRating = await calculateStarRatingOffThread({
       notes: transformNotesWithRate(notes, rate),
       overallDifficulty: transformODWithRate((customOD !== null ? customOD : difficulty.overallDifficulty) as number, rate),

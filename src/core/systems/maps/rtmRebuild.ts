@@ -5,7 +5,7 @@ import {
   getMapMeta, getMapAudio, getMapImages, getMapVideo, getMapHitsounds, getMapDifficulties
 } from './mapDB';
 import { isPointNote } from '../../../../shared/noteKinds';
-import type JSZip from 'jszip';
+import JSZip from 'jszip';
 import type { DifficultyData, DifficultyMeta } from './mapParts';
 import type { RtmFileNote, RtmFileTypingSection } from './rtmValidation';
 
@@ -52,8 +52,6 @@ export async function buildRtmArchive(key: string, { indent = 2 }: { indent?: nu
     getMapHitsounds(key),
     getMapDifficulties(key)
   ]);
-
-  const { default: JSZip } = await import('jszip');
 
   const zip = new JSZip();
 

@@ -4,6 +4,7 @@ import {
   sendPasswordReset, logout, completeOAuthProfile, getAuthErrorMessage, authSession,
   type SignInResult
 } from '../../core/services/auth';
+import api from "../../core/services/api";
 import { audioManager } from "../../core/managers/audioManager";
 import { generateAvatar } from "../../core/rendering/avatarGenerator";
 import { Icon } from './Icon';
@@ -207,7 +208,7 @@ const LoginModal = ({ isOpen, onClose }: LoginModalProps) => {
     }
     await logout();
     // logout() skips clearing the token cache when currentUser is already null, as it is after delete()
-    (await import('../../core/services/api')).default.clearTokenCache();
+    api.clearTokenCache();
     setPendingEmail('');
     setEmail('');
     setPassword('');

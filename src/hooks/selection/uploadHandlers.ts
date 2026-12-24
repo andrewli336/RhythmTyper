@@ -1,12 +1,8 @@
 // The selection screen's Upload button: .rtm/.zip (a local map) or .rtr/.json (importing a replay)
+import { soundManager } from '../../core/managers/soundManager';
 import { mapLoader } from '../../core/systems/maps/mapLoader';
+import { importRtrFile } from '../../core/systems/database/rtrFile';
 import { eventBus, EVENTS } from '../../lib/utils/eventBus';
-
-const playUploadSound = () => {
-  import('../../core/managers/soundManager').then(({ soundManager }) => {
-    soundManager.playButtonsound();
-  }).catch((error) => console.error(error));
-};
 
 export async function handleSelectionFileUpload(
   file: File, { setUploadedMapId, onMapDownloaded }: { setUploadedMapId: (mapsetId: string) => void; onMapDownloaded?: () => void }
@@ -16,7 +12,6 @@ export async function handleSelectionFileUpload(
   const fileName = file.name.toLowerCase();
   if (fileName.endsWith('.rtr') || fileName.endsWith('.json')) {
     try {
-      const { importRtrFile } = await import('../../core/systems/database/rtrFile');
       const result = await importRtrFile(file);
 
       if (result.status === 'imported') {
@@ -24,7 +19,7 @@ export async function handleSelectionFileUpload(
           mapsetId: result.mapsetId,
           difficultyName: result.difficultyName
         });
-        playUploadSound();
+        soundManager.playButtonsound();
       } else {
         console.warn(file.name);
       }
@@ -50,7 +45,7 @@ export async function handleSelectionFileUpload(
       onMapDownloaded();
     }
 
-    playUploadSound();
+    soundManager.playButtonsound();
   } catch (error) {
     console.error(error);
     alert('Failed to upload map: ' + (error as Error).message);

@@ -1,5 +1,7 @@
 // Opens an existing map when you navigate to the editor in edit mode
 import { useEffect, useRef } from 'react';
+import { getMapArchiveFromStorage } from '../../core/systems/maps/mapDownload';
+import { handleRtmUpload } from '../../core/systems/maps/fileUploadHandlers';
 import type JSZip from 'jszip';
 import type { SessionUser } from '../../core/services/auth';
 import type { NavigationParams } from '../../core/navigation/navigationStack';
@@ -42,7 +44,6 @@ export function useEditModeInit({
           // (the map page) it comes as a file
           let rtm: JSZip | ArrayBuffer | null;
           if (source === 'storage') {
-            const { getMapArchiveFromStorage } = await import('../../core/systems/maps/mapDownload');
             rtm = await getMapArchiveFromStorage(navigationData.mapsetId!);
             if (!rtm) throw new Error('RTM file not found in local storage');
           } else {
@@ -53,7 +54,6 @@ export function useEditModeInit({
             rtm = await response.arrayBuffer();
           }
 
-          const { handleRtmUpload } = await import('../../core/systems/maps/fileUploadHandlers');
           await handleRtmUpload(rtm, {
             // The raw setter, because this replaces the whole document before there's any history
             setMapData: setMapDataRaw,

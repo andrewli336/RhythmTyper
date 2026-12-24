@@ -3,10 +3,9 @@ import { REQUIRED_HITSOUND_BASENAMES } from '../../../constants/hitsoundConstant
 import { audioBufferToWav } from '../../../lib/utils/audio/audioBufferToWav';
 import { sliderslideSampleSet } from './customHitsoundLoader';
 import type { HitsoundManager } from '../hitsoundManager';
-import type JSZip from 'jszip';
+import JSZip from 'jszip';
 
 export async function exportHitsoundsZip(m: HitsoundManager): Promise<Blob> {
-  const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
 
   for (const [basename, { extension, data }] of m.customHitsoundFiles) {
@@ -23,7 +22,6 @@ export async function exportHitsoundsZip(m: HitsoundManager): Promise<Blob> {
 }
 
 export async function exportDefaultHitsoundsZip(m: HitsoundManager): Promise<Blob> {
-  const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
 
   addWavFiles(zip, REQUIRED_HITSOUND_BASENAMES,

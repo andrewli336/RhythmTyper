@@ -19,7 +19,7 @@ import { drawModBadges, unrankedModsOf, drawScoreStatsGrid, drawScoreScreenSideP
 import type { RefObject } from 'react';
 import type { ResultAction } from './resultButtonsLayout';
 import type { GameplaySession } from '../../../core/services/gameplaySession';
-import type { ReplayData } from '../../../core/play/startReplay';
+import type { ReplayData } from '../../../core/navigation/startReplay';
 import type { ScoreData } from '../../../core/systems/scoring/rankingSystem';
 import type { EngineRef } from '../../../core/systems/gameplay/engineState';
 import type { LibraryMap, LoadedDifficulty } from '../../../core/systems/maps/mapParts';

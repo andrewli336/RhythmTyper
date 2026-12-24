@@ -1,6 +1,6 @@
 // Opens a .rtm's bytes as a zip, and finds named entries in it
 
-import type JSZip from 'jszip';
+import JSZip from 'jszip';
 import { validateZipSafety } from '../../../../shared/zipValidator';
 import { findFileIgnoreCase } from './zipEntries';
 
@@ -27,8 +27,6 @@ export async function openRtmArchive(data: RtmBytes): Promise<JSZip> {
   if (magic[0] !== 0x50 || magic[1] !== 0x4B) {
     throw new Error('File does not appear to be a ZIP archive (missing PK signature)');
   }
-
-  const { default: JSZip } = await import('jszip');
 
   let zip: JSZip;
   let loadError: unknown;

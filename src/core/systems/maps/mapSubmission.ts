@@ -1,3 +1,4 @@
+import JSZip from 'jszip';
 import { createRTMFile } from './exportUtils';
 import api from "../../services/api";
 import { ZIP_LIMITS } from "../../../../shared/zipValidator";
@@ -32,7 +33,6 @@ export async function submitMap(
     onProgress?.(20, 'Preparing upload...');
 
     try {
-      const JSZip = (await import('jszip')).default;
       const testZip = new JSZip();
       await testZip.loadAsync(rtmBlob);
     } catch (e) {

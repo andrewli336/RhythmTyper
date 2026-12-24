@@ -3,14 +3,16 @@ import react from '@vitejs/plugin-react'
 
 // Libraries loaded at startup get their own chunks
 // That way, after a deploy, players only download the app's own code again
-// Lazy-loaded ones like firebase/analytics and jszip stay out, since a manual chunk loads for
-// everything that imports it
+// firebase/analytics is lazy-loaded, so it stays out, since a manual chunk loads for everything
+// that imports it
+// The app's own code isn't split, so every screen works offline and in a tab older than the last deploy
 const VENDOR_CHUNKS = {
   react: ['react', 'react-dom', 'scheduler'],
   firebase: [
     'firebase', '@firebase/app', '@firebase/auth', '@firebase/database',
     '@firebase/util', '@firebase/component', '@firebase/logger',
   ],
+  jszip: ['jszip'],
 }
 
 function vendorChunk(id: string): string | undefined {
@@ -41,8 +43,8 @@ export default defineConfig(({ mode }) => ({
     // Never inline assets, or the flag SVGs, each declared three times, bloat the first stylesheet
     // As separate files, browsers only fetch the flags that are shown
     assetsInlineLimit: 0,
-    // The main chunk is ~780KB, so keep a limit that still catches a real size jump
-    chunkSizeWarningLimit: 900,
+    // The main chunk is ~1.2MB, so keep a limit that still catches a real size jump
+    chunkSizeWarningLimit: 1400,
     rollupOptions: {
       output: { manualChunks: vendorChunk },
     },

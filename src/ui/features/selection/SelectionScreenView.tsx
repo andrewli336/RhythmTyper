@@ -5,7 +5,7 @@ import TopBar from '../../shared/TopBar';
 import LoginModal from '../../shared/LoginModal';
 import ScoreDetailsOverlay from '../../shared/ScoreDetailsOverlay';
 import MapContextMenu from './MapContextMenu';
-import type { ExportableScore } from '../../../core/systems/database/rtrFile';
+import { exportScoreAsRtr, type ExportableScore } from '../../../core/systems/database/rtrFile';
 import type { SelectionBoardRow } from '../../../hooks/selection/useScoreManagement';
 import type { SelectionScope } from '../../../hooks/selection/selectionScope';
 
@@ -111,7 +111,6 @@ const SelectionScreenView = ({
           }}
           onExportReplay={async (score: SelectionBoardRow) => {
             try {
-              const { exportScoreAsRtr } = await import('../../../core/systems/database/rtrFile');
               // The board's rows have the selected map's mapsetId and difficulty name on them
               await exportScoreAsRtr(score as ExportableScore, { map: selectedMap as { songName?: string } | null });
             } catch (error) {

@@ -8,7 +8,7 @@ import type { SessionUser } from '../../core/services/auth';
 import type { NavigateTo } from '../navigation/useNavigation';
 import type { Collection } from '../../core/managers/collectionsManager';
 import type { ModId } from '../../core/systems/mods/modsSystem';
-import type { ReplayNav } from '../../core/play/startReplay';
+import type { ReplayNav } from '../../core/navigation/startReplay';
 import type { LayoutEditData } from '../settings/useKeyboardCustomization';
 import type { MapIdentity } from '../../ui/features/selection/layout';
 import type { LastSelectedMap } from '../../ui/features/selection/selectionHelpers';

@@ -2,6 +2,9 @@
 
 import { timingSystem } from '../../systems/timing/timingSystem';
 import { soundManager } from '../soundManager';
+import hitsoundManager from '../hitsoundManager';
+import settingsManager from '../settingsManager';
+import { holdLoopManager } from '../holdLoopManager';
 import { decodeSongAudio } from '../../systems/audio/audioUtils';
 import { generateWaveform } from '../../../lib/utils/audio/waveformGenerator';
 // The worklet's source as a string, which the Vite build minifies and strips of console calls
@@ -46,13 +49,10 @@ export class AudioInitializer {
 
       await soundManager.init(this.manager.audioContext);
 
-      const { default: hitsoundManager } = await import('../hitsoundManager');
-      const { default: settingsManager } = await import('../settingsManager');
       await hitsoundManager.initialize(this.manager.audioContext!);
 
       hitsoundManager.setGlobalVolume(settingsManager.getEffectiveHitsoundVolume());
 
-      const { holdLoopManager } = await import('../holdLoopManager');
       holdLoopManager.initialize(this.manager.audioContext!);
 
       return true;

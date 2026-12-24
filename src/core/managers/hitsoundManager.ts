@@ -2,12 +2,11 @@ import {
   getHitsoundBasename, hitsoundIndexOf, HOLD_LOOP_SOUNDS
 } from '../../constants/hitsoundConstants';
 import settingsManager from "../managers/settingsManager";
-import { loadDefaultHitsounds, loadHoldLoopSounds } from './hitsounds/defaultHitsoundLoader';
+import { loadDefaultHitsounds } from './hitsounds/defaultHitsoundLoader';
 import { loadCustomHitsounds } from './hitsounds/customHitsoundLoader';
 import { exportHitsoundsZip, exportDefaultHitsoundsZip } from './hitsounds/hitsoundExport';
-import { preloadMapHitsounds } from './hitsounds/preloadHitsounds';
 import type { HitsoundZipSource } from './hitsounds/customHitsoundLoader';
-import type { MapNote, HitsoundPart, NoteHitsound } from '../../types/notes';
+import type { HitsoundPart, NoteHitsound } from '../../types/notes';
 
 // Decoded sounds by basename ('soft-hitclap', 'normal-hitnormal47'), or hold
 // loops by loop type ('normal', 'soft', 'drum')
@@ -42,8 +41,6 @@ class HitsoundManager {
   globalVolume: number;
   audioContext: AudioContext | null;
   initialized: boolean;
-  // Set while preloadMapHitsounds is loading the hold loops
-  declare _preloadingLoops?: boolean;
 
   constructor() {
     this.defaultHitsounds = new Map();
@@ -67,23 +64,14 @@ class HitsoundManager {
 
     this.audioContext = audioContext;
 
-    this.defaultHitsounds.clear();
+    // The defaults stay, since a decoded sound plays on any context and a player
+    // who's gone offline couldn't download them again
     this.customHitsounds.clear();
     this.holdLoopSounds.clear();
 
     await loadDefaultHitsounds(this);
 
-    try {
-      await this.loadHoldLoopSounds();
-    } catch {
-      // The hold loop sounds aren't available, so carry on without them
-    }
-
     this.initialized = true;
-  }
-
-  loadHoldLoopSounds() {
-    return loadHoldLoopSounds(this);
   }
 
   loadCustomHitsounds(zipFile: HitsoundZipSource) {
@@ -268,10 +256,6 @@ class HitsoundManager {
     });
 
     return hitsoundsMap;
-  }
-
-  preloadMapHitsounds(notes: readonly MapNote[] | null | undefined) {
-    return preloadMapHitsounds(this, notes);
   }
 }
 

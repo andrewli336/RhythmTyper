@@ -6,7 +6,7 @@ import { openRtmArchive, findDifficultyEntry } from './rtmArchive';
 import { findAndExtractAudioFile, findAndExtractVideoFile, extractBackgroundFiles, extractHitsounds } from './rtmAssets';
 import { validateMetadata, validateDifficultyData } from './rtmValidation';
 import { calculateDifficultyStats } from './difficultyStats';
-import type JSZip from 'jszip';
+import JSZip from 'jszip';
 import type { Burst } from '../../../../shared/bursts';
 import type { Bookmark, MapNote, MapTypingSection, Layer, TimingPoint } from '../../../types/notes';
 import type { DifficultyStats } from './difficultyStats';
@@ -85,7 +85,6 @@ export class RtmParser {
   async parseRtmFile(data: RtmBytes | JSZip): Promise<ParsedMap> {
     try {
       // An archive built in memory (rtmRebuild.buildRtmArchive) is already open and we trust it
-      const { default: JSZip } = await import('jszip');
       const zip = data instanceof JSZip ? data : await openRtmArchive(data);
 
       const zipFiles = Object.keys(zip.files);

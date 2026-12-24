@@ -3,6 +3,7 @@
 // Leaving goes back to the room
 
 import { useCallback } from 'react';
+import { multiplayerService } from '../../core/services/multiplayerService';
 import { getModdedStarRating } from '../../core/systems/maps/starRatingHelpers';
 import { SPEED_MOD_IDS } from '../../core/systems/mods/modsSystem';
 import { liveRunMods } from '../../core/play/liveMods';
@@ -21,9 +22,6 @@ interface MultiplayerSelection {
   freeplayMapsetId: string | null;
   restrictedMods: ModId[] | null;
 }
-
-const loadMultiplayerService = () =>
-  import('../../core/services/multiplayerService').then(({ multiplayerService }) => multiplayerService);
 
 export const useMultiplayerSelection = (
   { navigationData, multiplayerRoomCode, onSelectMap, onNavigate }: MapSelectionScreenProps
@@ -45,19 +43,17 @@ export const useMultiplayerSelection = (
 
   const selectMap = useCallback((selection: MapSelectionPayload) => {
     if ((freeplayEnabled || freemodEnabled) && effectiveRoomCode) {
-      loadMultiplayerService().then((multiplayerService) => {
-        const mods = selection.activeMods || [];
-        return Promise.all([
-          freeplayEnabled && multiplayerService.setFreeplayOverride({
-            difficultyName: selection.difficulty?.name || '',
-          }),
-          freemodEnabled && multiplayerService.setFreemodOverride({
-            mods: mods.map(m => m!.id),
-            modNames: mods.map(m => m!.shortName),
-            modSettings: modValues(),
-          }),
-        ]);
-      }).catch(error => console.error(error));
+      const mods = selection.activeMods || [];
+      Promise.all([
+        freeplayEnabled && multiplayerService.setFreeplayOverride({
+          difficultyName: selection.difficulty?.name || '',
+        }),
+        freemodEnabled && multiplayerService.setFreemodOverride({
+          mods: mods.map(m => m!.id),
+          modNames: mods.map(m => m!.shortName),
+          modSettings: modValues(),
+        }),
+      ]).catch(error => console.error(error));
       // Back to the room without starting a game
       onNavigate('multiplayerRoom', { roomCode: effectiveRoomCode });
       return;
@@ -66,20 +62,18 @@ export const useMultiplayerSelection = (
     onSelectMap(selection);
 
     if (multiplayerMode && effectiveRoomCode) {
-      loadMultiplayerService().then((multiplayerService) => {
-        const mods = selection.activeMods || [];
-        return multiplayerService.selectMap({
-          mapsetId: selection.map?.mapsetId || '',
-          difficultyName: selection.difficulty?.name || '',
-          songName: selection.map?.songName || '',
-          artistName: selection.map?.artistName || '',
-          starRating: getModdedStarRating(selection.difficulty, selection.map,
-            liveRunMods(selection.difficulty, { activeMods: mods })),
-          mods: mods.map(m => m!.id),
-          modNames: mods.map(m => m!.shortName),
-          modSettings: modValues(),
-          rtmUrl: selection.map?.rtmUrl || '',
-        });
+      const mods = selection.activeMods || [];
+      multiplayerService.selectMap({
+        mapsetId: selection.map?.mapsetId || '',
+        difficultyName: selection.difficulty?.name || '',
+        songName: selection.map?.songName || '',
+        artistName: selection.map?.artistName || '',
+        starRating: getModdedStarRating(selection.difficulty, selection.map,
+          liveRunMods(selection.difficulty, { activeMods: mods })),
+        mods: mods.map(m => m!.id),
+        modNames: mods.map(m => m!.shortName),
+        modSettings: modValues(),
+        rtmUrl: selection.map?.rtmUrl || '',
       }).catch(error => console.error(error));
     }
   }, [onSelectMap, onNavigate, multiplayerMode, effectiveRoomCode, freeplayEnabled, freemodEnabled]);

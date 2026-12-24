@@ -29,7 +29,7 @@ import type { GameplaySession } from '../../../core/services/gameplaySession';
 import type { CustomKeysConfig } from '../../../core/systems/gameplay/mapDerivedData';
 import type { ComputedKeyboard } from '../../../core/systems/keyboard/customKeyboardLayout';
 import type { LibraryMap, LoadedDifficulty } from '../../../core/systems/maps/mapParts';
-import type { ReplayData } from '../../../core/play/startReplay';
+import type { ReplayData } from '../../../core/navigation/startReplay';
 import type { BoardRow } from './retryBoard';
 import type { UseGameplayFlowResult } from '../../../hooks/gameplay/useGameplayFlow';
 import type { UseGameplayActionsResult } from '../../../hooks/gameplay/useGameplayActions';

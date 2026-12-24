@@ -3,6 +3,8 @@
 // A missing source, a timeout or a dead worker rejects, and the worker gets replaced
 // The timeout is generous because the formulas take roughly quadratic time
 
+// Inlined, since a separate file couldn't load offline or after a deploy replaced it
+import FormulaWorker from './formula.worker?worker&inline';
 import { getStarRatingFormulaSource, getPPFormulaSource } from './calculator';
 import { withDeadline } from '../../../lib/utils/withDeadline';
 import type { ModRef } from '../../../../shared/types';
@@ -44,7 +46,7 @@ const failRunning = (error: Error): void => {
 
 const getWorker = (): Worker => {
   if (!worker) {
-    worker = new Worker(new URL('./formula.worker.ts', import.meta.url), { type: 'module' });
+    worker = new FormulaWorker();
     worker.onmessage = ({ data }: MessageEvent<FormulaWorkerReply>) => {
       const { id, value, error } = data as { id: number; value?: number; error?: string };
       if (running?.id !== id) return;

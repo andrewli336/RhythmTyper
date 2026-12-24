@@ -72,6 +72,17 @@ export function useEditorAudio(mapData: EditorMapData) {
     };
   }, []);
 
+  // The last map played leaves its song and hitsounds loaded, and an export packs in
+  // whatever hitsounds are loaded, so a new map has to start without them
+  // An existing map loads its own after this
+  useEffect(() => {
+    hitsoundManager.clearCustomHitsounds();
+    audioManager.reset();
+    audioManager.audioBuffer = null;
+    audioManager.loadedFile = null;
+    audioManager.duration = 0;
+  }, []);
+
   useEffect(() => {
     const initializeAudio = async () => {
       await audioManager.init();
@@ -113,23 +124,6 @@ export function useEditorAudio(mapData: EditorMapData) {
       audioManager.setTimeUpdateCallback(createTimeUpdateCallback());
     }
   }, [songFile, createTimeUpdateCallback]);
-
-  useEffect(() => {
-    const initializeHitsoundManager = async () => {
-      // audioContext exists once the audio has loaded
-      if (audioManager.audioContext && !hitsoundManager.initialized) {
-        try {
-          await hitsoundManager.initialize(audioManager.audioContext);
-        } catch (error) {
-          console.error(error);
-        }
-      }
-    };
-
-    if (songFile) {
-      void initializeHitsoundManager();
-    }
-  }, [songFile]);
 
   const setAudioStateWrapped: StateSetter<EditorAudioState> = useCallback((updater) => {
     setAudioState(prev => {

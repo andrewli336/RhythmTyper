@@ -63,7 +63,7 @@ const NUMBERED_HITSOUND = new RegExp(
   `^(${Object.values(SAMPLE_SETS).join('|')})-(${Object.values(HITSOUND_TYPES).join('|')})([1-9]\\d*)$`
 );
 
-export const isNumberedHitsoundBasename = (basename: string): boolean => NUMBERED_HITSOUND.test(basename);
+const isNumberedHitsoundBasename = (basename: string): boolean => NUMBERED_HITSOUND.test(basename);
 
 export const REQUIRED_HITSOUND_BASENAMES: readonly string[] = [
   ...Object.values(SAMPLE_SETS).flatMap(set =>

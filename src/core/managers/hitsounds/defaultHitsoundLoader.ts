@@ -1,43 +1,28 @@
-// Loads the built-in hitsound set (public/hitsounds/) into hitsoundManager
-import { REQUIRED_HITSOUND_BASENAMES, HITSOUND_FORMATS, HOLD_LOOP_SOUNDS } from '../../../constants/hitsoundConstants';
+// Loads the built-in hitsound set (public/hitsounds/) into hitsoundManager, skipping what's already there
+import { sliderslideSampleSet } from './customHitsoundLoader';
 import type { HitsoundManager } from '../hitsoundManager';
 
-const HITSOUND_FOLDER = '/hitsounds';
-
-// Tries each HITSOUND_FORMATS extension for `basename`, or null if none load
-async function loadFirstAvailable(m: HitsoundManager, folderPath: string, basename: string): Promise<AudioBuffer | null> {
-  for (const format of HITSOUND_FORMATS) {
-    try {
-      const response = await fetch(`${folderPath}/${basename}${format}`);
-      if (response.ok) {
-        return await m.audioContext!.decodeAudioData(await response.arrayBuffer());
-      }
-    } catch {
-      // Try the next format
-    }
-  }
-  return null;
-}
+const BUILT_IN_FILES = [
+  'normal-hitnormal.ogg', 'normal-hitclap.wav', 'normal-hitwhistle.ogg', 'normal-hitfinish.ogg',
+  'soft-hitnormal.ogg', 'soft-hitclap.ogg', 'soft-hitwhistle.ogg', 'soft-hitfinish.ogg',
+  'drum-hitnormal.ogg', 'drum-hitclap.ogg', 'drum-hitwhistle.wav', 'drum-hitfinish.ogg',
+  'normal-sliderslide.wav', 'soft-sliderslide.wav', 'drum-sliderslide.wav',
+];
 
 export async function loadDefaultHitsounds(m: HitsoundManager) {
-  const folderPath = HITSOUND_FOLDER;
+  await Promise.all(BUILT_IN_FILES.map(async (file) => {
+    const basename = file.split('.')[0];
+    const [sounds, key] = basename.includes('sliderslide')
+      ? [m.defaultHoldLoops, sliderslideSampleSet(basename)]
+      : [m.defaultHitsounds, basename];
+    if (sounds.has(key)) return;
 
-  await Promise.all(REQUIRED_HITSOUND_BASENAMES.map(async (basename) => {
-    const audioBuffer = await loadFirstAvailable(m, folderPath, basename);
-    if (audioBuffer) m.defaultHitsounds.set(basename, audioBuffer);
-  }));
-}
-
-export async function loadHoldLoopSounds(m: HitsoundManager) {
-  const loopSounds = [
-    { key: HOLD_LOOP_SOUNDS.NORMAL, basename: 'normal-sliderslide' },
-    { key: HOLD_LOOP_SOUNDS.SOFT, basename: 'soft-sliderslide' },
-    { key: HOLD_LOOP_SOUNDS.DRUM, basename: 'drum-sliderslide' }
-  ];
-  const folderPath = HITSOUND_FOLDER;
-
-  await Promise.all(loopSounds.map(async ({ key, basename }) => {
-    const audioBuffer = await loadFirstAvailable(m, folderPath, basename);
-    if (audioBuffer) m.defaultHoldLoops.set(key, audioBuffer);
+    // A sound that fails to load gets left out, and gameplay carries on without it
+    try {
+      const response = await fetch(`/hitsounds/${file}`);
+      if (response.ok) sounds.set(key, await m.audioContext!.decodeAudioData(await response.arrayBuffer()));
+    } catch {
+      // Same as above
+    }
   }));
 }

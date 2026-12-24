@@ -13,7 +13,7 @@ import type { NavigateTo } from '../../hooks/navigation/useNavigation';
 import type { NavigationParams } from '../../core/navigation/navigationStack';
 import type { SessionUser } from '../../core/services/auth';
 import type { GameAssets } from '../../core/systems/maps/assetPreloader';
-import type { ReplayData } from '../../core/play/startReplay';
+import type { ReplayData } from '../../core/navigation/startReplay';
 import type { RecordedModSettings } from '../../core/systems/gameplay/gameplayConfig';
 
 // App's selectedMap as a play reads it, plus a multiplayer round's values and seed

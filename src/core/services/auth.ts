@@ -6,9 +6,11 @@ import {
 } from "firebase/auth";
 import api from "./api";
 import { desktop } from "./desktop";
+import { presenceServiceRtdb } from "./presenceServiceRtdb";
 import type { ApiError } from "./api";
 import { queryClient } from "../query/queryClient";
 import { keys } from "../query/keys";
+import { rankCache } from "../query/rank";
 import { USERNAME_REGEX } from "../../../shared/username";
 
 // The signed-in player's users row (POST /getUser's `user`)
@@ -197,14 +199,12 @@ export async function logout(): Promise<void> {
   const currentUser = auth.currentUser;
 
   if (currentUser) {
-    const { presenceServiceRtdb: presenceService } = await import('./presenceServiceRtdb');
-    await presenceService.cleanup();
+    await presenceServiceRtdb.cleanup();
   }
 
   await signOut(auth);
 
   if (currentUser?.uid) {
-    const { rankCache } = await import('../query/rank');
     rankCache.clearUser(currentUser.uid);
 
     api.clearTokenCache();

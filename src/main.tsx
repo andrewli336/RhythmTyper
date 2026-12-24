@@ -13,12 +13,6 @@ if ('scrollRestoration' in window.history) {
   window.history.scrollRestoration = 'manual'
 }
 
-// After a deploy an old tab's lazy chunks are gone (Pages
-// keeps only current assets), so reload onto the new build
-window.addEventListener('vite:preloadError', () => {
-  window.location.reload()
-})
-
 // The desktop app's Google sign-in page, opened in the player's own browser
 const DesktopSignInScreen = lazy(() => import('./ui/screens/DesktopSignInScreen'))
 const page = window.location.pathname === '/desktop-sign-in'

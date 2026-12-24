@@ -53,6 +53,7 @@ class SoundManager {
 
   async loadAllSounds(): Promise<void> {
     await Promise.all(Object.entries(SOUND_FILES).map(async ([name, file]) => {
+      if (this.sounds[name as GameSoundName]) return;
       // A sound that fails to load gets left out, and gameplay carries on without it
       try {
         const response = await fetch(`/sounds/${file}`);
@@ -97,8 +98,8 @@ class SoundManager {
     return this.playSound('buttonsound', 0.7);
   }
 
+  // Keeps the decoded sounds, which play on the next context too, even offline
   dispose(): void {
-    this.sounds = {};
     this.audioContext = null;
     this.isInitialized = false;
   }

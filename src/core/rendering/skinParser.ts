@@ -1,3 +1,4 @@
+import JSZip from 'jszip';
 import type { ColorSkin, RgbaColor, SnapColors } from '../../constants/defaultColorSkin';
 
 type KeyColorMap = Record<string, string>;
@@ -112,7 +113,6 @@ export class SkinParser {
   }
 
   async loadFromFile(file: Blob): Promise<RtsSkinData> {
-    const { default: JSZip } = await import('jszip');
     const zip = await JSZip.loadAsync(await file.arrayBuffer());
 
     const skinJson = zip.file('skin.json');

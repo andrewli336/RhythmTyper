@@ -1,5 +1,6 @@
 // Placing notes in the editor: validation and turning holds into taps
 
+import hitsoundManager from '../../../managers/hitsoundManager';
 import { validateNotePlacement, checkNoteOverlapsTypingSection } from '../../notes/noteValidationHelpers';
 import { createHitsoundForNoteType, createNote, addNoteToComposedNotes } from './noteCreationHelpers';
 import { findActiveTimingPoint } from '../timing/timingHelpers';
@@ -49,9 +50,7 @@ function createAndValidateNote(
 
 function playNotePlacementFeedback(finalNoteType: NoteType, inputHitsoundsEnabled: boolean | undefined, noteHitsound: NoteHitsound): void {
   if (hasTapHitsound({ type: finalNoteType }) && inputHitsoundsEnabled && noteHitsound) {
-    import('../../../managers/hitsoundManager').then(({ default: hitsoundManager }) => {
-      hitsoundManager.playTapNote(noteHitsound);
-    }).catch((error) => console.error(error));
+    hitsoundManager.playTapNote(noteHitsound);
   }
 }
 

@@ -13,6 +13,7 @@ import {
   IMAGE_ACCEPT,
   VIDEO_ACCEPT
 } from "../../core/systems/editor/setup/mediaUploadHelpers";
+import hitsoundManager from "../../core/managers/hitsoundManager";
 import * as hitsoundDownloadHelpers from "../../core/systems/editor/setup/hitsoundDownloadHelpers";
 import { pickFile } from "../../lib/utils/pickFile";
 import { removeEditorVideo } from "../../core/systems/editor/editorFiles";
@@ -102,7 +103,6 @@ export const useMediaHandlers = ({
 
   const handleHitsoundUpload = useCallback(async (file: File) => {
     try {
-      const { default: hitsoundManager } = await import('../../core/managers/hitsoundManager');
       const result = await hitsoundManager.loadCustomHitsounds(file);
 
       if (result.success) {

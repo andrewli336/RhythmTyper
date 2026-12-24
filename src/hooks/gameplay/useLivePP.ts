@@ -3,6 +3,8 @@
 // How much has been played comes from the judgments, never the clock
 // The final judgment skips the wait so the last value matches the score screen
 
+// Inlined, for the same reason as formulaWorkerClient's
+import LivePPWorker from '../../core/systems/formulas/livePP.worker?worker&inline';
 import { useEffect, useRef } from 'react';
 import { getPPFormulaSource } from '../../core/systems/formulas/calculator';
 import { earnsNoPP, resolvePPInputs } from '../../core/systems/formulas/ppInputs';
@@ -58,7 +60,7 @@ export function useLivePP({ enabled, difficulty, notes, typingSections, engineRe
 
     getPPFormulaSource().then(({ code }) => {
       if (cancelled) return;
-      worker = new Worker(new URL('../../core/systems/formulas/livePP.worker.ts', import.meta.url), { type: 'module' });
+      worker = new LivePPWorker();
       worker.postMessage({ type: 'init', code, params: { difficulty: params.difficulty, mods: params.mods, rate: params.rate, fixedOD: params.fixedOD } });
 
       let inFlight = false;

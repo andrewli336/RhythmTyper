@@ -18,7 +18,7 @@ import { useEscapeToBack } from '../../hooks/navigation/useEscapeToBack';
 import styles from './GameLoadingScreen.module.css';
 import type { GameCanvasContext } from "../../core/rendering/simpleCanvasSetup";
 import type { GameAssets, MapSelection } from "../../core/systems/maps/assetPreloader";
-import type { ReplayData } from "../../core/play/startReplay";
+import type { ReplayData } from "../../core/navigation/startReplay";
 import type { NavigateTo } from '../../hooks/navigation/useNavigation';
 
 // Song select passes over the background it already decoded

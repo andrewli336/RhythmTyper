@@ -99,10 +99,6 @@ export function useGameplayInitialization({
           } else {
             hitsoundManager.clearCustomHitsounds();
           }
-
-          if (notes && notes.length > 0) {
-            await hitsoundManager.preloadMapHitsounds(notes);
-          }
         } catch (error) {
           console.error(error);
         }

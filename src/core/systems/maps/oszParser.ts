@@ -2,7 +2,7 @@
 import { validateZipSafety } from '../../../../shared/zipValidator';
 import { normalizePreviewTime } from './timingUtils';
 import { findFileIgnoreCase, createFileFromZipEntry, isUnsupportedVideo } from './zipEntries';
-import type JSZip from 'jszip';
+import JSZip from 'jszip';
 import type { TimingPoint } from '../../../types/notes';
 import type { ArchiveFile } from './zipEntries';
 
@@ -193,7 +193,6 @@ async function extractVideoFile(zip: JSZip, filename: string): Promise<OszVideo 
 // The first .osu difficulty's song, background, video, metadata and sorted timing points
 export async function parseOszFile(file: File | ArrayBuffer): Promise<ParsedOsz> {
   try {
-    const { default: JSZip } = await import('jszip');
     const zip = await JSZip.loadAsync(file);
 
     // Before taking anything out, so a zip bomb fails here

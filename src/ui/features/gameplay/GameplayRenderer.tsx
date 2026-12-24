@@ -40,7 +40,7 @@ import type { ComputedKeyboard } from '../../../core/systems/keyboard/customKeyb
 import type { GameCanvasContext } from '../../../core/rendering/simpleCanvasSetup';
 import type { InputPipelineEnv } from '../../../hooks/gameplay/useInputPipeline';
 import type { LoadedDifficulty } from '../../../core/systems/maps/mapParts';
-import type { ReplayData } from '../../../core/play/startReplay';
+import type { ReplayData } from '../../../core/navigation/startReplay';
 import type { GameplayDifficulty } from '../../../hooks/gameplay/useGameplayDifficulty';
 import type { OnGameEnd } from '../../../hooks/gameplay/useScoreSubmission';
 import type { RetryBoardSelection, UseRetryBoardOptions } from '../../../hooks/gameplay/useRetryBoard';

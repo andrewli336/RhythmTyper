@@ -1,11 +1,14 @@
-import { useState, useEffect, useRef, useCallback, useSyncExternalStore, Suspense } from "react";
+import { useState, useEffect, useRef, useCallback, useSyncExternalStore } from "react";
 import './lib/utils/ui/fontLoader';
 import navigationStack from './core/navigation/navigationStack';
 import { applyScreenTransition } from './core/navigation/screenTransition';
-import { startReplay } from './core/play/startReplay';
+import { startReplay } from './core/navigation/startReplay';
 import styles from './App.module.css';
 import ErrorBoundary from "./ui/shared/ErrorBoundary";
 import MainMenu from "./ui/screens/MainMenu";
+import MapEditor from "./ui/screens/MapEditor";
+import GameScreen from "./ui/screens/GameScreen";
+import GameLoadingScreen from "./ui/screens/GameLoadingScreen";
 import ProfileScreen from "./ui/screens/ProfileScreen";
 import LeaderboardScreen from "./ui/screens/LeaderboardScreen";
 import MapSelectionScreen from "./ui/screens/MapSelectionScreen";
@@ -30,10 +33,9 @@ import { useStartMapHandle } from "./hooks/app/useStartMapHandle";
 import { useDeepLinkMapInfo } from "./hooks/app/useDeepLinkMapInfo";
 import { usePageMetaTags } from "./hooks/app/usePageMetaTags";
 import { useDiscordStatus } from "./hooks/app/useDiscordStatus";
-import { lazyScreen } from "./ui/shared/lazyScreen";
 import type { Screen, NavigationParams } from './core/navigation/navigationStack';
 import type { ScreenTransitionContext } from './core/navigation/screenTransition';
-import type { ReplayData, ReplayMapSelection, ReplayNav } from './core/play/startReplay';
+import type { ReplayData, ReplayMapSelection, ReplayNav } from './core/navigation/startReplay';
 import type { GameAssets } from './core/systems/maps/assetPreloader';
 import type { PageMetaData } from './lib/utils/ui/metaTags';
 import type { OnUserDataLoaded } from './hooks/profile/useProfileData';
@@ -44,16 +46,6 @@ import type { LoadingMapSelection } from './ui/screens/GameLoadingScreen';
 // The map a play starts from (song select, a replay, a room
 // or window.startMap), read by the loading and game screens
 type SelectedMap = GameScreenSelection & LoadingMapSelection;
-
-// The editor and play screens load when they're needed (see lazyScreen)
-const [MapEditor, prefetchEditor] = lazyScreen(() => import("./ui/screens/MapEditor"));
-const [GameScreen, prefetchGameScreen] = lazyScreen(() => import("./ui/screens/GameScreen"));
-const [GameLoadingScreen, prefetchGameLoadingScreen] = lazyScreen(() => import("./ui/screens/GameLoadingScreen"));
-const prefetchPlayScreens = () => {
-  prefetchGameLoadingScreen().catch((error) => console.error(error));
-  prefetchGameScreen().catch((error) => console.error(error));
-  prefetchEditor().catch((error) => console.error(error));
-};
 
 // Bound once, since a new subscribe function every render makes React resubscribe
 const subscribeNavigation = navigationStack.subscribe.bind(navigationStack);
@@ -67,8 +59,6 @@ function App() {
   useEffect(() => {
     void offlineDetector.checkHealth();
     getCurrentVersions().catch(error => console.error(error));
-    const prefetchTimer = setTimeout(prefetchPlayScreens, 2000);
-    return () => clearTimeout(prefetchTimer);
   }, []);
 
   // The navigation stack is the source of where we are, so don't keep a copy in state
@@ -309,9 +299,7 @@ function App() {
     <ErrorBoundary>
       <SkinProvider>
         <div className={styles.container}>
-          <Suspense fallback={null}>
-            {renderScreen()}
-          </Suspense>
+          {renderScreen()}
         </div>
       </SkinProvider>
     </ErrorBoundary>

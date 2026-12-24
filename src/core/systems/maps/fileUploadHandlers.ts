@@ -5,6 +5,7 @@ import { audioManager } from '../../managers/audioManager';
 import { readAudioDuration } from '../audio/audioUtils';
 import { KEYBOARD_LAYOUTS, getLayout } from '../keyboard/keyboardLayouts';
 import settingsManager from "../../managers/settingsManager";
+import hitsoundManager from "../../managers/hitsoundManager";
 import { createDefaultLayers } from '../editor/compose/layerHelpers';
 import { editorFeatureFlags } from '../editor/setup/customOptions';
 import type JSZip from 'jszip';
@@ -172,7 +173,6 @@ export async function handleRtmUpload<A extends object>(fileOrArrayBuffer: RtmBy
     if (rtmData.hitsoundsData) {
       await loadCustomHitsoundsFromRTM(rtmData.hitsoundsData);
     } else {
-      const { default: hitsoundManager } = await import('../../managers/hitsoundManager');
       hitsoundManager.clearCustomHitsounds();
     }
 
@@ -249,8 +249,6 @@ export async function handleOszUpload<A extends object>(file: File | ArrayBuffer
 // The hitsound manager reads something shaped like JSZip, so we wrap the buffers in one
 async function loadCustomHitsoundsFromRTM(hitsoundsData: HitsoundBuffers): Promise<void> {
   try {
-    const { default: hitsoundManager } = await import('../../managers/hitsoundManager');
-
     // Just the parts of a JSZip entry the loader reads
     const files: Record<string, { name: string; async(type: string): Promise<ArrayBuffer | Blob> }> = {};
     hitsoundsData.forEach((arrayBuffer, filename) => {

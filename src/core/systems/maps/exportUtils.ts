@@ -7,7 +7,7 @@ import { downloadFile } from '../../../lib/utils/downloadFile';
 import { getNoteLayer, createDefaultLayers } from '../editor/compose/layerHelpers';
 import { burstsToFileNotes } from '../editor/notes/burstEditing';
 import { usesOwnAudio, usesOwnBackground, hasOwnFiles, mapsetSongDifficulty } from '../editor/editorFiles';
-import type JSZip from 'jszip';
+import JSZip from 'jszip';
 import type { MapNote } from '../../../types/notes';
 import type { RtmDifficultyJson, RtmFileNote, RtmMetaJson } from './rtmValidation';
 import type { EditorDifficulty, EditorMapData, EditorMetadata, EditorFile } from '../editor/editorDocument';
@@ -124,8 +124,6 @@ const addMapsetFile = (zip: JSZip, name: string, file: EditorFile, label: string
 
 export const createRTMFile = async (mapData: EditorMapData, mapsetId: string | null = null): Promise<Blob> => {
   mapsetId ||= generateMapsetId();
-
-  const { default: JSZip } = await import('jszip');
 
   const zip = new JSZip();
   const { metadata, difficulties } = mapData;
