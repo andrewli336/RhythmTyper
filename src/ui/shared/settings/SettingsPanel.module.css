@@ -4,7 +4,7 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: calc(600px * var(--ui-scale, 1));
+  width: calc(400px * var(--ui-scale, 1));
   height: 100%;
   background-color: var(--overlay-light);
   border: 1px solid var(--border-primary);
