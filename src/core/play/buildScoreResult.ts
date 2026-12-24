@@ -7,6 +7,7 @@ import { modSettingsOf } from "../systems/gameplay/gameplayConfig";
 import { summarizeScore } from "../systems/scoring/rankingSystem";
 import { computeExpectedTotalJudgments } from "../systems/gameplay/mapDerivedData";
 import { getReleaseLatencyMs } from "./onlineOffset";
+import { copyFlags, type CheatFlag } from "../../../shared/inputFlags";
 import type { ModSettings } from "../systems/gameplay/gameplayConfig";
 import type { ModsManager } from "../systems/mods/modsSystem";
 import type { EngineRef } from "../systems/gameplay/engineState";
@@ -46,6 +47,7 @@ export interface ScoreResult {
   pp: ScorePP;
   autoplay: boolean;
   unranked: boolean;
+  inputFlags: CheatFlag[];
   replay: { inputs: RecordedInput[]; everFailed: boolean; releaseOffset: number };
   scoringState: ScoringState;
   elapsedTime: number;
@@ -154,6 +156,7 @@ export function buildScoreResult({
     pp,
     autoplay,
     unranked,
+    inputFlags: copyFlags(state.inputFlags),
     replay: {
       inputs: state.inputHistory || [],
       everFailed: state.everFailed,

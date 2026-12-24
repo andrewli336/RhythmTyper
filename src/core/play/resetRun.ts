@@ -40,6 +40,7 @@ export function resetRun(engine: Engine): void {
   // Otherwise reaching 0 HP on an earlier attempt would fail the next one
   // Under No Fail that would give 0pp and submit the play as failed
   state.everFailed = false;
+  state.inputFlags = [];
   flags.failPending = false;
 
   flags.skipAttempt = false;

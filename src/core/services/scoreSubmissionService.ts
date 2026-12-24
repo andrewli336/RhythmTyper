@@ -96,6 +96,7 @@ export async function submitScore({
       judgments: scoreResult.judgments,
       mods: scoreResult.mods.fullNames,
       ...(scoreResult.modSettings && { modSettings: scoreResult.modSettings }),
+      inputFlags: scoreResult.inputFlags,
       // No pp, since the server works out its own
       replayData: {
         inputs: scoreResult.replay.inputs,

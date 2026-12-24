@@ -3,6 +3,8 @@
 // Progress is the furthest song time within the first-to-last object span, so a skipped 200s
 // intro isn't counted as played and a retry's clock reset doesn't lose it
 
+import type { CheatFlag } from '../../../../shared/inputFlags';
+
 export interface Attempt {
   mapsetId: string;
   difficultyName: string;
@@ -21,6 +23,7 @@ export interface AttemptReport {
   progressMs: number;
   rate: number;
   outcome: AttemptOutcome;
+  inputFlags?: CheatFlag[];
 }
 
 export function beginAttempt(map: {

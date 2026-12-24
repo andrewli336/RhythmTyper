@@ -17,6 +17,7 @@
  * - renameUser(uid, newName)
  * - deleteUser(uid, username) - everything theirs, for good
  * - recomputeStats({ dryRun }), repairFirstPlaces({ dryRun })
+ * - listFlaggedPlayers({ status, limit }), reviewFlag(flagId, status), reviewUserFlags(uid, status)
  *
  * Jobs: checkJobStatus(jobId?), listRecentJobs(type?, limit?), deleteJob(jobId)
  */
@@ -31,7 +32,8 @@ import {
 } from './dataCommands';
 import {
   banUser, unbanUser, deleteScore, grantRankManager, revokeRankManager, linkDiscordId,
-  renameUser, deleteUser, deleteMapComplete, recomputeStats, repairFirstPlaces
+  renameUser, deleteUser, deleteMapComplete, recomputeStats, repairFirstPlaces,
+  listFlaggedPlayers, reviewFlag, reviewUserFlags
 } from './moderationCommands';
 import { checkJobStatus, listRecentJobs, deleteJob } from './jobCommands';
 
@@ -42,6 +44,7 @@ const adminDebug = {
   getOnlineStats, getTopPPScores, getPPHistory,
   banUser, unbanUser, deleteScore, deleteMapComplete, renameUser, deleteUser,
   grantRankManager, revokeRankManager, linkDiscordId, recomputeStats, repairFirstPlaces,
+  listFlaggedPlayers, reviewFlag, reviewUserFlags,
   checkJobStatus, listRecentJobs, deleteJob,
 };
 

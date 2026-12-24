@@ -22,7 +22,8 @@ const NOTES = Array.from({ length: 10 }, (_, i) => ({
 
 const TRUNCATE = `TRUNCATE users, username_history, player_stats, rank_history,
   maps, difficulties, scores, first_places, favorites, follows, comments,
-  comment_likes, nominations, pinned_scores, formulas, formula_current, attempts CASCADE`;
+  comment_likes, nominations, pinned_scores, formulas, formula_current, attempts,
+  player_flags CASCADE`;
 
 // seedBaseline seeds the pp formula
 async function seedFormula(type: "pp" | "star_rating") {

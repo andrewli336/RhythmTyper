@@ -3,6 +3,9 @@
 // Each also adds 1 to the player's, map's and difficulty's play counts
 import type { PoolClient } from "pg";
 import { getSpeedMultiplier, MOD_SETTING_RANGES } from "../../../shared/scoring/odCalculations";
+import { parseInputFlags } from "../score/inputFlags";
+import { insertAttemptFlags } from "./playerFlags";
+import type { CheatFlag } from "../../../shared/inputFlags";
 
 // Only the submit path writes 'completed', and 'legacy' is a playtime adjustment row
 type ClientOutcome = "retry" | "quit" | "failed";
@@ -42,12 +45,13 @@ interface ReportedAttempt {
   progressMs: number;
   rate: number;
   outcome: ClientOutcome;
+  inputFlags: CheatFlag[];
 }
 
 // Untrusted input, so anything off is dropped (null) rather than fixed up
 function parseReportedAttempt(raw: unknown): ReportedAttempt | null {
   if (!raw || typeof raw !== "object") return null;
-  const { id, mapsetId, difficultyName, progressMs, rate, outcome } = raw as Record<string, unknown>;
+  const { id, mapsetId, difficultyName, progressMs, rate, outcome, inputFlags } = raw as Record<string, unknown>;
   const { min, max } = MOD_SETTING_RANGES.rate;
   if (typeof id !== "string" || !UUID_RE.test(id)) return null;
   if (typeof mapsetId !== "string" || !mapsetId || mapsetId.length > 100) return null;
@@ -55,7 +59,10 @@ function parseReportedAttempt(raw: unknown): ReportedAttempt | null {
   if (typeof progressMs !== "number" || !Number.isFinite(progressMs) || progressMs <= 0) return null;
   if (typeof rate !== "number" || !Number.isFinite(rate) || rate < min || rate > max) return null;
   if (!CLIENT_OUTCOMES.has(outcome)) return null;
-  return { id: id.toLowerCase(), mapsetId, difficultyName, progressMs: Math.round(progressMs), rate, outcome: outcome as ClientOutcome };
+  return {
+    id: id.toLowerCase(), mapsetId, difficultyName, progressMs: Math.round(progressMs), rate,
+    outcome: outcome as ClientOutcome, inputFlags: parseInputFlags(inputFlags),
+  };
 }
 
 // Only uploaded difficulties count, progress is clamped to the length, re-sent ids are ignored,
@@ -77,6 +84,15 @@ async function recordAttempts(c: PoolClient, userId: string, rawAttempts: unknow
     [parsed.map((a) => a.mapsetId), parsed.map((a) => a.difficultyName)]);
   const difficultyOf = new Map(lengths.map((r) =>
     [`${r.mapset_id}\0${r.name}`, { id: r.id, lengthMs: Math.round((r.length_seconds || 0) * 1000) }]));
+
+  // store flags even if this attempt is resent or over the playtime cap
+  for (const a of parsed) {
+    const d = difficultyOf.get(`${a.mapsetId}\0${a.difficultyName}`);
+    if (!d || !a.inputFlags.length) continue;
+    await insertAttemptFlags(c, {
+      userId, attemptId: a.id, mapsetId: a.mapsetId, difficultyName: a.difficultyName, flags: a.inputFlags,
+    });
+  }
 
   const { rows: [recent] } = await c.query<{ ms: string }>(
     `SELECT COALESCE(sum(duration_ms), 0)::bigint AS ms FROM attempts

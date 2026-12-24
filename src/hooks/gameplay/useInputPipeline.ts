@@ -7,6 +7,7 @@ import { recordInput as recordInputUtil } from '../../core/systems/gameplay/inpu
 import { PlaySession } from '../../core/play/playSession';
 import { failRun, endRun } from '../../core/play/runEnd';
 import { useKeyboardInput } from './useKeyboardInput';
+import { useFlagMonitor } from './useFlagMonitor';
 import { useTouchInput } from './input/useTouchInput';
 import type { RefObject } from 'react';
 import type { EngineRef, EngineTime } from '../../core/systems/gameplay/engineState';
@@ -104,6 +105,8 @@ export function useInputPipeline({ engineRef, canvasRef, gameState, flow, action
 
   // On unmount, autoplay lets go of its keys and the replay feed stops
   useEffect(() => () => session.dispose(), [session]);
+
+  useFlagMonitor(engineRef);
 
   useKeyboardInput({
     gameState, showPauseMenu: flow.showPauseMenu, showScoreScreen: flow.showScoreScreen,

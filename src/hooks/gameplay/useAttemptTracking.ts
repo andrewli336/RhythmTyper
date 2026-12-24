@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { beginAttempt, endAttempt } from '../../core/systems/gameplay/attemptTracking';
 import { attemptQueue } from '../../core/services/attemptReporting';
 import { modsManager } from '../../core/systems/mods/modsSystem';
+import { copyFlags } from '../../../shared/inputFlags';
 import type { EngineRef } from '../../core/systems/gameplay/engineState';
 import type { AttemptOutcome } from '../../core/systems/gameplay/attemptTracking';
 
@@ -30,8 +31,11 @@ export function useAttemptTracking({ engineRef, attempt, counted, mapsetId, diff
     engine.state.attempt = current;
     const finish = (outcome: AttemptOutcome) => {
       const report = endAttempt(current, outcome, engine.state.nativePlaybackRate);
-      // Leaving is sent right away, but a retry waits to be batched with the next ones
-      if (report) attemptQueue.enqueue(report, { sendNow: outcome === 'quit' });
+      if (!report) return;
+      const inputFlags = copyFlags(engine.state.inputFlags);
+      if (inputFlags.length) report.inputFlags = inputFlags;
+      // flagged reports skip the batch delay
+      attemptQueue.enqueue(report, { sendNow: outcome === 'quit' || inputFlags.length > 0 });
     };
     engine.callbacks.endAttempt = finish;
     const onPageHide = () => finish('quit');

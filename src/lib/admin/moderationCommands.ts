@@ -2,7 +2,7 @@
 
 import api from '../../core/services/api';
 import { isValidDiscordId } from '../../../shared/ids';
-import { adminPost, hasArgs } from './adminCommon';
+import { adminRequest, adminPost, hasArgs } from './adminCommon';
 
 // Only the fields the console prints are typed here
 interface BanResult {
@@ -56,6 +56,33 @@ interface DeleteUserResult {
   userId: string;
   deleted: unknown;
   followUp: unknown;
+}
+
+type ReviewStatus = 'cleared' | 'confirmed';
+
+interface FlaggedPlayerFlag {
+  id: number;
+  kind: string;
+  details: unknown;
+  mapsetId: string;
+  difficultyName: string;
+  scoreId: string | null;
+  createdAt: string;
+}
+
+interface FlaggedPlayer {
+  userId: string;
+  username: string;
+  flagCount: number;
+  flags: FlaggedPlayerFlag[];
+}
+
+interface FlaggedPlayersResult {
+  players: FlaggedPlayer[];
+}
+
+interface ReviewFlagsResult {
+  updated: number;
 }
 
 // Soft ban: hidden everywhere, but the data's kept, and unbanUser undoes it
@@ -170,7 +197,47 @@ async function deleteUser(userId: string, username: string): Promise<DeleteUserR
   return result;
 }
 
+// lists accounts with flags in the requested status
+async function listFlaggedPlayers({
+  status = 'pending', limit = 50
+}: { status?: string; limit?: number } = {}): Promise<FlaggedPlayersResult> {
+  const result = await adminRequest<FlaggedPlayersResult>(
+    `/admin/flaggedPlayers?status=${encodeURIComponent(status)}&limit=${encodeURIComponent(String(limit))}`);
+  const rows = result.players.flatMap(player => player.flags.map(flag => ({
+    userId: player.userId, username: player.username, flagCount: player.flagCount,
+    flagId: flag.id, kind: flag.kind, scoreId: flag.scoreId ?? '-', mapId: flag.mapsetId,
+    difficulty: flag.difficultyName, createdAt: flag.createdAt, details: JSON.stringify(flag.details),
+  })));
+  if (rows.length) console.table(rows);
+  else console.log(`No ${status} flags`);
+  return result;
+}
+
+function validStatus(command: string, status: unknown): status is ReviewStatus {
+  if (status === 'cleared' || status === 'confirmed') return true;
+  console.error(`status must be "cleared" or "confirmed": adminDebug.${command}(...)`);
+  return false;
+}
+
+// confirming only records the verdict; deletion stays in deleteScore
+async function reviewFlag(flagId: number, status: string): Promise<ReviewFlagsResult | undefined> {
+  if (!hasArgs('reviewFlag(flagId, "confirmed")', flagId, status)) return;
+  if (!validStatus('reviewFlag', status)) return;
+  const result = await adminPost<ReviewFlagsResult>('/admin/reviewPlayerFlags', { flagId, status });
+  console.log(`Reviewed ${result.updated} flag${result.updated === 1 ? '' : 's'}`);
+  return result;
+}
+
+async function reviewUserFlags(userId: string, status: string): Promise<ReviewFlagsResult | undefined> {
+  if (!hasArgs('reviewUserFlags("firebaseUid", "confirmed")', userId, status)) return;
+  if (!validStatus('reviewUserFlags', status)) return;
+  const result = await adminPost<ReviewFlagsResult>('/admin/reviewPlayerFlags', { userId, status });
+  console.log(`Reviewed ${result.updated} flag${result.updated === 1 ? '' : 's'} for ${userId}`);
+  return result;
+}
+
 export {
   banUser, unbanUser, deleteScore, grantRankManager, revokeRankManager, linkDiscordId,
-  renameUser, deleteUser, deleteMapComplete, recomputeStats, repairFirstPlaces
+  renameUser, deleteUser, deleteMapComplete, recomputeStats, repairFirstPlaces,
+  listFlaggedPlayers, reviewFlag, reviewUserFlags
 };

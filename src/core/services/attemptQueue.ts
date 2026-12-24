@@ -103,8 +103,8 @@ export function createAttemptQueue({
       const batch = fresh.filter(a => a.uid === uid).slice(0, BATCH);
       if (!batch.length) return;
       try {
-        await send(batch.map(({ id, mapsetId, difficultyName, progressMs, rate, outcome }) =>
-          ({ id, mapsetId, difficultyName, progressMs, rate, outcome })));
+        await send(batch.map(({ id, mapsetId, difficultyName, progressMs, rate, outcome, inputFlags }) =>
+          ({ id, mapsetId, difficultyName, progressMs, rate, outcome, ...(inputFlags && { inputFlags }) })));
       } catch {
         schedule(RETRY_DELAY_MS);
         return;

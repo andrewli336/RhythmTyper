@@ -25,6 +25,9 @@ import {
   linkDiscordId, grantRankManager, revokeRankManager,
 } from "../repos/admin";
 import { decrementPlayCounters } from "../repos/moderation";
+import {
+  isFlagStatus, isReviewStatus, listFlaggedPlayers, reviewPlayerFlags,
+} from "../db/playerFlags";
 import { assertDiscordIdFree } from "./moderation";
 
 function registerAdminRoutes(app: Express): void {
@@ -84,6 +87,36 @@ function registerAdminRoutes(app: Express): void {
         newTotalPP: totals.total_pp,
       },
     });
+  }));
+
+  // ------------------------------------------------------- input flags
+  app.get("/admin/flaggedPlayers", readOnlyLimiter, verifyAdmin, route(null, async (req, res) => {
+    const status = req.query.status ?? "pending";
+    if (!isFlagStatus(status)) throw httpError(400, "Invalid flag status");
+    const limit = intParam(req.query.limit, 50, 100);
+    const players = await listFlaggedPlayers({ status, limit });
+    res.json({ success: true, players });
+  }));
+
+  app.post("/admin/reviewPlayerFlags", generalWritesLimiter, verifyAdmin, route<AuthedRequest>(null, async (req, res) => {
+    const body = req.body ?? {};
+    const { status, flagId, userId } = body;
+    if (!isReviewStatus(status)) throw httpError(400, "Invalid review status");
+    if ((flagId === undefined) === (userId === undefined)) throw httpError(400, "Choose one flag or player");
+
+    if (flagId !== undefined) {
+      if (typeof flagId !== "number" || !Number.isSafeInteger(flagId) || flagId < 1) {
+        throw httpError(400, "Invalid flag id");
+      }
+      const updated = await reviewPlayerFlags({ status, flagId }, req.auth.uid);
+      if (!updated) throw httpError(404, "No pending flag with that id");
+      return res.json({ success: true, updated });
+    }
+
+    if (typeof userId !== "string" || !userId) throw httpError(400, "Invalid user id");
+    const updated = await reviewPlayerFlags({ status, userId }, req.auth.uid);
+    if (!updated) throw httpError(404, "No pending flags for that player");
+    return res.json({ success: true, updated });
   }));
 
   // ----------------------------------------------------------- one repair

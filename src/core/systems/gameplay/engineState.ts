@@ -13,6 +13,7 @@ import type { BreakSectionState } from './breakAnimations';
 import type { FreeTypingState } from './freeTypingHelpers';
 import type { RecordedInput } from './inputHandlers';
 import type { KeyPressAnimation, PausedRelease } from './inputKeys';
+import type { CheatFlag } from '../../../../shared/inputFlags';
 
 // core/play builds these values but the types live here, since game rules may not import core/play
 
@@ -76,6 +77,8 @@ export interface EngineRunState {
   livePP: number | null;
   nativePlaybackRate: number | null;
   attempt: Attempt | null;
+  // input flags seen during this attempt
+  inputFlags: CheatFlag[];
   judgmentPopups: JudgmentPopup[];
   glowHitEffects: GlowHitEffect[];
   particles: Particle[];
@@ -175,6 +178,7 @@ export function createEngineState({ noteFadeDuration }: { noteFadeDuration?: () 
       nativePlaybackRate: null,
       // For playtime, null when the run's time doesn't count (replay, autoplay, test-play)
       attempt: null,
+      inputFlags: [],
 
       judgmentPopups: [],
       glowHitEffects: [],

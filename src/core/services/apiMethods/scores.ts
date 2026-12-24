@@ -9,6 +9,7 @@ import type { SentAttempt } from '../attemptQueue';
 import type { ModSettings } from '../../systems/gameplay/gameplayConfig';
 import type { RecordedInput } from '../../systems/gameplay/inputHandlers';
 import type { ScoreResultJudgments } from '../../play/buildScoreResult';
+import type { CheatFlag } from '../../../../shared/inputFlags';
 
 // The body of POST /v2/submitScore, the way scoreSubmissionService builds it
 export interface ScoreSubmission {
@@ -21,6 +22,7 @@ export interface ScoreSubmission {
   // The mods' full names
   mods: string[];
   modSettings?: ModSettings;
+  inputFlags?: CheatFlag[];
   replayData: {
     inputs: RecordedInput[];
     metadata: {

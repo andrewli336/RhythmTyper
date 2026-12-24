@@ -18,6 +18,7 @@ export function failRun({ engine, send, skinContext, setGameState, videoRef, set
   setFailAnimation: (value: number) => void;
 }): void {
   if (!send('fail')) return;
+  engine.callbacks?.endAttempt?.('failed');
   playSoundWithSkin('failsound', skinContext);
   holdLoopManager.stopAllLoops();
   // Paused straight away, so nothing gets timed after the fail

@@ -40,6 +40,7 @@ export function handleBackToMenu({
   }
 
   send('quit');
+  engineRef.current.callbacks?.endAttempt?.('quit');
   resetRun(engineRef.current);
   setScoreScreenAnimation(0);
   setFailAnimation(0);

@@ -14,6 +14,8 @@ import { loadPlayDifficulty, checkPlay, playPP, uploadReplay, type PlayDifficult
 import { lockOwnStats, lockMapForPlay, priorBests } from "./priorState";
 import { previousFirstOf, maintainFirstPlaces } from "./firstPlaces";
 import { insertScoreRow, recomputeTotals, updatePlayerStats } from "./playWrites";
+import { parseInputFlags } from "../inputFlags";
+import { insertScoreFlags } from "../../db/playerFlags";
 
 import { httpError } from "../../http/appError";
 import { hasLeaderboard } from "../../../../shared/mapStatus";
@@ -31,6 +33,7 @@ export interface ScoreSubmission {
   maxCombo?: unknown;
   judgments?: unknown;
   replayData?: unknown;
+  inputFlags?: unknown;
 }
 
 // The most inputs a replay of this difficulty is allowed to have
@@ -58,6 +61,7 @@ async function submitScore(
   // It gets no board, #1 or ranked total, but it keeps its pp and counters
   const unranked = hasUnrankedMod(mods);
   const modSettings = parseModSettings(scoreData.modSettings, mods);
+  const inputFlags = parseInputFlags(scoreData.inputFlags);
   const userId = userRow.id;
   const username = userRow.username;
 
@@ -167,6 +171,9 @@ async function submitScore(
       scoreId, shortId, userId, mapId, d, difficultyName,
       score, accuracy, calculatedPP, maxCombo, grade, judgments,
       mods, isRanked, starRating, actualOD, ppVersion, replayId, isFailed, unranked, modSettings,
+    });
+    await insertScoreFlags(c, {
+      userId, scoreId, mapsetId: mapId, difficultyName, flags: inputFlags,
     });
 
     // Playtime is counted from the play's attempt
