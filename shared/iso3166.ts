@@ -1053,14 +1053,20 @@ const ISO3166: Readonly<Record<string, CountryData>> = {
   "CZ": {
     "name": "Czech Republic",
     "divisions": {
-      "CZ-PRG": "Praha",
-      "CZ-CJC": "Jihočeský kraj",
-      "CZ-CJM": "Jihomoravský kraj",
-      "CZ-CSC": "Severočeský kraj",
-      "CZ-CSM": "Severomoravský kraj",
-      "CZ-CST": "Středočeský kraj",
-      "CZ-CVC": "Východočeský kraj",
-      "CZ-CZC": "Západočeský kraj"
+      "CZ-10": "Hlavní město Praha",
+      "CZ-20": "Středočeský kraj",
+      "CZ-31": "Jihočeský kraj",
+      "CZ-32": "Plzeňský kraj",
+      "CZ-41": "Karlovarský kraj",
+      "CZ-42": "Ústecký kraj",
+      "CZ-51": "Liberecký kraj",
+      "CZ-52": "Královéhradecký kraj"
+      "CZ-53": "Pardubický kraj",
+      "CZ-63": "Kraj Vysočina",
+      "CZ-64": "Jihomoravský kraj",
+      "CZ-71": "Olomoucký kraj",
+      "CZ-72": "Zlínský kraj",
+      "CZ-80": "Moravskoslezský kraj"
     }
   },
   "DK": {
