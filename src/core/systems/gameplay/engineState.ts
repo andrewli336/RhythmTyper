@@ -87,6 +87,8 @@ export interface EngineRunState {
   currentTypingSectionId: string | null | undefined;
   inputHistory: RecordedInput[];
   pausedReleases: Map<string, PausedRelease>;
+  // performance.now() at the last resume, null if this attempt hasn't been paused
+  lastResumedAt: number | null;
   replay: { index: number };
   freeTyping: FreeTypingState;
   gameplayConfig: GameplayConfig | null;
@@ -194,6 +196,7 @@ export function createEngineState({ noteFadeDuration }: { noteFadeDuration?: () 
       // Releases let go in the pause menu, by physical key, judged on resume unless the key
       // went back down first
       pausedReleases: new Map(),
+      lastResumedAt: null,
 
       // The next recorded input to play
       replay: { index: 0 },

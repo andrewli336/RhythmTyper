@@ -13,9 +13,12 @@ export interface VideoRef {
   current: HTMLVideoElement | null;
 }
 
+// Real time, so DT and HT don't change it
+const PAUSE_COOLDOWN_MS = 5000;
+
 export function pauseGame({
   engineRef, send, videoRef, showPauseTooltip, setShowPauseTooltip, setPauseMenuIndex,
-  setPauseTooltipTriggered, setVideoPlaying, getElapsedTime
+  setPauseTooltipTriggered, setVideoPlaying, getElapsedTime, hasCooldown
 }: {
   engineRef: EngineRef;
   send: SendRunEvent;
@@ -26,7 +29,12 @@ export function pauseGame({
   setPauseTooltipTriggered: (triggered: boolean) => void;
   setVideoPlaying: (playing: boolean) => void;
   getElapsedTime: () => number;
+  // Only when the player is really playing, not for a replay, autoplay or test-play
+  hasCooldown: boolean;
 }): void {
+  const { lastResumedAt } = engineRef.current.state;
+  if (hasCooldown && lastResumedAt !== null && performance.now() - lastResumedAt < PAUSE_COOLDOWN_MS) return;
+
   if (!send('pause')) return;
 
   if (showPauseTooltip) {
@@ -120,7 +128,7 @@ export async function handleResume({
   }
 
   // Only now, since until the song is back a released key is still held for it
-  send('resume');
+  if (send('resume')) engineRef.current.state.lastResumedAt = performance.now();
 
   if (videoRef.current && videoOpacity > 0) {
     const videoTime = audioManager.getCurrentTime() - videoStartTime;

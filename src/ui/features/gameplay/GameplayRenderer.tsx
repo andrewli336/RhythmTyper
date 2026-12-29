@@ -176,7 +176,7 @@ function GameplayRenderer({ selectedMap, loadedAssets, onRetry, startTime = 0, r
     media,
     env: {
       skinContext, getElapsedTime, notes, typingSections, timingPoints, audioBuffer,
-      videoStartTime, testMode, onRetry, gameplayConfig, selectedMap, activeSession,
+      videoStartTime, testMode, isReplayMode, onRetry, gameplayConfig, selectedMap, activeSession,
       setLastHitTiming, setGameState, setIsPreparing, setRetryCount
     }
   });

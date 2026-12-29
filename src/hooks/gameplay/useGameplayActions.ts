@@ -30,6 +30,7 @@ interface GameplayActionsEnv {
   // Where the video sits on the song clock, in seconds (loadedAssets.videoStartTime)
   videoStartTime: number;
   testMode: boolean;
+  isReplayMode: boolean;
   onRetry: (() => void) | null | undefined;
   gameplayConfig: GameplayConfig;
   selectedMap: QuitSelection;
@@ -63,10 +64,12 @@ export function useGameplayActions({ engineRef, flow, media, env }: UseGameplayA
       setShowPauseTooltip: flow.setShowPauseTooltip,
       setPauseMenuIndex: flow.setPauseMenuIndex,
       setPauseTooltipTriggered: flow.setPauseTooltipTriggered,
-      setVideoPlaying: media.setVideoPlaying, getElapsedTime: env.getElapsedTime
+      setVideoPlaying: media.setVideoPlaying, getElapsedTime: env.getElapsedTime,
+      hasCooldown: !env.isReplayMode && !env.testMode && !modsManager.isModActive('autoplay')
     });
   }, [engineRef, media.videoRef, media.setVideoPlaying, flow.showPauseTooltip, flow.setShowPauseTooltip,
-      flow.send, flow.setPauseMenuIndex, flow.setPauseTooltipTriggered, env.getElapsedTime]);
+      flow.send, flow.setPauseMenuIndex, flow.setPauseTooltipTriggered, env.getElapsedTime,
+      env.isReplayMode, env.testMode]);
 
   const handleResume = useCallback((playSound = true) => {
     handleResumeUtil({

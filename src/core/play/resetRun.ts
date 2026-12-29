@@ -25,6 +25,7 @@ export function resetRun(engine: Engine): void {
 
   state.pressedKeys.clear();
   state.pausedReleases.clear();
+  state.lastResumedAt = null;
 
   state.scoringState = createInitialScoringState();
   state.noteManager.reset();

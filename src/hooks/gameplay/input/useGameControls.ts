@@ -1,6 +1,5 @@
 import { useCallback } from 'react';
 import settingsManager from "../../../core/managers/settingsManager";
-import { holdLoopManager } from "../../../core/managers/holdLoopManager";
 import { UNBOUND } from "../../../lib/utils/keybindLabel";
 import type { Dispatch, SetStateAction } from 'react';
 import type { EngineRef, EngineTime } from '../../../core/systems/gameplay/engineState';
@@ -107,8 +106,6 @@ export function useGameControls({
       if (phase === 'loading' || phase === 'retrying') {
         handleBackToMenu(false);
       } else if (phase === 'playing') {
-        holdLoopManager.stopAllLoops();
-
         // Held keys stay held while paused, and a key let go in the menu is judged on resume
         // This matches the replay, which has no pauses (see pausedReleases)
         pauseGame();
