@@ -65,13 +65,17 @@ export interface DownloadMetadata {
   difficulties?: ServerDifficulty[];
 }
 
+// The tutorial (by olc) every new player starts with, shipped as public/tutorial.rtm
+// The status sync fills in the rest, and downloads the map again if the server has a newer version
+const TUTORIAL = { mapsetId: 'zv6h8v17tng8', version: 3 };
+// Set once a player has had any map, so deleting the tutorial doesn't bring it back
+const HAD_MAPS_KEY = 'rhythmTyper_hasHadMaps';
+
 export class MapLoader {
   // By mapsetId, display fields only
   maps = new Map<string, LibraryMap>();
   isLoaded = false;
-  isLoading = false;
   loadPromise: Promise<LibraryMap[]> | null = null;
-  statusSyncPromise: Promise<void> | null = null;
   forceRefreshPromise: Promise<void> | null = null;
 
   async requestPersistentStorage(): Promise<void> {
@@ -89,11 +93,10 @@ export class MapLoader {
       return Array.from(this.maps.values());
     }
 
-    if (this.isLoading) {
-      return await this.loadPromise!;
+    if (this.loadPromise) {
+      return await this.loadPromise;
     }
 
-    this.isLoading = true;
     this.loadPromise = this.performLoad();
 
     try {
@@ -104,7 +107,6 @@ export class MapLoader {
       console.error(error);
       return Array.from(this.maps.values());
     } finally {
-      this.isLoading = false;
       this.loadPromise = null; // Clear it so retries make a fresh promise
     }
   }
@@ -113,12 +115,13 @@ export class MapLoader {
     await this.requestPersistentStorage();
 
     await this.loadFromMeta();
+    await this.addTutorialIfNew();
 
     // Not awaited, so each map shows its stored status until it finishes
-    if (mapStatusService.shouldRefresh() && !this.statusSyncPromise) {
-      this.statusSyncPromise = this.checkMapStatuses()
+    if (mapStatusService.shouldRefresh()) {
+      this.checkMapStatuses()
         .then(changed => { if (changed) eventBus.emit(EVENTS.MAP_STATUSES_SYNCED); })
-        .finally(() => { this.statusSyncPromise = null; });
+        .catch(error => console.error(error));
     }
 
     return Array.from(this.maps.values());
@@ -138,6 +141,21 @@ export class MapLoader {
     this.backfillKeyCounts(rows)
       .then(changed => { if (changed) eventBus.emit(EVENTS.MAP_LIBRARY_CHANGED, {}); })
       .catch(error => console.error(error));
+  }
+
+  // A failure leaves the library empty, and the next launch tries again
+  async addTutorialIfNew(): Promise<void> {
+    try {
+      if (localStorage.getItem(HAD_MAPS_KEY)) return;
+      if (this.maps.size === 0) {
+        const response = await fetch('/tutorial.rtm');
+        if (!response.ok) throw new Error(`Failed to load the tutorial: ${response.status}`);
+        await this.saveDownloadedMap(await response.blob(), TUTORIAL.mapsetId, { version: TUTORIAL.version });
+      }
+      localStorage.setItem(HAD_MAPS_KEY, 'true');
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   // Backfills keyCount into old meta rows once, so later loads never open a data row for it
