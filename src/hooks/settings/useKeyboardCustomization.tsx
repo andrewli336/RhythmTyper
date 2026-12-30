@@ -44,7 +44,12 @@ export function useKeyboardCustomization(): UseKeyboardCustomizationResult {
   const selectLayout = (layoutId: string) => settingsManager.set('keyboard.layout', layoutId);
 
   const modals = (
-    <>
+    <div
+      style={{ display: 'contents' }}
+      onClick={e => e.stopPropagation()}
+      onMouseMove={e => e.stopPropagation()}
+      onContextMenu={e => e.stopPropagation()}
+    >
       {showColorSkin && <KeyColorPicker onClose={() => setShowColorSkin(false)} />}
       {showCustomLayout && (
         <CustomLayoutCreator
@@ -53,7 +58,7 @@ export function useKeyboardCustomization(): UseKeyboardCustomizationResult {
           editingLayout={editingLayoutData}
         />
       )}
-    </>
+    </div>
   );
 
   return {
