@@ -1,14 +1,8 @@
-// The pause menu overlay and the hint showing the pause key
+// The pause menu overlay
 
 import { COLORS } from '../../../constants/uiConstants';
-import { UI_FONT, MONO_FONT } from '../../../constants/fonts';
-import { useSettingsCategories } from '../../../hooks/useSetting';
+import { UI_FONT } from '../../../constants/fonts';
 import { getUIScale } from '../../uiScaling';
-import { formatKeybind } from '../../../lib/utils/keybindLabel';
-
-interface PauseTooltipProps {
-  show: boolean;
-}
 
 interface PauseMenuProps {
   show: boolean;
@@ -18,42 +12,6 @@ interface PauseMenuProps {
   testMode?: boolean;
   songProgress: number;
   selectedIndex?: number;
-}
-
-export function PauseTooltip({ show }: PauseTooltipProps) {
-  const settings = useSettingsCategories('keybinds');
-  const scale = getUIScale();
-
-  if (!show) return null;
-
-  return (
-    <div style={{
-      position: 'absolute',
-      top: `${80 * scale}px`,
-      left: `${20 * scale}px`,
-      padding: `${12 * scale}px ${20 * scale}px`,
-      background: 'rgba(0, 0, 0, 0.9)',
-      color: '#FFF',
-      borderRadius: `${8 * scale}px`,
-      fontSize: `${16 * scale}px`,
-      fontWeight: '500',
-      zIndex: 999,
-      border: `${2 * scale}px solid rgba(255, 255, 255, 0.2)`,
-      animation: 'fadeIn 0.5s ease-in',
-      display: 'flex',
-      alignItems: 'center',
-      gap: `${8 * scale}px`,
-      boxShadow: `0 ${4 * scale}px ${20 * scale}px rgba(0, 0, 0, 0.5)`,
-      pointerEvents: 'none'
-    }}>
-      <span>Press <strong style={{
-        padding: `${2 * scale}px ${8 * scale}px`,
-        background: 'rgba(255, 255, 255, 0.1)',
-        borderRadius: `${4 * scale}px`,
-        fontFamily: MONO_FONT
-      }}>{formatKeybind(settings.keybinds.escape)}</strong> to pause</span>
-    </div>
-  );
 }
 
 // songProgress is a percentage (0-100)

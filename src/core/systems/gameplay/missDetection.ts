@@ -43,10 +43,6 @@ export function detectMisses(
   const maxWindow = calculateHitWindows(od).ok / 1000;
   const { addJudgmentPopup, playNoteHitsound, addHitEffect, addGlowHitEffect, setLastHitTiming } = fx;
 
-  // A judgment this late, from a stalled or hidden frame, still counts
-  // It just shows no popup and costs no health
-  const isStale = (clockNow: number, judgedAt: number): boolean => (clockNow - judgedAt) > MISS_DETECTION_WINDOW;
-
   const availableNotes = manager.getAvailableNotes(now + MISS_DETECTION_WINDOW);
 
   const judgesCatch = (note: MapNote, isCatch: (note: MapNote) => boolean) =>
@@ -108,9 +104,8 @@ export function detectMisses(
     const comboBefore = scoringState.combo;
     scoringState = processBurst(scoringState, burst.burst, judgment);
     manager.bursts.end(burst, judgment);
-    if (isStale(now, burst.burst.endTime)) continue;
-    addJudgmentPopup(judgment, 0, 'burst', 'complete');
     applyHealth(judgment);
+    addJudgmentPopup(judgment, 0, 'burst', 'complete');
     if (judgment === 'miss' && breaksCombo(comboBefore)) fx.comboBreak();
   }
 
@@ -126,9 +121,8 @@ export function detectMisses(
       const comboBefore = scoringState.combo;
       scoringState = processMissedNotes(scoringState, [note], 'mine');
       manager.processNote(note);
-      if (isStale(now, note.startTime)) continue;
-      addJudgmentPopup('miss', 0, 'mine', 'hit');
       applyHealth('miss');
+      addJudgmentPopup('miss', 0, 'mine', 'hit');
       if (breaksCombo(comboBefore)) fx.comboBreak();
     } else if ((now - note.startTime) > maxWindow) {
       manager.processNote(note);
@@ -194,28 +188,23 @@ export function detectMisses(
   const applyMisses = (notes: MapNote[], missType: MissType, { clock, at, noteType, eventType, onEach }: {
     clock: number; at: (note: MapNote) => number; noteType: FxNoteType; eventType: FxEventType;
     onEach: (note: MapNote) => void;
-  }): boolean => {
-    if (notes.length === 0) return false;
+  }): void => {
+    if (notes.length === 0) return;
     scoringState = processMissedNotes(scoringState, notes, missType);
-    let anyFresh = false;
     for (const note of notes) {
-      // The bookkeeping runs for late misses too, since it isn't just cosmetic
       onEach(note);
-      if (isStale(clock, at(note))) continue;
-      addJudgmentPopup('miss', clock - at(note), noteType, eventType);
       applyHealth('miss');
-      anyFresh = true;
+      addJudgmentPopup('miss', clock - at(note), noteType, eventType);
     }
-    return anyFresh;
   };
 
   const comboBeforeTaps = scoringState.combo;
-  const tapsBroke = applyMisses(missedTapNotes, 'tap', {
+  applyMisses(missedTapNotes, 'tap', {
     clock: now, at: n => n.startTime, noteType: 'tap', eventType: 'hit',
     onEach: note => manager.processNote(note),
   });
   // One sound per broken combo, however many notes were missed this frame
-  if (tapsBroke && breaksCombo(comboBeforeTaps)) {
+  if (missedTapNotes.length > 0 && breaksCombo(comboBeforeTaps)) {
     fx.comboBreak();
   }
 

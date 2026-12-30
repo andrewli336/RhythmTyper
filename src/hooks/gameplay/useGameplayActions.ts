@@ -60,15 +60,11 @@ export function useGameplayActions({ engineRef, flow, media, env }: UseGameplayA
   const pauseGame = useCallback(() => {
     pauseGameUtil({
       engineRef, videoRef: media.videoRef, send: flow.send,
-      showPauseTooltip: flow.showPauseTooltip,
-      setShowPauseTooltip: flow.setShowPauseTooltip,
       setPauseMenuIndex: flow.setPauseMenuIndex,
-      setPauseTooltipTriggered: flow.setPauseTooltipTriggered,
       setVideoPlaying: media.setVideoPlaying, getElapsedTime: env.getElapsedTime,
       hasCooldown: !env.isReplayMode && !env.testMode && !modsManager.isModActive('autoplay')
     });
-  }, [engineRef, media.videoRef, media.setVideoPlaying, flow.showPauseTooltip, flow.setShowPauseTooltip,
-      flow.send, flow.setPauseMenuIndex, flow.setPauseTooltipTriggered, env.getElapsedTime,
+  }, [engineRef, media.videoRef, media.setVideoPlaying, flow.send, flow.setPauseMenuIndex, env.getElapsedTime,
       env.isReplayMode, env.testMode]);
 
   const handleResume = useCallback((playSound = true) => {

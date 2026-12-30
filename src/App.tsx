@@ -33,6 +33,7 @@ import { useStartMapHandle } from "./hooks/app/useStartMapHandle";
 import { useDeepLinkMapInfo } from "./hooks/app/useDeepLinkMapInfo";
 import { usePageMetaTags } from "./hooks/app/usePageMetaTags";
 import { useDiscordStatus } from "./hooks/app/useDiscordStatus";
+import { useFullscreenKeys } from "./hooks/app/useFullscreenKeys";
 import type { Screen, NavigationParams } from './core/navigation/navigationStack';
 import type { ScreenTransitionContext } from './core/navigation/screenTransition';
 import type { ReplayData, ReplayMapSelection, ReplayNav } from './core/navigation/startReplay';
@@ -157,6 +158,10 @@ function App() {
 
   useDiscordStatus(currentScreen);
 
+  // Song select, the editor and a play use the letter keys themselves (a paused play has its own)
+  const isLoadingMap = currentScreen === 'loading' || (currentScreen === 'game' && !gameReady);
+  useFullscreenKeys(isLoadingMap || !['mapSelection', 'editor', 'game'].includes(currentScreen));
+
   const handleProfileDataLoaded = useCallback<OnUserDataLoaded>((userData, stats) => {
     setProfileUserData(userData);
     setProfileStats(stats);
@@ -191,7 +196,7 @@ function App() {
             </div>
           )}
           {/* Keep the loading screen up until the game is ready */}
-          {(currentScreen === 'loading' || (currentScreen === 'game' && !gameReady)) && (
+          {isLoadingMap && (
             <GameLoadingScreen
               mapSelection={selectedMap}
               onLoadingComplete={setLoadedAssets}

@@ -84,6 +84,7 @@ function CollectionsPanel({ isOpen, onClose, map }: CollectionsPanelProps) {
   const handleCreateKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') handleCreate();
     if (e.key === 'Escape') {
+      e.preventDefault();
       setCreating(false);
       setNewName('');
     }
@@ -100,6 +101,7 @@ function CollectionsPanel({ isOpen, onClose, map }: CollectionsPanelProps) {
   const handleRenameKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>, id: string) => {
     if (e.key === 'Enter') handleRename(id);
     if (e.key === 'Escape') {
+      e.preventDefault();
       setRenamingId(null);
       setRenameValue('');
     }

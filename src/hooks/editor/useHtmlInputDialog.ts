@@ -167,6 +167,7 @@ export function useHtmlInputDialog({ doc, audio, compose, ui, settings }: HtmlIn
     if (e.key === 'Enter') {
       closeHtmlInput(true);
     } else if (e.key === settings.keybinds.escape) {
+      e.preventDefault();
       closeHtmlInput(false);
     }
   }, [closeHtmlInput, settings.keybinds.escape]);

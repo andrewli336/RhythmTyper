@@ -4,7 +4,7 @@ import type { VersionInfo } from '../../core/services/versionCheckService';
 import type { NavigationParams, Screen } from '../../core/navigation/navigationStack';
 import type { LayoutEditData } from '../../hooks/settings/useKeyboardCustomization';
 import { useRankCounter } from '../../hooks/profile/useRankCounter';
-import { useFullscreenToggle } from '../../hooks/app/useFullscreenToggle';
+import { fullscreenOwner, onFullscreenOwnerChange, toggleFullscreen } from '../../core/services/gameFullscreen';
 
 import { audioManager } from "../../core/managers/audioManager";
 import { backgroundMusicManager } from "../../core/managers/backgroundMusicManager";
@@ -32,6 +32,8 @@ const ONLINE_MENU_WIDTH = 230;
 const canFullscreen = typeof document !== 'undefined' &&
   !!(document.fullscreenEnabled || (document as Document & { webkitFullscreenEnabled?: boolean }).webkitFullscreenEnabled);
 
+const EXIT_FULLSCREEN_TITLES = { game: 'Exit fullscreen (F11)', browser: 'Press F11 to exit fullscreen' };
+
 // Module-level so UserListContextMenu, which refetches when they change, gets the same ones every time
 const fetchOnlineUsersPage = async () => ({ users: await onlinePlayersRtdb.getOnlineUsers(), nextCursor: null });
 const closeChat = () => globalChat.setOpen(false);
@@ -58,12 +60,11 @@ interface TopBarProps {
 
 const TopBar = ({ onNavigate, onColorSkinOpen, onCustomLayoutOpen, onAuthOpen, currentScreen = 'menu', user, selectedMapOnlineOffset = null, selectedMapsetId = null }: TopBarProps) => {
   // On the map selection screen, typing goes into its search
-  const isOnMapSelection = currentScreen === 'mapSelection';
-  const settings = useSettingsCategories('keybinds', 'ui');
+  const settings = useSettingsCategories('ui');
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState<boolean | null>(false);
   const { displayRank, displayPP, rankAnimationClass, ppAnimationClass } = useRankCounter(user);
-  const { isFullscreen, toggleFullscreen } = useFullscreenToggle(settings.keybinds.fullscreen, !isOnMapSelection);
+  const fullscreen = useSyncExternalStore(onFullscreenOwnerChange, fullscreenOwner);
   const shownPictureUrl = useTopBarAvatar(user);
   const [onlineCount, setOnlineCount] = useState(0);
   const [showOfflineModal, setShowOfflineModal] = useState(false);
@@ -155,10 +156,10 @@ const TopBar = ({ onNavigate, onColorSkinOpen, onCustomLayoutOpen, onAuthOpen, c
           {canFullscreen && (
             <button
               className={styles.button}
-              onClick={() => toggleFullscreen(false)}
-              title={isFullscreen ? 'Exit fullscreen (F11)' : 'Enter fullscreen (F11)'}
+              onClick={clicked(() => void toggleFullscreen())}
+              title={fullscreen ? EXIT_FULLSCREEN_TITLES[fullscreen] : 'Enter fullscreen (F11)'}
             >
-              <Icon name={isFullscreen ? 'minimize' : 'maximize'} size="1.4em" />
+              <Icon name={fullscreen ? 'minimize' : 'maximize'} size="1.4em" />
             </button>
           )}
           <button

@@ -24,6 +24,7 @@ export function EditorDialog({
     if (e.key === 'Enter') {
       if (!confirmDisabled) { e.preventDefault(); onConfirm(); }
     } else if (e.key === escapeKey) {
+      e.preventDefault();
       onClose();
     }
   };

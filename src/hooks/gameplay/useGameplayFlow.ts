@@ -39,10 +39,6 @@ export interface UseGameplayFlowResult {
   setScoreScreenAnimation: Dispatch<SetStateAction<number>>;
   pauseMenuIndex: number;
   setPauseMenuIndex: Dispatch<SetStateAction<number>>;
-  showPauseTooltip: boolean;
-  setShowPauseTooltip: Dispatch<SetStateAction<boolean>>;
-  pauseTooltipTriggered: boolean;
-  setPauseTooltipTriggered: Dispatch<SetStateAction<boolean>>;
   resetFail: () => void;
   resetSubmission: () => void;
   retrySetters: FlowRetrySetters;
@@ -91,9 +87,6 @@ export function useGameplayFlow({ engineRef }: { engineRef: EngineRef }): UseGam
 
   const [pauseMenuIndex, setPauseMenuIndex] = useState(0);
 
-  const [showPauseTooltip, setShowPauseTooltip] = useState(false);
-  const [pauseTooltipTriggered, setPauseTooltipTriggered] = useState(false);
-
   useEffect(() => {
     if (!showScoreScreen) return;
 
@@ -139,8 +132,6 @@ export function useGameplayFlow({ engineRef }: { engineRef: EngineRef }): UseGam
     hoveredScoreButton, setHoveredScoreButton,
     scoreScreenAnimation, setScoreScreenAnimation,
     pauseMenuIndex, setPauseMenuIndex,
-    showPauseTooltip, setShowPauseTooltip,
-    pauseTooltipTriggered, setPauseTooltipTriggered,
     resetFail,
     resetSubmission,
     retrySetters

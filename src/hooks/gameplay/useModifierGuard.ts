@@ -4,12 +4,7 @@
 
 import { useEffect } from 'react';
 import { suppressDuringPlay, isActivePlay } from '../../core/systems/gameplay/modifierGuard';
-
-// The Keyboard Lock API, which lib.dom doesn't declare
-interface KeyboardLock {
-  lock?: (keyCodes?: string[]) => Promise<void>;
-  unlock: () => void;
-}
+import { setPlayLock } from '../../lib/utils/ui/keyboardLock';
 
 interface UseModifierGuardOptions {
   started: boolean;
@@ -36,17 +31,8 @@ export function useModifierGuard({ started, showPauseMenu, showFailMenu, showSco
   }, [active]);
 
   useEffect(() => {
-    const keyboard = (navigator as Navigator & { keyboard?: KeyboardLock }).keyboard;
-    if (testMode || !keyboard?.lock) return;
-    // The browser drops the lock when you leave fullscreen, so take it every time you go back in
-    const sync = () => {
-      if (document.fullscreenElement) keyboard.lock!().catch(error => console.warn(error));
-    };
-    sync();
-    document.addEventListener('fullscreenchange', sync);
-    return () => {
-      document.removeEventListener('fullscreenchange', sync);
-      keyboard.unlock();
-    };
+    if (testMode) return;
+    setPlayLock(true);
+    return () => setPlayLock(false);
   }, [testMode]);
 }

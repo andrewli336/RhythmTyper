@@ -1,6 +1,5 @@
 import { useCallback } from 'react';
 import settingsManager from "../../../core/managers/settingsManager";
-import { UNBOUND } from "../../../lib/utils/keybindLabel";
 import type { Dispatch, SetStateAction } from 'react';
 import type { EngineRef, EngineTime } from '../../../core/systems/gameplay/engineState';
 import type { GameplaySession } from '../../../core/services/gameplaySession';
@@ -21,8 +20,6 @@ export interface UseGameControlsOptions {
   pauseMenuIndex: number;
   setPauseMenuIndex: Dispatch<SetStateAction<number>>;
   setFailAnimation: (value: number) => void;
-  setShowPauseTooltip: (show: boolean) => void;
-  setPauseTooltipTriggered: (triggered: boolean) => void;
   customKeysConfig: CustomKeysConfig | null | undefined;
   session: Pick<GameplaySession, 'canRetry' | 'canPause' | 'onShowResults'>;
 }
@@ -35,13 +32,12 @@ export function useGameControls({
   gameState, showPauseMenu, showScoreScreen, showFailMenu, testMode, engineRef,
   pauseGame, handleResume, handleRetry, handleBackToMenu,
   handleSkipIntro, pauseMenuIndex, setPauseMenuIndex, setFailAnimation,
-  setShowPauseTooltip, setPauseTooltipTriggered, customKeysConfig, session
+  customKeysConfig, session
 }: UseGameControlsOptions): HandleGameControls {
   const handleGameControls = useCallback((event: KeyboardEvent) => {
     // The engine's phase, not React's, because it changes straight away (runPhase.ts)
     const phase = engineRef.current.phase;
-    const escapeKey = settingsManager.get('keybinds.escape');
-    const isEscapeKey = event.key === escapeKey;
+    const isEscapeKey = event.key === settingsManager.get('keybinds.escape');
     const isRetryKey = event.key === settingsManager.get('keybinds.retry');
     const isSelectKey = event.key === settingsManager.get('keybinds.select');
 
@@ -55,23 +51,6 @@ export function useGameControls({
     if (isSelectKey && showPauseMenu) {
       event.preventDefault();
       [handleResume, handleRetry, handleBackToMenu][pauseMenuIndex]?.(false);
-      return true;
-    }
-
-    // The reminder when you press the wrong pause key (none if pause isn't bound)
-    if (event.key === 'Escape' && escapeKey !== 'Escape' && escapeKey !== UNBOUND && !showPauseMenu && gameState.isPlaying) {
-      if (engineRef.current.timers.pauseTooltipTimeoutId) {
-        clearTimeout(engineRef.current.timers.pauseTooltipTimeoutId);
-      }
-
-      setShowPauseTooltip(true);
-      setPauseTooltipTriggered(true);
-
-      engineRef.current.timers.pauseTooltipTimeoutId = setTimeout(() => {
-        setPauseTooltipTriggered(false);
-        engineRef.current.timers.pauseTooltipTimeoutId = null;
-      }, 5000);
-
       return true;
     }
 
@@ -138,7 +117,7 @@ export function useGameControls({
   }, [
     gameState.isPlaying, showPauseMenu, pauseMenuIndex, showScoreScreen, showFailMenu, testMode, engineRef,
     pauseGame, handleResume, handleRetry, handleBackToMenu, handleSkipIntro, setPauseMenuIndex,
-    setFailAnimation, setShowPauseTooltip, setPauseTooltipTriggered, customKeysConfig, session,
+    setFailAnimation, customKeysConfig, session,
   ]);
 
   return handleGameControls;

@@ -114,8 +114,7 @@ export function useInputPipeline({ engineRef, canvasRef, gameState, flow, action
     handleBackToMenu: actions.handleBackToMenu, handleSkipIntro: actions.handleSkipIntro,
     fx, recordInput, pauseMenuIndex: flow.pauseMenuIndex,
     setPauseMenuIndex: flow.setPauseMenuIndex, setFailAnimation: flow.setFailAnimation,
-    setShowPauseTooltip: flow.setShowPauseTooltip,
-    setPauseTooltipTriggered: flow.setPauseTooltipTriggered, difficulty: env.difficulty,
+    difficulty: env.difficulty,
     customKeysConfig: env.customKeysConfig, session: env.activeSession,
     playSession: session
   });

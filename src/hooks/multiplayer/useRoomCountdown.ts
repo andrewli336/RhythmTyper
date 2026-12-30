@@ -148,9 +148,9 @@ export function useRoomCountdown({
     if (!isHost || status !== 'countdown') return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || e.repeat) return;
+      e.preventDefault();
       const anchor = countdownAnchorRef.current;
       if (!anchor || !canCancelCountdown(anchor.deadline, performance.now())) return;
-      e.preventDefault();
       cancelCountdown().catch(err => console.error(err));
     };
     window.addEventListener('keydown', onKeyDown);

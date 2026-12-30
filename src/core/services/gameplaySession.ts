@@ -24,7 +24,6 @@ export interface GameplaySession {
   // null until the profile loads and for guests, shown as 'Guest', never "You"
   playerName: string | null;
   canRetry: boolean;
-  // Also covers auto-pausing when hidden
   canPause: boolean;
   live: LiveChannel | null;
   submitResult: ((scoreResult: ScoreResult) => void) | null;

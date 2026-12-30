@@ -220,6 +220,7 @@ export function useEditorShortcuts({ doc, setup, audio, compose, ui, dialogs, ht
           break;
         default:
           if (isEscapeKey(event)) {
+            event.preventDefault();
             stopAudioIfPlaying();
             if (activeTab === 'timing') setSelectedTimingPointIndex(null);
           }

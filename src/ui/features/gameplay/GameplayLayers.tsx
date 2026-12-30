@@ -16,7 +16,7 @@ import { useSkin } from '../../../hooks/useSkin';
 import { useInTypingSection } from '../../../hooks/gameplay/useInTypingSection';
 import { FailMenu } from './FailMenu';
 import { ScoreScreen } from './ScoreScreen';
-import { PauseMenu, PauseTooltip } from './PauseMenu';
+import { PauseMenu } from './PauseMenu';
 import { PlaybackSpeedControls } from './PlaybackSpeedControls';
 import { ParticleEffect, JudgmentPopups } from './VisualEffects';
 import { GameHUD } from './GameHUD';
@@ -24,7 +24,7 @@ import { GameLeaderboard } from './GameLeaderboard';
 import { NotesRenderer } from './NotesRenderer';
 import { BreakSectionUI, SkipIntroUI } from './BreakUI';
 import type { MutableRefObject, RefObject } from 'react';
-import type { EngineRef, EngineTime } from '../../../core/systems/gameplay/engineState';
+import type { EngineRef } from '../../../core/systems/gameplay/engineState';
 import type { GameplaySession } from '../../../core/services/gameplaySession';
 import type { CustomKeysConfig } from '../../../core/systems/gameplay/mapDerivedData';
 import type { ComputedKeyboard } from '../../../core/systems/keyboard/customKeyboardLayout';
@@ -44,7 +44,6 @@ interface GameplayLayersProps {
   actions: UseGameplayActionsResult;
   activeSession: GameplaySession;
   testMode: boolean;
-  gameState: EngineTime;
   isPreparing: boolean;
   retryCount: number;
   lastHitTiming: TimedHitTiming | null;
@@ -66,7 +65,7 @@ interface GameplayLayersProps {
 
 export function GameplayLayers({
   engineRef, canvasRef, cachedKeyboardLayoutRef, flow, actions, activeSession, testMode,
-  gameState, isPreparing, retryCount, lastHitTiming, map, difficulty, notes,
+  isPreparing, retryCount, lastHitTiming, map, difficulty, notes,
   leaderboardScores, typingSections, timingPoints, customKeysConfig, isReplayMode,
   replayData, expectedTotalJudgments, lastGameplayObjectTime, getUnifiedGameTime,
   getVisualGameTime, getElapsedTime
@@ -80,8 +79,7 @@ export function GameplayLayers({
     hoveredFailButton, setHoveredFailButton,
     hoveredScoreButton, setHoveredScoreButton,
     showScoreScreen, scoreScreenAnimation,
-    showPauseMenu, pauseMenuIndex,
-    showPauseTooltip, pauseTooltipTriggered
+    showPauseMenu, pauseMenuIndex
   } = flow;
   // The run is being drawn, so we're past its loading screen (or a retry's)
   const onScreen = flow.started && !isPreparing;
@@ -186,10 +184,6 @@ export function GameplayLayers({
         show={(modsManager.isModActive('autoplay') || isReplayMode) && onScreen &&
               !showScoreScreen && !showFailMenu && !settings.ui.hideGameplayUI}
         isPaused={showPauseMenu}
-      />
-
-      <PauseTooltip
-        show={(showPauseTooltip || pauseTooltipTriggered) && gameState.isPlaying && !showPauseMenu && !showScoreScreen && !showFailMenu}
       />
 
       <PauseMenu

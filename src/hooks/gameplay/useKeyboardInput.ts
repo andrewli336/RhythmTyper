@@ -176,7 +176,7 @@ export function useKeyboardInput(options: UseKeyboardInputOptions): void {
       }
     };
 
-    const handleKeyUp = (event: KeyboardEvent) => {
+    const handleKeyUp = (event: Pick<KeyboardEvent, 'key' | 'timeStamp'>) => {
       const { key, layoutKey } = resolveKeys(event.key, settingsManager.get('keyboard.layout'));
 
       // The release clock in whole ms, not clamped, because stamp + lag must equal when the keyup
@@ -223,6 +223,11 @@ export function useKeyboardInput(options: UseKeyboardInputOptions): void {
       }
     };
 
+    // Another window gets the keyups from here on, so let go of every held key now
+    const handleBlur = (event: FocusEvent) => {
+      for (const key of [...engineRef.current.state.pressedKeys]) handleKeyUp({ key, timeStamp: event.timeStamp });
+    };
+
     // handleResume calls this before the song restarts
     engineRef.current.callbacks.flushPausedReleases = () => {
       flushPausedReleases(engineRef.current.state.pausedReleases, {
@@ -234,10 +239,12 @@ export function useKeyboardInput(options: UseKeyboardInputOptions): void {
 
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('keyup', handleKeyUp);
+    window.addEventListener('blur', handleBlur);
 
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('keyup', handleKeyUp);
+      window.removeEventListener('blur', handleBlur);
     };
   }, [
     gameState.isPlaying,

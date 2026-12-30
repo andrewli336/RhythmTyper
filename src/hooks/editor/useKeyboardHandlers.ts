@@ -187,6 +187,7 @@ export const useKeyboardHandlers = ({
           setInputFocus(null);
           setInputValues(prev => ({ ...prev, [inputFocus]: '' }));
         } else if (result.action === 'cancel') {
+          event.preventDefault();
           setInputFocus(null);
           setInputValues(prev => ({ ...prev, [inputFocus]: '' }));
         } else if (result.action === 'backspace' || result.action === 'append') {

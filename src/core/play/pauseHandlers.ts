@@ -17,16 +17,13 @@ export interface VideoRef {
 const PAUSE_COOLDOWN_MS = 5000;
 
 export function pauseGame({
-  engineRef, send, videoRef, showPauseTooltip, setShowPauseTooltip, setPauseMenuIndex,
-  setPauseTooltipTriggered, setVideoPlaying, getElapsedTime, hasCooldown
+  engineRef, send, videoRef, setPauseMenuIndex,
+  setVideoPlaying, getElapsedTime, hasCooldown
 }: {
   engineRef: EngineRef;
   send: SendRunEvent;
   videoRef: VideoRef;
-  showPauseTooltip: boolean;
-  setShowPauseTooltip: (show: boolean) => void;
   setPauseMenuIndex: (index: number) => void;
-  setPauseTooltipTriggered: (triggered: boolean) => void;
   setVideoPlaying: (playing: boolean) => void;
   getElapsedTime: () => number;
   // Only when the player is really playing, not for a replay, autoplay or test-play
@@ -36,21 +33,6 @@ export function pauseGame({
   if (hasCooldown && lastResumedAt !== null && performance.now() - lastResumedAt < PAUSE_COOLDOWN_MS) return;
 
   if (!send('pause')) return;
-
-  if (showPauseTooltip) {
-    setShowPauseTooltip(false);
-    try {
-      localStorage.setItem('rhythmTyper_hasUsedPause', 'true');
-    } catch {
-      // Ignore localStorage errors
-    }
-  }
-
-  if (engineRef.current.timers.pauseTooltipTimeoutId) {
-    clearTimeout(engineRef.current.timers.pauseTooltipTimeoutId);
-    engineRef.current.timers.pauseTooltipTimeoutId = null;
-  }
-  setPauseTooltipTriggered(false);
 
   holdLoopManager.stopAllLoops();
 

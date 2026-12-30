@@ -46,7 +46,7 @@ export function MetadataInputDialog({ field, inputValue, setInputValue, onClose,
   const submitOnKeys: FieldKeyDown = (e) => {
     e.stopPropagation();
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); onClose(true); }
-    else if (e.key === settings.keybinds.escape) onClose(false);
+    else if (e.key === settings.keybinds.escape) { e.preventDefault(); onClose(false); }
   };
 
   const title = (field === 'seek-time' || field === 'custom-snap') ? TITLES[field] : `Edit ${TITLES[field] || 'value'}`;

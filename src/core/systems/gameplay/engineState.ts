@@ -100,7 +100,6 @@ export interface EngineRunState {
 }
 
 export interface EngineTimers {
-  pauseTooltipTimeoutId: ReturnType<typeof setTimeout> | null;
   // Song-time timer ids when headless
   typingClearTimeoutId: ReturnType<typeof setTimeout> | number | null;
   retryTimeoutId: ReturnType<typeof setTimeout> | null;
@@ -211,7 +210,6 @@ export function createEngineState({ noteFadeDuration }: { noteFadeDuration?: () 
       elapsedTime: 0,
     },
     timers: {
-      pauseTooltipTimeoutId: null,
       typingClearTimeoutId: null,
       retryTimeoutId: null,
     },

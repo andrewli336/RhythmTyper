@@ -2,7 +2,6 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { getSelectionView } from '../../ui/features/selection/selectionView';
 import { BOARD_SORT_OPTIONS } from '../../ui/features/selection/selectionConstants';
 import { lastBackgroundImage } from './useSelectedBackground';
-import { setCanvasInputFocused } from '../../lib/utils/ui/canvasInputFocus';
 import type { ModDefinition } from '../../core/systems/mods/modsSystem';
 import type { BoardSort, MapSortBy } from '../../ui/features/selection/selectionConstants';
 import type { RandomHistoryId } from '../../ui/features/selection/selectionHelpers';
@@ -111,12 +110,6 @@ export const useSelectionStore = (preloadedMaps: SelectionMap[] | null | undefin
   useEffect(() => { localStorage.setItem('leaderboardMode', leaderboardMode); }, [leaderboardMode]);
   useEffect(() => { localStorage.setItem('leaderboardSort', leaderboardSort); }, [leaderboardSort]);
   useEffect(() => { localStorage.setItem('leaderboardModsOnly', String(boardModsOnly)); }, [boardModsOnly]);
-
-  // The fullscreen keybind reads this so it can ignore keys typed into a canvas input
-  useEffect(() => {
-    setCanvasInputFocused(focusedInput !== null);
-    return () => setCanvasInputFocused(false);
-  }, [focusedInput]);
 
   return {
     canvasRef, canvas, setCanvas, ctx, setCtx, forceRenderKey, setForceRenderKey,

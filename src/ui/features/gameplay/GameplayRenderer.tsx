@@ -100,7 +100,7 @@ function GameplayRenderer({ selectedMap, loadedAssets, onRetry, startTime = 0, r
 
   const skinContext = useSkin();
   // `background` is in here because useGameplayMedia reads it from this object
-  const settings = useSettingsCategories('performance', 'keybinds', 'background');
+  const settings = useSettingsCategories('performance', 'background');
 
   useEffect(() => {
     void loadSkinHitsounds(skinContext);
@@ -180,7 +180,7 @@ function GameplayRenderer({ selectedMap, loadedAssets, onRetry, startTime = 0, r
       setLastHitTiming, setGameState, setIsPreparing, setRetryCount
     }
   });
-  const { pauseGame, handleSkipIntro } = actions;
+  const { handleSkipIntro } = actions;
 
   // Deliberately a new object every render, because things rely on it changing (mapDerivedData.ts)
   const customKeysConfig = buildCustomKeysConfig(map as Parameters<typeof buildCustomKeysConfig>[0], difficulty);
@@ -243,9 +243,7 @@ function GameplayRenderer({ selectedMap, loadedAssets, onRetry, startTime = 0, r
   const { playSession } = pipeline;
 
   useGameplayEventHandlers({
-    gameState, showPauseMenu, showFailMenu, showScoreScreen, pauseGame, handleSkipIntro,
-    canvasRef, engineRef,
-    fullscreenKeybind: settings.keybinds.fullscreen, session: activeSession
+    showPauseMenu, handleSkipIntro, canvasRef, engineRef
   });
 
   // Unfinished attempts still count toward playtime, finished ones when they're submitted
@@ -303,7 +301,6 @@ function GameplayRenderer({ selectedMap, loadedAssets, onRetry, startTime = 0, r
         actions={actions}
         activeSession={activeSession}
         testMode={testMode}
-        gameState={gameState}
         isPreparing={isPreparing}
         retryCount={retryCount}
         lastHitTiming={lastHitTiming}
