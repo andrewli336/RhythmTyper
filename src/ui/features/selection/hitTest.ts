@@ -20,6 +20,10 @@ type HoverId =
 
 export type HoverTarget = HoverId | { type: 'no-maps-browse-button' };
 
+// Only these change how the left panel looks
+export const isLeftPanelHover = (target: HoverTarget | null): boolean =>
+  typeof target === 'string' && (target === 'mapper' || target.startsWith('leaderboard-') || target.startsWith('board-'));
+
 // Everything elementAt needs to know about the screen
 interface HitTestView {
   s: Scale;
