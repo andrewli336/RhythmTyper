@@ -97,26 +97,41 @@ interface SnapshotEntryRow {
   total_playtime: string;
 }
 
+// How a player's best play on a difficulty is picked: score (default) or pp
+type BestRankBy = "score" | "pp";
+
+const BEST_WINDOW_ORDER: Record<BestRankBy, string> = {
+  score: "s.score DESC, s.played_at ASC, s.id ASC",
+  pp: "s.pp DESC NULLS LAST, s.score DESC, s.played_at ASC, s.id ASC",
+};
+
+const BEST_LIST_ORDER: Record<BestRankBy, string> = {
+  score: "p.score DESC, p.played_at ASC, p.id ASC",
+  pp: "p.pp DESC NULLS LAST, p.score DESC, p.played_at ASC, p.id ASC",
+};
+
 // Per difficulty, the best ranked play plus the best grade ever got and the last play time
-const BEST_SQL = `
-  WITH plays AS (
-    SELECT s.*,
-           ROW_NUMBER() OVER (PARTITION BY s.mapset_id, s.difficulty_name
-             ORDER BY s.score DESC, s.played_at ASC, s.id ASC) AS rn,
-           min(array_position(${GRADE_ORDER}, s.grade))
-             OVER (PARTITION BY s.mapset_id, s.difficulty_name) AS best_grade_idx,
-           max(s.played_at) OVER (PARTITION BY s.mapset_id, s.difficulty_name) AS updated_at
-    FROM scores s WHERE s.user_id = $1 AND s.is_ranked
-  )
-  SELECT p.mapset_id, p.difficulty_name, p.difficulty_id,
-         p.score::float8 AS score, p.pp, p.accuracy::float8 AS accuracy,
-         p.max_combo, p.grade, p.mods, p.star_rating, p.played_at, p.updated_at,
-         ${judgmentColumns("p.")},
-         (${GRADE_ORDER.replace("::text[]", "")})[p.best_grade_idx] AS best_grade,
-         m.song_name, m.artist_name
-  FROM plays p LEFT JOIN maps m ON m.mapset_id = p.mapset_id
-  WHERE p.rn = 1
-`;
+function bestPerDifficultySql(rankBy: BestRankBy = "score"): string {
+  return `
+    WITH plays AS (
+      SELECT s.*,
+             ROW_NUMBER() OVER (PARTITION BY s.mapset_id, s.difficulty_name
+               ORDER BY ${BEST_WINDOW_ORDER[rankBy]}) AS rn,
+             min(array_position(${GRADE_ORDER}, s.grade))
+               OVER (PARTITION BY s.mapset_id, s.difficulty_name) AS best_grade_idx,
+             max(s.played_at) OVER (PARTITION BY s.mapset_id, s.difficulty_name) AS updated_at
+      FROM scores s WHERE s.user_id = $1 AND s.is_ranked
+    )
+    SELECT p.mapset_id, p.difficulty_name, p.difficulty_id,
+           p.score::float8 AS score, p.pp, p.accuracy::float8 AS accuracy,
+           p.max_combo, p.grade, p.mods, p.star_rating, p.played_at, p.updated_at,
+           ${judgmentColumns("p.")},
+           (${GRADE_ORDER.replace("::text[]", "")})[p.best_grade_idx] AS best_grade,
+           m.song_name, m.artist_name
+    FROM plays p LEFT JOIN maps m ON m.mapset_id = p.mapset_id
+    WHERE p.rn = 1
+  `;
+}
 
 // Banned and deleted users are hidden here like everywhere else, so this gives null for them
 async function visibleUsername(userId: string, client: Queryable = pool): Promise<string | null> {
@@ -175,17 +190,26 @@ function bestPlayerBlock(r: PlayBlockRow) {
   };
 }
 
-// The user's best ranked play per difficulty, highest score first
-async function bestScores(userId: string, limit: number, client: Queryable = pool): Promise<BestPlayRow[]> {
+// The user's best ranked play per difficulty, highest score or pp first
+async function bestScores(
+  userId: string,
+  limit: number,
+  rankBy: BestRankBy = "score",
+  client: Queryable = pool,
+): Promise<BestPlayRow[]> {
   const { rows } = await client.query<BestPlayRow>(
-    `${BEST_SQL} ORDER BY p.score DESC LIMIT $2`,
+    `${bestPerDifficultySql(rankBy)} ORDER BY ${BEST_LIST_ORDER[rankBy]} LIMIT $2`,
     [userId, limit]);
   return rows;
 }
 
 // Every best ranked play per difficulty, in no particular order (compare / compareToTop)
-async function bestRankedPlays(userId: string, client: Queryable = pool): Promise<BestPlayRow[]> {
-  const { rows } = await client.query<BestPlayRow>(BEST_SQL, [userId]);
+async function bestRankedPlays(
+  userId: string,
+  rankBy: BestRankBy = "score",
+  client: Queryable = pool,
+): Promise<BestPlayRow[]> {
+  const { rows } = await client.query<BestPlayRow>(bestPerDifficultySql(rankBy), [userId]);
   return rows;
 }
 
@@ -276,23 +300,30 @@ async function snapshotEntries(date: string, client: Queryable = pool): Promise<
 }
 
 // The #1 on the public board for each difficulty the user has played
-async function topPlaysOnMyDifficulties(userId: string, client: Queryable = pool): Promise<TopPlayOnDifficultyRow[]> {
+async function topPlaysOnMyDifficulties(
+  userId: string,
+  rankBy: BestRankBy = "score",
+  client: Queryable = pool,
+): Promise<TopPlayOnDifficultyRow[]> {
   const { rows } = await client.query<TopPlayOnDifficultyRow>(
-    `WITH mine AS (${BEST_SQL})
-       SELECT DISTINCT ON (s.mapset_id, s.difficulty_name)
-              s.mapset_id, s.difficulty_name, s.user_id,
-              s.score::float8 AS score, s.pp, s.accuracy::float8 AS accuracy,
-              s.grade, s.mods, ${judgmentColumns("s.")}
-       FROM scores s
-       JOIN users u ON u.id = s.user_id AND u.banned = false AND u.deleted_at IS NULL
-       JOIN (SELECT DISTINCT mapset_id, difficulty_name FROM mine) m
-         ON m.mapset_id = s.mapset_id AND m.difficulty_name = s.difficulty_name
-       WHERE s.is_ranked
-       ORDER BY s.mapset_id, s.difficulty_name, s.score DESC, s.played_at ASC, s.id ASC`,
+    `SELECT DISTINCT ON (s.mapset_id, s.difficulty_name)
+            s.mapset_id, s.difficulty_name, s.user_id,
+            s.score::float8 AS score, s.pp, s.accuracy::float8 AS accuracy,
+            s.grade, s.mods, ${judgmentColumns("s.")}
+     FROM scores s
+     JOIN users u ON u.id = s.user_id AND u.banned = false AND u.deleted_at IS NULL
+     JOIN (
+       SELECT DISTINCT mapset_id, difficulty_name
+       FROM scores
+       WHERE user_id = $1 AND is_ranked
+     ) m ON m.mapset_id = s.mapset_id AND m.difficulty_name = s.difficulty_name
+     WHERE s.is_ranked
+     ORDER BY s.mapset_id, s.difficulty_name, ${BEST_WINDOW_ORDER[rankBy]}`,
     [userId]);
   return rows;
 }
 
+export type { BestRankBy };
 export {
   bestScoreEntry, allScoreEntry, bestPlayerBlock,
   visibleUsername, bestScores, bestRankedPlays, unplayedDifficulties, unplayedTotals,
