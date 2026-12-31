@@ -187,6 +187,10 @@
   color: #fff;
 }
 
+.valueButton {
+  composes: offsetButton from '../../shared/settings/SettingControls.module.css';
+}
+
 .modCard {
   background-color: var(--bg-tertiary);
   border: calc(2px * var(--ui-scale)) solid transparent;
