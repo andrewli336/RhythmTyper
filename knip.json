@@ -17,6 +17,9 @@
       ],
       "ignoreDependencies": [
         "pg"
+      ],
+      "ignoreBinaries": [
+        "java"
       ]
     },
     "functions": {
