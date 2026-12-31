@@ -8,6 +8,7 @@ import { trustedAvatarUrl } from '../../lib/utils/trustedUrls';
 import type { LobbyRoom } from '../../core/services/multiplayer/roomData';
 import type { SessionUser } from '../../core/services/auth';
 import type { NavigateTo } from '../../hooks/navigation/useNavigation';
+import { useEscapeToBack } from '../../hooks/navigation/useEscapeToBack';
 import { useKeyboardCustomization } from '../../hooks/settings/useKeyboardCustomization';
 
 interface MultiplayerLobbyScreenProps {
@@ -26,6 +27,8 @@ function MultiplayerLobbyScreen({ onNavigate, user }: MultiplayerLobbyScreenProp
     const unsub = multiplayerService.subscribeToRooms(setRooms);
     return () => unsub();
   }, []);
+
+  useEscapeToBack(() => onNavigate('menu'));
 
   // Goes by the profile, never `user` alone, since an unverified or half-registered account
   // has no username
