@@ -9,15 +9,23 @@ import {
   visibleUsername, bestScores, bestRankedPlays, unplayedDifficulties, unplayedTotals,
   allScoresPage, playersByPP, nominatorRoster, snapshotDays, snapshotDay,
   snapshotEntries, topPlaysOnMyDifficulties,
+  type BestRankBy,
 } from "../repos/stats";
 
 // The fields a comparison can be sorted by
 type SortField = "pp" | "score" | "accuracy";
 type Comparison = { difference: Record<SortField, number>; [field: string]: unknown };
 
+// Which play per difficulty to pick; defaults to score so existing callers stay unchanged
+const bestRankBy = (sortBy: unknown): BestRankBy => (sortBy === "pp" ? "pp" : "score");
+
+// Which metric decides comparison order and head-to-head wins
+const comparisonSortField = (sortBy: unknown): SortField =>
+  (sortBy === "score" || sortBy === "accuracy" ? sortBy : "pp");
+
 // The comparisons with the biggest difference first
 function largestDifferences(comparisons: Comparison[], { sortBy, limit }: { sortBy?: unknown; limit?: unknown }): Comparison[] {
-  const field: SortField = sortBy === "score" || sortBy === "accuracy" ? sortBy : "pp";
+  const field = comparisonSortField(sortBy);
   comparisons.sort((a, b) => Math.abs(b.difference[field]) - Math.abs(a.difference[field]));
   return comparisons.slice(0, intParam(limit, 500, 1000));
 }
@@ -32,7 +40,7 @@ function registerStatsRoutes(app: Express): void {
     const { userId } = req.params;
     if (!(await visibleUsername(userId))) return res.json({ scores: [] });
 
-    const rows = await bestScores(userId, intParam(req.query.limit, 100, 500));
+    const rows = await bestScores(userId, intParam(req.query.limit, 100, 500), bestRankBy(req.query.sortBy));
     const scores = rows.map(bestScoreEntry);
     return res.json({ scores });
   }));
@@ -141,12 +149,14 @@ function registerStatsRoutes(app: Express): void {
 
   app.get("/v2/compare/:userId1/:userId2", leaderboardLimiter, route<ParamsRequest>("Failed to compare users", async (req, res) => {
     const { userId1, userId2 } = req.params;
+    const rankBy = bestRankBy(req.query.sortBy);
+    const winField = comparisonSortField(req.query.sortBy);
 
     // A banned or deleted player counts as having no plays
     const [name1, name2] = await Promise.all([visibleUsername(userId1), visibleUsername(userId2)]);
     const [best1, best2] = await Promise.all([
-      name1 ? bestRankedPlays(userId1) : [],
-      name2 ? bestRankedPlays(userId2) : [],
+      name1 ? bestRankedPlays(userId1, rankBy) : [],
+      name2 ? bestRankedPlays(userId2, rankBy) : [],
     ]);
 
     const map1 = new Map(best1.map((r) => [diffKey(r), r]));
@@ -175,8 +185,10 @@ function registerStatsRoutes(app: Express): void {
         },
       });
       if (p1 && p2) {
-        if (p1.pp! > p2.pp!) player1Wins++;
-        else if (p2.pp! > p1.pp!) player2Wins++;
+        const v1 = p1[winField] ?? 0;
+        const v2 = p2[winField] ?? 0;
+        if (v1 > v2) player1Wins++;
+        else if (v2 > v1) player2Wins++;
         else ties++;
       } else if (p1) player1Only++;
       else player2Only++;
@@ -195,9 +207,10 @@ function registerStatsRoutes(app: Express): void {
 
   app.get("/v2/user/:userId/compareToTop", leaderboardLimiter, route<ParamsRequest>("Failed to compare to top scores", async (req, res) => {
     const { userId } = req.params;
+    const rankBy = bestRankBy(req.query.sortBy);
     const username = await visibleUsername(userId);
     // A banned or deleted player counts as having no plays
-    const mine = username ? await bestRankedPlays(userId) : [];
+    const mine = username ? await bestRankedPlays(userId, rankBy) : [];
     if (!mine.length) {
       return res.json({
         comparisons: [],
@@ -208,7 +221,7 @@ function registerStatsRoutes(app: Express): void {
     }
 
     // The #1 on the public board for each difficulty the user has played
-    const tops = await topPlaysOnMyDifficulties(userId);
+    const tops = await topPlaysOnMyDifficulties(userId, rankBy);
     const topMap = new Map(tops.map((r) => [diffKey(r), r]));
 
     const comparisons: Comparison[] = [];
