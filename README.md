@@ -34,6 +34,25 @@ blocks browser shortcuts and features Discord rich presence.
    ```bash
    npm run setup
    ```
+   By default this connects to `postgresql://localhost:5432/rhythm_typer_dev`
+   using your OS username without a password.
+   - **Windows:** during step 1, the PostgreSQL installer asks you to choose a
+     password for the `postgres` user. Replace `<password>` with that password
+     (URL-encoding special characters like `@`, `#`, `%`, `:` or `/`) in the
+     same PowerShell window before running `npm run setup` and `npm run dev:all`
+     (or save `DATABASE_URL` as a User environment variable):
+     ```powershell
+     $env:DATABASE_URL = "postgresql://postgres:<password>@localhost:5432/rhythm_typer_dev"
+     ```
+   - **Linux:** start PostgreSQL (`sudo systemctl start postgresql`), run
+     `sudo -iu postgres createuser -sP "$USER"` and choose a password when
+     prompted, then replace `<password>` with that password before running
+     `npm run setup` and `npm run dev:all`:
+     ```bash
+     export DATABASE_URL="postgresql://$USER:<password>@localhost:5432/rhythm_typer_dev"
+     ```
+     (On distros that allow passwordless `trust` auth on `localhost`,
+     `createuser -s "$USER"` works without setting `DATABASE_URL`.)
 5. Start the game:
    ```bash
    npm run dev:all
