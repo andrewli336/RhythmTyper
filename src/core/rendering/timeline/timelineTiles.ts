@@ -12,7 +12,7 @@ interface TimelineTiles {
   clear: () => void;
 }
 
-const sameInputs = (a: readonly unknown[] | null, b: readonly unknown[]) => a !== null && a.length === b.length && a.every((v, i) => v === b[i]);
+export const sameInputs = (a: readonly unknown[] | null, b: readonly unknown[]) => a !== null && a.length === b.length && a.every((v, i) => v === b[i]);
 
 export const createTimelineTiles = ({ tilePx = 512, maxTiles = 24 }: { tilePx?: number; maxTiles?: number } = {}): TimelineTiles => {
   let inputs: unknown[] | null = null;

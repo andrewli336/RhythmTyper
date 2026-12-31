@@ -12,12 +12,14 @@ import { getThemeColor } from '../../../core/rendering/themeColors';
 import type { HoverTarget } from './hitTest';
 import type { SelectionBoardRow } from '../../../hooks/selection/useScoreManagement';
 
+// Give canvasWidth and canvasHeight when ctx draws offscreen, since a hidden canvas measures 0
 export const drawLeaderboardEntry = (ctx: CanvasRenderingContext2D | null, {
   x, y, width, height, score, index, hoveredElement, backgroundImage = null,
-  blurFactor = 0
+  blurFactor = 0, canvasWidth: givenWidth, canvasHeight: givenHeight
 }: {
   x: number; y: number; width: number; height: number; score: SelectionBoardRow; index: number;
   hoveredElement: HoverTarget | null; backgroundImage?: HTMLImageElement | null; blurFactor?: number;
+  canvasWidth?: number; canvasHeight?: number;
 }): void => {
   if (!ctx) return;
 
@@ -70,8 +72,8 @@ export const drawLeaderboardEntry = (ctx: CanvasRenderingContext2D | null, {
     ctx.clip();
 
     const canvas = ctx.canvas;
-    const canvasWidth = canvas.offsetWidth;
-    const canvasHeight = canvas.offsetHeight;
+    const canvasWidth = givenWidth ?? canvas.offsetWidth;
+    const canvasHeight = givenHeight ?? canvas.offsetHeight;
 
     const imgAspect = backgroundImage!.width / backgroundImage!.height;
     const canvasAspect = canvasWidth / canvasHeight;

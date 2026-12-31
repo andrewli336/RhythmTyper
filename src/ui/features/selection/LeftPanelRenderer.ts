@@ -31,7 +31,6 @@ import type { RenderDifficulty, RenderMap } from '../../../hooks/selection/useMa
 type PanelStats = Omit<DifficultyStats, 'tapCount' | 'catchCount'> & { tapCount?: number; catchCount?: number; noteCount?: number };
 
 interface LeftPanelDeps {
-  ctx: CanvasRenderingContext2D | null;
   canvas: HTMLCanvasElement | null;
   map: RenderMap | null;
   selectedDifficulty: number;
@@ -165,16 +164,16 @@ const drawLoadingSpinner = (ctx: CanvasRenderingContext2D, centerX: number, cent
 
 // deps.selectedDifficulty is an index into the list as drawn
 // blurFactor is the blur setting, from 0 to 3
-export const createDrawLeftPanel = (deps: LeftPanelDeps): (() => void) => {
+export const createDrawLeftPanel = (deps: LeftPanelDeps): ((ctx: CanvasRenderingContext2D) => void) => {
   const {
-    ctx, canvas, map, selectedDifficulty, isDifficultyReadyToPlay, activeMods,
+    canvas, map, selectedDifficulty, isDifficultyReadyToPlay, activeMods,
     leaderboardMode, leaderboardSort, showBoardSortDropdown, boardModsOnly,
     hoveredElement, leaderboardScores, leaderboardScrollOffset, scoresLoading,
     scoresError, backgroundImage, blurFactor
   } = deps;
 
-  return () => {
-    if (!ctx || !canvas || !map) return;
+  return (ctx) => {
+    if (!canvas || !map) return;
 
     const y = getPanelYPosition();
     const { width: panelWidth, x, padding } = leftPanelChrome({ toggleY: 0, s });
@@ -260,6 +259,8 @@ export const createDrawLeftPanel = (deps: LeftPanelDeps): (() => void) => {
           hoveredElement,
           backgroundImage,
           blurFactor,
+          canvasWidth: canvas.offsetWidth,
+          canvasHeight: canvas.offsetHeight,
         });
       });
     }
