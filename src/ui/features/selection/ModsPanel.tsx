@@ -177,6 +177,14 @@ function ModsPanel({ isOpen, onClose, restrictedMods, difficulty }: ModsPanelPro
             onChange={setValue('customPlaybackRate')}
             format={(v) => `${v.toFixed(2)}x`}
           />
+          <div className={styles.valueRow} onClick={(e) => e.stopPropagation()}>
+            <button className={styles.valueButton} style={{ marginLeft: 0 }} onClick={() => setValue('customPlaybackRate')(+(values.rate - 0.05).toFixed(2))}>
+              -5
+            </button>
+            <button className={styles.valueButton} style={{ marginLeft: 0 }} onClick={() => setValue('customPlaybackRate')(+(values.rate + 0.05).toFixed(2))}>
+              +5
+            </button>
+          </div>
           <label className={styles.valueRow} onClick={(e) => e.stopPropagation()}>
             <input
               type="checkbox"
