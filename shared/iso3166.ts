@@ -2613,22 +2613,22 @@ const ISO3166: Readonly<Record<string, CountryData>> = {
   "KR": {
     "name": "Korea (South)",
     "divisions": {
-      "KR-11": "Seoul Teugbyeolsi [ Seoul-T’ŭkpyŏlshi]",
-      "KR-26": "Busan Gwang'yeogsi [Pusan-Kwangyŏkshi]",
-      "KR-27": "Daegu Gwang'yeogsi [Taegu-Kwangyŏkshi)",
-      "KR-30": "Daejeon Gwang'yeogsi [Taejŏn-Kwangyŏkshi]",
-      "KR-29": "Gwangju Gwang'yeogsi [Kwangju-Kwangyŏkshi]",
-      "KR-28": "Incheon Gwang'yeogsi [Inchŏn-Kwangyŏkshi]",
-      "KR-31": "Ulsan Gwang'yeogsi [Ulsan-Kwangyŏkshi]",
-      "KR-43": "Chungcheongbugdo [Ch'ungch'ŏngbuk-do]",
-      "KR-44": "Chungcheongnamdo [Ch'ungch'ŏngnam-do]",
-      "KR-42": "Gang'weondo [Kang-won-do]",
-      "KR-41": "Gyeonggido [Kyŏnggi-do]",
-      "KR-47": "Gyeongsangbugdo [Kyŏngsangbuk-do]",
-      "KR-48": "Gyeongsangnamdo [Kyŏngsangnam-do]",
-      "KR-49": "Jejudo [Cheju-do]",
-      "KR-45": "Jeonrabugdo [Chŏllabuk-do)",
-      "KR-46": "Jeonranamdo [Chŏllanam-do]"
+      "KR-11": "Seoul",
+      "KR-26": "Busan",
+      "KR-27": "Daegu",
+      "KR-30": "Daejeon",
+      "KR-29": "Gwangju",
+      "KR-28": "Incheon",
+      "KR-31": "Ulsan",
+      "KR-43": "Chungcheongbuk-do",
+      "KR-44": "Chungcheongnam-do",
+      "KR-42": "Gangwon-do",
+      "KR-41": "Gyeonggi-do",
+      "KR-47": "Gyeongsangbuk-do",
+      "KR-48": "Gyeongsangnam-do",
+      "KR-49": "Jeju-do",
+      "KR-45": "Jeollabuk-do",
+      "KR-46": "Jeollanam-do"
     }
   },
   "KW": {
